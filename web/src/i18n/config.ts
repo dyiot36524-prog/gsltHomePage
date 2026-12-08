@@ -42,6 +42,8 @@ export function localePath(locale: Locale, path: string): string {
 
 /** 지금 주소(pathname) → { 언어, 한국어 기준 경로 }. '/en/about' → { en, '/about' }, '/en' → { en, '/' }. */
 export function splitLocale(pathname: string): { locale: Locale; path: string } {
+  // 빌드 때 미리 그리는 한국어 홈은 주소를 '/index'로 받는다 — 그대로 두면 언어 메뉴가 '/en/index'(404)로 걸렸다.
+  pathname = pathname.replace(/\/index$/, '') || '/';
   const m = /^\/(en|zh|ja)(?=\/|$)/.exec(pathname);
   if (!m) return { locale: DEFAULT_LOCALE, path: pathname || '/' };
   return { locale: m[1] as ForeignLocale, path: pathname.slice(m[0].length) || '/' };
