@@ -117,10 +117,6 @@ export const en: typeof ko = {
       name: 'BizMoa',
       desc: 'From placing devices on floor plans to quotes, contracts and delivery — all-in-one SaaS for IoT installers.',
     },
-    morak: {
-      name: 'Morak',
-      desc: 'A community platform for cohort-based groups (graduate-school and alumni associations), connected through digital business cards.',
-    },
   },
   visit: {
     title: 'Visit us',

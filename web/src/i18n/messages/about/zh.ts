@@ -97,10 +97,6 @@ export const zh: typeof ko = {
       name: 'BizMoa',
       desc: '从在图纸上布置设备到报价、合同、交付，面向物联网施工企业的一站式 SaaS。',
     },
-    morak: {
-      name: 'Morak',
-      desc: '以数字名片相连的届别制聚会（研究生同学会·校友会）社区平台。',
-    },
   },
   visit: {
     title: '来访路线',

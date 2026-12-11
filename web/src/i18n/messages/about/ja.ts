@@ -105,10 +105,6 @@ export const ja: typeof ko = {
       name: 'BizMoa',
       desc: '図面上の機器配置から見積もり・契約・納品まで。IoT施工業者向けのオールインワンSaaS。',
     },
-    morak: {
-      name: 'Morak',
-      desc: 'デジタル名刺でつながる、期別の集まり（院友会・同窓会）のためのコミュニティプラットフォーム。',
-    },
   },
   visit: {
     title: 'アクセス',

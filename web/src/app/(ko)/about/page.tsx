@@ -340,12 +340,12 @@ export default async function AboutPage() {
             <h2 className="text-2xl md:text-3xl font-black">{t.solutions.title}</h2>
             <div className="flex-1 h-px bg-slate-200"></div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Link href={localePath(locale, '/siot')} className="group bg-white rounded-2xl border border-slate-200/70 p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
               {/* 서수와 hover 색은 각 브랜드의 '글자로 쓰는' 등급을 쓴다. 12px 서수는 작은 글자라
-                  4.5:1이 필요한데 siot-500(2.80:1)·bizmoa-500(3.68:1)·morak-600(3.10:1)은 면으로 쓰는 값이다.
+                  4.5:1이 필요한데 siot-500(2.80:1)·bizmoa-500(3.68:1)은 면으로 쓰는 값이다.
                   Tailwind 기본 orange/blue와 하드코딩 hex도 함께 팔레트 토큰으로 정리했다.
-                  설명은 NoBreak로 그린다 — 1024px에서 '원우회/·동문회'로 '·'가 줄 첫머리에 왔다. */}
+                  설명은 NoBreak로 그린다. */}
               <p className="text-xs font-black tracking-widest text-siot-700 mb-3">01</p>
               <p className="font-black text-xl mb-2 group-hover:text-siot-700 transition-colors">{t.solutions.siot.name}</p>
               <p className="text-sm text-slate-500 break-keep leading-relaxed"><NoBreak>{t.solutions.siot.desc}</NoBreak></p>
@@ -354,11 +354,6 @@ export default async function AboutPage() {
               <p className="text-xs font-black tracking-widest text-bizmoa-600 mb-3">02</p>
               <p className="font-black text-xl mb-2 group-hover:text-bizmoa-600 transition-colors">{t.solutions.bizmoa.name}</p>
               <p className="text-sm text-slate-500 break-keep leading-relaxed"><NoBreak>{t.solutions.bizmoa.desc}</NoBreak></p>
-            </Link>
-            <Link href={localePath(locale, '/morak')} className="group bg-white rounded-2xl border border-slate-200/70 p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
-              <p className="text-xs font-black tracking-widest text-morak-800 mb-3">03</p>
-              <p className="font-black text-xl mb-2 group-hover:text-morak-800 transition-colors">{t.solutions.morak.name}</p>
-              <p className="text-sm text-slate-500 break-keep leading-relaxed"><NoBreak>{t.solutions.morak.desc}</NoBreak></p>
             </Link>
           </div>
         </div>

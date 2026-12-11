@@ -192,7 +192,7 @@ export default function SolutionsMenu({ overlay = false, locale, solutions, t, s
             ))}
           </div>
 
-          <div className="mt-3 grid grid-cols-2 gap-3">
+          <div className="mt-3 grid gap-3">
             {REST.map((s) => (
               <Link
                 key={s.href}

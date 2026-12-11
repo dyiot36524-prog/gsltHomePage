@@ -12,7 +12,8 @@ export const common = messages('common', { ko, en, zh, ja });
 /** lib/site.ts SOLUTIONS(주소·색·바깥 사이트)에 그 언어의 이름·설명을 입힌다. 순서·주소는 그대로. */
 export function solutionsFor(locale: Locale) {
   const t = common[locale].solutions;
-  return SOLUTIONS.map((s) => {
+  // 모락은 화면 목록(헤더·드롭다운·푸터·홈·문의 완료)에서 뺐다(2026-12-11 대표). /morak 페이지는 주소로만 남는다.
+  return SOLUTIONS.filter((s) => s.href !== '/morak').map((s) => {
     const key = s.href.slice(1) as 'siot' | 'bizmoa' | 'morak';
     const m = t[key];
     return { ...s, name: m.name, desc: m.desc, lead: m.lead, pillars: 'pillars' in m ? m.pillars : undefined };

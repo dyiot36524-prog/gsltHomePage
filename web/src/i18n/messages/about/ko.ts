@@ -114,10 +114,6 @@ export const ko = {
       name: '비즈모아 (BizMoa)',
       desc: '도면 위 장비 배치부터 견적·계약·납품까지, IoT 시공업체용 올인원 SaaS.',
     },
-    morak: {
-      name: '모락 (Morak)',
-      desc: '디지털 명함으로 만나는 기수제 모임(원우회·동문회) 커뮤니티 플랫폼.',
-    },
   },
   visit: {
     title: '오시는 길',
