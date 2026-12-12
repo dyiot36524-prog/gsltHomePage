@@ -1,0 +1,1004 @@
+/* ─────────────────────────────────────────────────────────────
+   공간별 IoT 솔루션 — 움직이는 그림
+
+   시옷 페이지(app/(ko)/siot/siot.module.css)의 말투를 그대로 쓴다: 어두운 판 위에서
+   불빛이 레일을 타고 지나가고, 지나간 자리가 켜진다. 색은 분류색 하나다 —
+   --dot(흰 바탕의 점·막대), --ink(흰 바탕 글자), --glow(어두운 바탕의 불빛).
+
+   스위치는 Live.tsx 하나다.
+   - .on        처음 보일 때 한 번 붙는다 → 등장(한 번)
+   - [data-play] 보이는 동안만 붙는다     → 되풀이(화면 밖에서는 멈춘다)
+   둘 다 없을 때(스크립트 없음 · 모션 최소화)의 모습이 곧 정지 화면이라, 기본값을
+   '그림의 대표 장면'으로 그린다. 숨겼다가 보이는 것은 .js-reveal 문서에서만 한다.
+   ───────────────────────────────────────────────────────────── */
+
+/* ── 무대: 어두운 판 ── */
+
+.stage {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.25rem;
+  background: #0c0e15;
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+}
+
+.hud {
+  display: grid;
+}
+
+.hud > * {
+  grid-area: 1 / 1;
+}
+
+/* 차례로 바뀌는 자막·말풍선. 4칸이 --period를 나눠 쓴다(칸마다 --step). */
+.slot {
+  opacity: 0;
+}
+
+.slot[data-static] {
+  opacity: 1;
+}
+
+[data-play] .slot {
+  animation: slot var(--period) cubic-bezier(0.16, 1, 0.3, 1) infinite both;
+  animation-delay: calc(var(--i) * var(--step) - var(--period));
+}
+
+@keyframes slot {
+  0% { opacity: 0; transform: translateY(8px); }
+  3%, 21.5% { opacity: 1; transform: none; }
+  24.5%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+
+/* 켜짐 표시 — 회의실 아래 '문·조명·냉난방·화면' 칩 */
+.onLayer {
+  opacity: 0;
+}
+
+.onLayer[data-static] {
+  opacity: 1;
+}
+
+/* ── 회의실: 예약 13:00 → 입실 14:00 → 발표 14:05 → 퇴실 15:00 (12초에 한 바퀴) ── */
+
+.room {
+  --period: 12s;
+  --step: 3s;
+}
+
+.lamp { opacity: 1; }
+.curtain { transform-box: fill-box; transform-origin: top; transform: scaleY(0.15); }
+.screenOn { opacity: 0; }
+.air { opacity: 1; }
+.air path { stroke-dasharray: 4 6; }
+.door { transform-box: view-box; transform-origin: 56px 256px; }
+.lockOn { opacity: 1; }
+.seated { opacity: 1; }
+
+.room[data-play] .lamp { animation: lamp 12s ease-in-out infinite; }
+.room[data-play] .curtain { animation: curtain 12s ease-in-out infinite; }
+.room[data-play] .screenOn { animation: w2 12s ease-in-out infinite; }
+.room[data-play] .air { animation: w12 12s ease-in-out infinite; }
+.room[data-play] .air path { animation: airflow 0.9s linear infinite; }
+.room[data-play] .door { animation: door 12s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.room[data-play] .lockOn { animation: w1 12s ease-in-out infinite; }
+.room[data-play] .seated { animation: w12 12s ease-in-out infinite; }
+.room[data-play] .onLayer[data-w='1'] { animation: w1 12s ease-in-out infinite; }
+.room[data-play] .onLayer[data-w='12'] { animation: w12 12s ease-in-out infinite; }
+.room[data-play] .onLayer[data-w='2'] { animation: w2 12s ease-in-out infinite; }
+
+@keyframes lamp {
+  0%, 24% { opacity: 0; }
+  28%, 48% { opacity: 1; }
+  53%, 73% { opacity: 0.28; }
+  77%, 100% { opacity: 0; }
+}
+
+@keyframes curtain {
+  0%, 49% { transform: scaleY(0.15); }
+  55%, 72% { transform: scaleY(1); }
+  78%, 100% { transform: scaleY(0.15); }
+}
+
+@keyframes door {
+  0%, 25% { transform: rotate(0deg); }
+  30%, 40% { transform: rotate(-72deg); }
+  46%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes airflow {
+  to { stroke-dashoffset: -20; }
+}
+
+/* 켜짐 구간: w1 = 2번째 칸, w12 = 2~3번째, w2 = 3번째 */
+@keyframes w1 {
+  0%, 24% { opacity: 0; }
+  27.5%, 47% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes w12 {
+  0%, 24% { opacity: 0; }
+  28%, 73% { opacity: 1; }
+  77%, 100% { opacity: 0; }
+}
+
+@keyframes w2 {
+  0%, 49% { opacity: 0; }
+  53%, 73% { opacity: 1; }
+  77%, 100% { opacity: 0; }
+}
+
+/* ── 공동주택: 창구 5곳 → 앱 하나 (10초) ── */
+
+.apt { --period: 10s; }
+
+.aptChip { opacity: 1; }
+.wire { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.pulse { stroke-dasharray: 7 93; stroke-dashoffset: 7; opacity: 0; }
+.aptTile { opacity: 1; }
+.phoneGlow { opacity: 1; }
+.capA, .capB { opacity: 1; }
+
+.apt[data-play] .aptChip {
+  animation: aptChip 10s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation-delay: calc(var(--i) * 90ms);
+}
+.apt[data-play] .wire { animation: wire 10s ease-in-out infinite; }
+.apt[data-play] .pulse {
+  animation: pulse 10s linear infinite;
+  animation-delay: calc(var(--i) * 140ms);
+}
+.apt[data-play] .aptTile {
+  animation: aptTile 10s ease infinite;
+  animation-delay: calc(var(--i) * 150ms);
+}
+.apt[data-play] .phoneGlow { animation: phoneGlow 10s ease infinite; }
+.apt[data-play] .capA { animation: capA 10s ease infinite; }
+.apt[data-play] .capB { animation: capB 10s ease infinite; }
+
+@keyframes aptChip {
+  0% { opacity: 0; transform: scale(0.85); }
+  6%, 42% { opacity: 1; transform: none; }
+  54%, 92% { opacity: 0.3; transform: scale(0.96); }
+  100% { opacity: 0; transform: scale(0.85); }
+}
+
+@keyframes wire {
+  0%, 9% { stroke-dashoffset: 100; opacity: 1; }
+  28%, 90% { stroke-dashoffset: 0; opacity: 1; }
+  97%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes pulse {
+  0%, 27% { stroke-dashoffset: 7; opacity: 0; }
+  29% { opacity: 1; }
+  46% { stroke-dashoffset: -93; opacity: 1; }
+  48%, 100% { stroke-dashoffset: -93; opacity: 0; }
+}
+
+@keyframes aptTile {
+  0%, 46% { opacity: 0.2; }
+  52%, 94% { opacity: 1; }
+  100% { opacity: 0.2; }
+}
+
+@keyframes phoneGlow {
+  0%, 46% { opacity: 0.12; }
+  56%, 92% { opacity: 1; }
+  100% { opacity: 0.12; }
+}
+
+@keyframes capA {
+  0%, 46% { opacity: 1; }
+  52%, 96% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes capB {
+  0%, 48% { opacity: 0.3; }
+  54%, 94% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+/* ── AI 코파일럿: 묻고 → 듣고 → 빌딩이 답한다 (네 장면 24초 — 답을 읽을 시간이 장면마다 4초쯤) ── */
+
+.ai {
+  --period: 24s;
+  --step: 6s;
+}
+
+.q { opacity: 0; }
+.a { opacity: 0; }
+.hl { opacity: 0; }
+.q[data-static], .a[data-static], .hl[data-static] { opacity: 1; }
+
+.ai[data-play] .q {
+  animation: q 24s cubic-bezier(0.16, 1, 0.3, 1) infinite both;
+  animation-delay: calc(var(--i) * 6s - 24s);
+}
+.ai[data-play] .a {
+  animation: a 24s cubic-bezier(0.16, 1, 0.3, 1) infinite both;
+  animation-delay: calc(var(--i) * 6s - 24s);
+}
+.ai[data-play] .hl {
+  animation: hl 24s ease infinite both;
+  animation-delay: calc(var(--i) * 6s - 24s);
+}
+
+/* 말하는 쪽(오른쪽)부터 글자가 차오른다 */
+@keyframes q {
+  0% { opacity: 0; clip-path: inset(0 0 0 100%); }
+  1% { opacity: 1; }
+  5% { clip-path: inset(0 0 0 0); }
+  22.5% { opacity: 1; clip-path: inset(0 0 0 0); }
+  24.5%, 100% { opacity: 0; clip-path: inset(0 0 0 0); }
+}
+
+@keyframes a {
+  0%, 6.5% { opacity: 0; transform: translateY(10px); }
+  9%, 22.5% { opacity: 1; transform: none; }
+  24.5%, 100% { opacity: 0; transform: none; }
+}
+
+@keyframes hl {
+  0%, 6% { opacity: 0; }
+  8.5%, 22.5% { opacity: 1; }
+  24.5%, 100% { opacity: 0; }
+}
+
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 1.75rem;
+}
+
+.wave i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--glow);
+  transform: scaleY(0.35);
+}
+
+.ai[data-play] .wave { animation: env 24s linear infinite; }
+.ai[data-play] .wave i {
+  animation: bar 0.8s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -97ms);
+}
+
+/* 말하는 동안만 파형이 선다 — 네 장면의 앞부분 */
+@keyframes env {
+  0%, 0.5% { opacity: 0.3; }
+  1%, 5.5% { opacity: 1; }
+  7%, 25.5% { opacity: 0.3; }
+  26%, 30.5% { opacity: 1; }
+  32%, 50.5% { opacity: 0.3; }
+  51%, 55.5% { opacity: 1; }
+  57%, 75.5% { opacity: 0.3; }
+  76%, 80.5% { opacity: 1; }
+  82%, 100% { opacity: 0.3; }
+}
+
+@keyframes bar {
+  from { transform: scaleY(0.2); }
+  to { transform: scaleY(1); }
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid var(--glow);
+  opacity: 0;
+}
+
+[data-play] .ring { animation: ring 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+[data-play] .ring + .ring { animation-delay: 1.1s; }
+
+@keyframes ring {
+  from { transform: scale(1); opacity: 0.65; }
+  to { transform: scale(2); opacity: 0; }
+}
+
+.tab { opacity: 0.45; }
+.tab[data-static] { opacity: 1; color: var(--glow); }
+
+.ai[data-play] .tab {
+  animation: tab 24s ease infinite both;
+  animation-delay: calc(var(--i) * 6s - 24s);
+}
+
+@keyframes tab {
+  0%, 23% { opacity: 1; color: var(--glow); }
+  25%, 100% { opacity: 0.45; color: #fff; }
+}
+
+/* ── 해결 방식 ① 레일: 불빛이 지나가며 단계가 차례로 켜진다(한 번) ── */
+
+.rail {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.railStep {
+  position: relative;
+  padding-top: 2.25rem;
+}
+
+.railDot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 9999px;
+  background: var(--dot);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--dot) 16%, transparent);
+}
+
+.railStep:not(:last-child)::before,
+.railStep:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 1.5rem;
+  right: -1.5rem;
+  top: 0.375rem;
+  height: 2px;
+}
+
+.railStep:not(:last-child)::before { background: #e2e8f0; }
+
+.railStep:not(:last-child)::after {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--dot) 30%, transparent), var(--dot));
+  transform-origin: left center;
+}
+
+:global(.js-reveal) .railStep { opacity: 0.3; }
+:global(.js-reveal) .railStep::after { transform: scaleX(0); }
+:global(.js-reveal) .railDot { background: #cbd5e1; box-shadow: none; }
+
+.rail:global(.on) .railStep {
+  animation: stepIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(0.2s + var(--i) * 0.4s);
+}
+
+.rail:global(.on) .railStep:not(:last-child)::after {
+  animation: traceX 0.4s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+  animation-delay: calc(0.34s + var(--i) * 0.4s);
+}
+
+.rail:global(.on) .railDot {
+  animation: ignite 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(0.2s + var(--i) * 0.4s);
+}
+
+@keyframes stepIn {
+  from { opacity: 0.3; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes traceX { to { transform: scaleX(1); } }
+@keyframes traceY { to { transform: scaleY(1); } }
+
+@keyframes ignite {
+  0% { background: #cbd5e1; box-shadow: 0 0 0 0 transparent; }
+  45% { background: var(--dot); box-shadow: 0 0 0 9px color-mix(in srgb, var(--dot) 24%, transparent); }
+  100% { background: var(--dot); box-shadow: 0 0 0 5px color-mix(in srgb, var(--dot) 16%, transparent); }
+}
+
+@media (max-width: 1023px) {
+  .rail { grid-template-columns: 1fr; gap: 0; }
+  .railStep { padding-top: 0; padding-left: 2.25rem; padding-bottom: 2rem; }
+  .railStep:not(:last-child)::before,
+  .railStep:not(:last-child)::after {
+    left: 0.375rem;
+    right: auto;
+    top: 1.5rem;
+    bottom: -0.25rem;
+    width: 2px;
+    height: auto;
+  }
+  .railStep:not(:last-child)::after {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--dot) 30%, transparent), var(--dot));
+    transform-origin: top center;
+  }
+  :global(.js-reveal) .railStep::after { transform: scaleY(0); }
+  .rail:global(.on) .railStep:not(:last-child)::after { animation-name: traceY; }
+}
+
+/* ── 해결 방식 ② 고리: 감지 → … → 실행·학습 → 다시 감지 (10초에 한 바퀴) ── */
+
+.orbit { transform-box: view-box; transform-origin: 200px 200px; }
+.cycle[data-play] .orbit { animation: spin 10s linear infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.node {
+  background: #fff;
+  color: #0f172a;
+  border-color: #e2e8f0;
+}
+
+.cycle[data-play] .node,
+.cycle[data-play] .cycleItem {
+  animation-duration: 10s;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  animation-delay: calc(var(--i) * 2s - 10s);
+}
+
+.cycle[data-play] .node { animation-name: node; }
+.cycle[data-play] .cycleItem { animation-name: cycleItem; }
+
+@keyframes node {
+  0%, 13% {
+    background: var(--dot);
+    color: #fff;
+    border-color: var(--dot);
+    box-shadow: 0 0 0 9px color-mix(in srgb, var(--dot) 16%, transparent);
+  }
+  22%, 100% { background: #fff; color: #0f172a; border-color: #e2e8f0; box-shadow: none; }
+}
+
+@keyframes cycleItem {
+  0%, 13% { background: color-mix(in srgb, var(--dot) 9%, #fff); }
+  22%, 100% { background: transparent; }
+}
+
+/* ── 해결 방식 ③ 모이는 판: 네 영역의 신호가 입주민 앱으로 ── */
+
+.hub {
+  --gap: 3.5rem;
+}
+
+.spoke {
+  position: relative;
+}
+
+/* 넓은 화면: 왼쪽 카드는 오른쪽으로, 오른쪽 카드는 왼쪽으로 선을 뻗어 가운데 앱에 닿는다 */
+@media (min-width: 1024px) {
+  .spoke::before,
+  .spoke::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    height: 2px;
+  }
+
+  .spoke::before {
+    width: var(--gap);
+    background: #e2e8f0;
+  }
+
+  .spoke::after {
+    width: 0.625rem;
+    height: 0.625rem;
+    margin-top: calc(-0.3125rem + 1px);
+    border-radius: 9999px;
+    background: var(--dot);
+    box-shadow: 0 0 10px 2px color-mix(in srgb, var(--dot) 45%, transparent);
+    opacity: 0;
+  }
+
+  .spokeL::before { left: 100%; }
+  .spokeL::after { left: 100%; }
+  .spokeR::before { right: 100%; }
+  .spokeR::after { right: 100%; }
+
+  .hub[data-play] .spokeL::after { animation: toRight 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite; animation-delay: calc(var(--i) * 0.6s); }
+  .hub[data-play] .spokeR::after { animation: toLeft 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite; animation-delay: calc(var(--i) * 0.6s); }
+}
+
+@keyframes toRight {
+  0% { transform: translateX(0); opacity: 0; }
+  15% { opacity: 1; }
+  70% { transform: translateX(calc(var(--gap) - 0.625rem)); opacity: 1; }
+  80%, 100% { transform: translateX(calc(var(--gap) - 0.625rem)); opacity: 0; }
+}
+
+@keyframes toLeft {
+  0% { transform: translateX(0); opacity: 0; }
+  15% { opacity: 1; }
+  70% { transform: translateX(calc(0.625rem - var(--gap))); opacity: 1; }
+  80%, 100% { transform: translateX(calc(0.625rem - var(--gap))); opacity: 0; }
+}
+
+/* 좁은 화면: 앱이 위에 서고, 카드 왼쪽의 세로 레일을 타고 신호가 올라간다 */
+@media (max-width: 1023px) {
+  .hubList {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .hubList::before {
+    content: '';
+    position: absolute;
+    left: 0.4375rem;
+    top: -1.5rem;
+    bottom: 1.5rem;
+    width: 2px;
+    background: #e2e8f0;
+  }
+
+  .spoke::before {
+    content: '';
+    position: absolute;
+    left: -1.0625rem;
+    top: 1.75rem;
+    width: 1.0625rem;
+    height: 2px;
+    background: #e2e8f0;
+  }
+
+  .spoke::after {
+    content: '';
+    position: absolute;
+    left: -1.375rem;
+    top: 1.5rem;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 9999px;
+    background: var(--dot);
+    box-shadow: 0 0 10px 2px color-mix(in srgb, var(--dot) 45%, transparent);
+    opacity: 0;
+  }
+
+  .hub[data-play] .spoke::after { animation: upward 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite; animation-delay: calc(var(--i) * 0.6s); }
+}
+
+@keyframes upward {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  75% { transform: translateY(calc(-1 * var(--rise, 6rem))); opacity: 1; }
+  85%, 100% { transform: translateY(calc(-1 * var(--rise, 6rem))); opacity: 0; }
+}
+
+.hubCore {
+  position: relative;
+}
+
+.hubCore::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 1.75rem;
+  border: 2px solid var(--dot);
+  opacity: 0;
+}
+
+.hub[data-play] .hubCore::after { animation: halo 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+
+@keyframes halo {
+  0% { transform: scale(1); opacity: 0; }
+  60% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.08); opacity: 0; }
+}
+
+/* ── 목록이 목록으로 들어온다(한 번) ── */
+
+:global(.js-reveal) .stagger > * {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.stagger:global(.on) > * {
+  animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--i) * 80ms);
+}
+
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+/* ── 권한: 예약자만 열리고, 다른 사람은 잠기고, 끝나면 꺼진다 ── */
+
+.swapA { opacity: 0; }
+.swapB { opacity: 1; }
+[data-play] .swapA { animation: swapA 3.2s ease infinite; }
+[data-play] .swapB { animation: swapB 3.2s ease infinite; }
+
+@keyframes swapA {
+  0%, 32% { opacity: 1; }
+  42%, 90% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes swapB {
+  0%, 32% { opacity: 0; }
+  42%, 90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+[data-play] .shake { animation: shake 3.2s ease infinite; transform-origin: 50% 20%; }
+
+@keyframes shake {
+  0%, 62% { transform: rotate(0deg); }
+  66% { transform: rotate(-10deg); }
+  70% { transform: rotate(9deg); }
+  74% { transform: rotate(-6deg); }
+  78% { transform: rotate(3deg); }
+  82%, 100% { transform: rotate(0deg); }
+}
+
+.mine {
+  position: relative;
+}
+
+.mine::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 0.5rem;
+  border: 2px solid var(--dot);
+  opacity: 0;
+}
+
+[data-play] .mine::after { animation: halo 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+
+.powerOff { color: var(--dot); }
+[data-play] .powerOff { animation: powerOff 3.2s ease infinite; }
+
+@keyframes powerOff {
+  0%, 38% { color: var(--dot); opacity: 1; transform: none; }
+  50%, 88% { color: #94a3b8; opacity: 0.55; transform: scale(0.92); }
+  100% { color: var(--dot); opacity: 1; transform: none; }
+}
+
+/* ── 문 옆 태블릿: 예약 현황판 상태가 바뀌고, 좌석이 찼다 비었다 한다 ── */
+
+.tablets {
+  --period: 12s;
+  --step: 3s;
+}
+
+.seatLive { background: #e2e8f0; }
+.seatLive[data-on] { background: var(--dot); }
+
+[data-play] .seatLive {
+  animation: seatLive 5s ease infinite;
+  animation-delay: var(--d);
+}
+
+@keyframes seatLive {
+  0%, 45% { background: #e2e8f0; }
+  52%, 92% { background: var(--dot); }
+  100% { background: #e2e8f0; }
+}
+
+/* ── 음성: 받아쓰기 줄이 차오르고, 스피커에서 소리가 퍼진다 ── */
+
+.typeLine {
+  transform-origin: left center;
+}
+
+[data-play] .typeLine {
+  animation: typeLine 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation-delay: calc(var(--i) * 0.35s);
+}
+
+@keyframes typeLine {
+  0% { transform: scaleX(0); }
+  30%, 85% { transform: scaleX(1); }
+  100% { transform: scaleX(0); opacity: 0; }
+}
+
+[data-play] .soundWave {
+  animation: soundWave 1.8s ease-out infinite;
+  animation-delay: calc(var(--i) * 0.25s);
+}
+
+@keyframes soundWave {
+  0% { opacity: 0.15; }
+  35% { opacity: 1; }
+  100% { opacity: 0.15; }
+}
+
+.focusFrame {
+  position: relative;
+}
+
+.focusFrame::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 0.375rem;
+  border: 2px solid var(--glow);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--glow) 60%, transparent);
+}
+
+[data-play] .focusFrame::after { animation: frameBlink 2.4s ease infinite; }
+
+@keyframes frameBlink {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+/* ── 세대 평면도: 기기 자리가 숨 쉬고, 범례에 올리면 그 기기만 남는다 ── */
+
+.spot {
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid var(--dot);
+  opacity: 0;
+}
+
+[data-play] .spot::after {
+  animation: ping 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation-delay: calc(var(--i) * 0.22s);
+}
+
+@keyframes ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  70%, 100% { transform: scale(2.1); opacity: 0; }
+}
+
+.plan:has(li[data-k]:hover) .spot { opacity: 0.18; }
+.plan:has(li[data-k='lamp']:hover) .spot[data-k='lamp'],
+.plan:has(li[data-k='curtain']:hover) .spot[data-k='curtain'],
+.plan:has(li[data-k='fan']:hover) .spot[data-k='fan'],
+.plan:has(li[data-k='alarm']:hover) .spot[data-k='alarm'],
+.plan:has(li[data-k='tv']:hover) .spot[data-k='tv'] {
+  opacity: 1;
+  transform: scale(1.18);
+}
+
+/* ── 단계 패키지: 블록이 아래에서부터 쌓인다(한 번) ── */
+
+.block { transform-origin: bottom center; }
+:global(.js-reveal) .block { transform: scaleY(0); }
+
+.tiers:global(.on) .block {
+  animation: grow 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(0.15s + var(--c) * 0.28s + var(--b) * 0.14s);
+}
+
+@keyframes grow { to { transform: none; } }
+
+/* ── 제품 화면: 어두운 방에서 판이 켜진다(시옷 페이지와 같은 연출) ── */
+
+.lit {
+  --lit: 1;
+  position: relative;
+}
+
+:global(.js-reveal) .lit { --lit: 0; }
+:global(.js-reveal) .lit:global(.on) { --lit: 1; }
+
+.bloom {
+  position: absolute;
+  inset: -12% -8% -20%;
+  border-radius: 50%;
+  background: radial-gradient(
+    58% 54% at 50% 46%,
+    color-mix(in srgb, var(--glow) 38%, transparent) 0%,
+    color-mix(in srgb, var(--glow) 16%, transparent) 40%,
+    transparent 72%
+  );
+  opacity: var(--lit);
+  transition: opacity 1.1s ease 0.2s;
+  pointer-events: none;
+}
+
+.panel {
+  position: relative;
+  opacity: var(--lit);
+  transform: translateY(calc((1 - var(--lit)) * 2.5rem)) scale(calc(0.97 + var(--lit) * 0.03));
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+}
+
+.panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(102deg, transparent 34%, rgba(255, 255, 255, 0.45) 47%, transparent 60%);
+  transform: translateX(-115%);
+  opacity: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.lit:global(.on) .panel::after { animation: sheen 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.5s; }
+
+@keyframes sheen {
+  0% { transform: translateX(-115%); opacity: 0; }
+  22% { opacity: 0.4; }
+  100% { transform: translateX(115%); opacity: 0; }
+}
+
+[data-play] .float { animation: float 6s ease-in-out infinite; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ── 모션 최소화: 모든 그림이 대표 장면에 멈춘다 ── */
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.js-reveal) .railStep,
+  :global(.js-reveal) .stagger > * { opacity: 1; transform: none; }
+  :global(.js-reveal) .railStep::after,
+  :global(.js-reveal) .block { transform: none; }
+  :global(.js-reveal) .railDot { background: var(--dot); }
+  :global(.js-reveal) .lit { --lit: 1; }
+
+  .rail:global(.on) .railStep,
+  .rail:global(.on) .railStep:not(:last-child)::after,
+  .rail:global(.on) .railDot,
+  .stagger:global(.on) > *,
+  .tiers:global(.on) .block,
+  .lit:global(.on) .panel::after { animation: none; }
+
+  .bloom, .panel { transition: none; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   여러 솔루션이 나눠 쓰는 그림 — 칸 수가 솔루션마다 달라서, 한 바퀴(--period)를
+   칸 수(data-n)로 나눈다. 칸 하나의 몫은 --step, 칸마다 --i.
+   - .turn  자막처럼 차례로 바뀌는 글(아래에서 올라와 머물다 사라진다)
+   - .win   그 칸 차례일 때만 켜지는 불빛(켜짐 표시·강조 테두리)
+   data-n은 그 칸들을 감싸는 요소에 둔다(CSS 모듈은 맨 속성 선택자를 못 쓰므로 한 바퀴 길이는 칸 쪽에 매긴다).
+   ───────────────────────────────────────────────────────────── */
+
+.turn, .win, .toast, .toastList, .leafL, .leafR, .walker, .gateLamp { --step: 3s; }
+[data-n='2'] .turn, [data-n='2'] .win, [data-n='2'] .toast, .toastList[data-n='2'], [data-n='2'] .toastList { --period: calc(var(--step) * 2); }
+[data-n='3'] .turn, [data-n='3'] .win, [data-n='3'] .toast, .toastList[data-n='3'], [data-n='3'] .toastList { --period: calc(var(--step) * 3); }
+[data-n='4'] .turn, [data-n='4'] .win, [data-n='4'] .toast, .toastList[data-n='4'], [data-n='4'] .toastList { --period: calc(var(--step) * 4); }
+[data-n='5'] .turn, [data-n='5'] .win, [data-n='5'] .toast, .toastList[data-n='5'], [data-n='5'] .toastList { --period: calc(var(--step) * 5); }
+[data-n='6'] .turn, [data-n='6'] .win, [data-n='6'] .toast, .toastList[data-n='6'], [data-n='6'] .toastList { --period: calc(var(--step) * 6); }
+
+.turn,
+.win { opacity: 0; }
+.turn[data-static],
+.win[data-static] { opacity: 1; }
+
+[data-play] .turn,
+[data-play] .win {
+  animation-duration: var(--period);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  animation-delay: calc(var(--i) * var(--step) - var(--period));
+}
+[data-play] .turn { animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+[data-play] .win { animation-timing-function: ease; }
+
+[data-play] [data-n='2'] .turn, [data-play][data-n='2'] .turn { animation-name: turn2; }
+[data-play] [data-n='3'] .turn, [data-play][data-n='3'] .turn { animation-name: turn3; }
+[data-play] [data-n='4'] .turn, [data-play][data-n='4'] .turn { animation-name: turn4; }
+[data-play] [data-n='5'] .turn, [data-play][data-n='5'] .turn { animation-name: turn5; }
+[data-play] [data-n='6'] .turn, [data-play][data-n='6'] .turn { animation-name: turn6; }
+[data-play] [data-n='2'] .win, [data-play][data-n='2'] .win { animation-name: win2; }
+[data-play] [data-n='3'] .win, [data-play][data-n='3'] .win { animation-name: win3; }
+[data-play] [data-n='4'] .win, [data-play][data-n='4'] .win { animation-name: win4; }
+[data-play] [data-n='5'] .win, [data-play][data-n='5'] .win { animation-name: win5; }
+[data-play] [data-n='6'] .win, [data-play][data-n='6'] .win { animation-name: win6; }
+
+@keyframes turn2 { 0% { opacity: 0; transform: translateY(8px); } 3%, 47% { opacity: 1; transform: none; } 50%, 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes turn3 { 0% { opacity: 0; transform: translateY(8px); } 2.5%, 30.5% { opacity: 1; transform: none; } 33.3%, 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes turn4 { 0% { opacity: 0; transform: translateY(8px); } 2%, 22.5% { opacity: 1; transform: none; } 25%, 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes turn5 { 0% { opacity: 0; transform: translateY(8px); } 1.6%, 18% { opacity: 1; transform: none; } 20%, 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes turn6 { 0% { opacity: 0; transform: translateY(8px); } 1.4%, 15% { opacity: 1; transform: none; } 16.7%, 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes win2 { 0% { opacity: 0; } 6%, 44% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes win3 { 0% { opacity: 0; } 4%, 29% { opacity: 1; } 33.3%, 100% { opacity: 0; } }
+@keyframes win4 { 0% { opacity: 0; } 3%, 22% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes win5 { 0% { opacity: 0; } 2.4%, 17.6% { opacity: 1; } 20%, 100% { opacity: 0; } }
+@keyframes win6 { 0% { opacity: 0; } 2%, 14.7% { opacity: 1; } 16.7%, 100% { opacity: 0; } }
+
+/* 신호 한 방울이 선을 타고 흐른다(선마다 엇갈려서). 선은 pathLength=100 */
+.drip { stroke-dasharray: 6 94; stroke-dashoffset: 6; opacity: 0; }
+[data-play] .drip { animation: drip 2.4s linear infinite; animation-delay: calc(var(--i) * -0.55s); }
+@keyframes drip {
+  0% { stroke-dashoffset: 6; opacity: 0; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { stroke-dashoffset: -94; opacity: 0; }
+}
+
+/* 가운데 핵 — 숨 쉬는 테두리 */
+.core { position: relative; }
+.core::before,
+.core::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--glow);
+  opacity: 0;
+}
+[data-play] .core::before,
+[data-play] .core::after { animation: ring 2.4s ease-out infinite; }
+[data-play] .core::after { animation-delay: 1.2s; }
+
+/* 문이 열렸다 닫힌다 — 칸마다 한 번(--step) */
+.leafL,
+.leafR { transform-box: fill-box; transition: none; }
+.leafL { transform-origin: left center; }
+.leafR { transform-origin: right center; }
+[data-play] .leafL { animation: leafL var(--step) cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+[data-play] .leafR { animation: leafR var(--step) cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+@keyframes leafL { 0%, 18% { transform: none; } 34%, 70% { transform: translateX(-88%); } 88%, 100% { transform: none; } }
+@keyframes leafR { 0%, 18% { transform: none; } 34%, 70% { transform: translateX(88%); } 88%, 100% { transform: none; } }
+.walker { opacity: 0; }
+[data-play] .walker { animation: walker var(--step) ease-in-out infinite; }
+@keyframes walker {
+  0%, 26% { opacity: 0; transform: translateY(16px); }
+  36% { opacity: 1; }
+  66% { opacity: 1; transform: translateY(-30px); }
+  76%, 100% { opacity: 0; transform: translateY(-40px); }
+}
+/* 문 위 표시등 — 열리는 동안 켜진다 */
+.gateLamp { opacity: 0.25; }
+[data-play] .gateLamp { animation: gateLamp var(--step) ease infinite; }
+@keyframes gateLamp { 0%, 18% { opacity: 0.25; } 26%, 72% { opacity: 1; } 84%, 100% { opacity: 0.25; } }
+
+/* 현황판 칸 — 상태 층이 칸마다 엇갈려 바뀐다 */
+.cell { position: relative; }
+.cell > .win { position: absolute; inset: 0; }
+
+/* ── 숫자 · 전후 비교 · 알림 ── */
+
+.figure { display: inline-block; }
+:global(.js-reveal) .stat .figure { opacity: 0; transform: translateY(14px) scale(0.96); }
+.stat:global(.on) .figure {
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(0.15s + var(--i) * 0.18s);
+}
+.statBar { transform-origin: left center; }
+:global(.js-reveal) .stat .statBar { transform: scaleX(0); }
+.stat:global(.on) .statBar {
+  animation: traceX 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: calc(0.35s + var(--i) * 0.18s);
+}
+
+.strike { position: relative; }
+.strike::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 52%;
+  height: 2px;
+  background: #94a3b8;
+  transform-origin: left center;
+}
+:global(.js-reveal) .compare .strike::after { transform: scaleX(0); }
+.compare:global(.on) .strike::after {
+  animation: traceX 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: calc(0.4s + var(--i) * 0.22s);
+}
+:global(.js-reveal) .compare .after { opacity: 0; transform: translateX(-8px); }
+.compare:global(.on) .after {
+  animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(0.8s + var(--i) * 0.22s);
+}
+
+/* 폰 알림 — 위에서 내려와 쌓였다가 한 바퀴 뒤 비워진다 */
+.toast { opacity: 1; }
+[data-play] .toast { animation: toast var(--period) cubic-bezier(0.16, 1, 0.3, 1) infinite both; animation-delay: calc(var(--i) * var(--step) - var(--period)); }
+@keyframes toast {
+  0% { opacity: 0; transform: translateY(-18px) scale(0.97); }
+  4%, 100% { opacity: 1; transform: none; }
+}
+[data-play] .toastList { animation: toastList var(--period) ease infinite; }
+@keyframes toastList { 0%, 94% { opacity: 1; } 97% { opacity: 0; } 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.js-reveal) .stat .figure,
+  :global(.js-reveal) .compare .after { opacity: 1; transform: none; }
+  :global(.js-reveal) .stat .statBar,
+  :global(.js-reveal) .compare .strike::after { transform: none; }
+  .stat:global(.on) .figure,
+  .stat:global(.on) .statBar,
+  .compare:global(.on) .strike::after,
+  .compare:global(.on) .after { animation: none; }
+}

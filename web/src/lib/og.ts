@@ -1,5 +1,6 @@
 import { sceneBySlug } from '@/lib/scenes';
 import { fieldBySlug } from '@/lib/fields';
+import { spaceSolutionBySlug } from '@/lib/space-solutions';
 import { getPost, isHiddenCategory } from '@/lib/posts';
 
 /**
@@ -92,7 +93,7 @@ function knownTitle(path: string): string | null {
   const [section, slug, ...rest] = path.split('/').filter(Boolean);
   if (!slug || rest.length) return null;
   if (section === 'siot') return sceneBySlug(slug)?.title ?? null;
-  if (section === 'solutions') return fieldBySlug(slug)?.title ?? null;
+  if (section === 'solutions') return fieldBySlug(slug)?.title ?? spaceSolutionBySlug(slug)?.title ?? null;
   return null;
 }
 

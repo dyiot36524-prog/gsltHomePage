@@ -11,6 +11,7 @@
  *   SEO_DELAY=250 node scripts/seo-check.mjs https://www.gslt.kr
  */
 
+import { readFileSync } from 'node:fs';
 import LIMITS from '../src/lib/seo-limits.json' with { type: 'json' };
 
 const BASE = (process.argv[2] || 'https://www.gslt.kr').replace(/\/$/, '');
@@ -41,6 +42,11 @@ const ROUTES = [
   '/solutions/unmanned-automation', '/solutions/ai-building-bms', '/solutions/ai-office',
   '/siot/meeting-room', '/siot/lounge', '/siot/restroom',
 ];
+// 한국어판만 있는 페이지(공간별 IoT 솔루션, src/lib/space-solutions.ts). 한국어 검사는 같이 받고,
+// 외국어 판 검사 대신 '다른 언어 판을 알리지 않는가 · 외국어 주소는 404인가'를 본다. 페이지를 늘리면 여기도 늘린다.
+// 한국어 전용 공간별 솔루션 쪽 — 이름표(space-names.ts)가 18종의 원본이다
+const KO_ONLY = [...readFileSync(new URL('../src/lib/space-names.ts', import.meta.url), 'utf8').matchAll(/^  '([a-z0-9-]+)': \{ name:/gm)].map((m) => `/solutions/${m[1]}`);
+ROUTES.push(...KO_ONLY);
 
 let fail = 0;
 const bad = (msg) => { fail++; console.log(`  ✗ ${msg}`); };
@@ -306,6 +312,14 @@ console.log('\n══ 외국어 판 ══');
 
   for (const route of ROUTES) {
     const koHtml = pages.get(route);
+    if (KO_ONLY.includes(route)) {
+      if (koHtml && Object.keys(hreflangOf(koHtml)).length) bad(`${route} (ko 전용) hreflang이 있다`);
+      for (const l of Object.keys(LANGS)) {
+        const { status } = await text(`${BASE}/${l}${route}`);
+        if (status !== 404) bad(`/${l}${route} HTTP ${status} — 한국어 전용 페이지는 외국어 판이 없어야 한다`);
+      }
+      continue;
+    }
     if (koHtml) {
       const alt = hreflangOf(koHtml);
       const missing = ['ko', 'en', 'zh-CN', 'ja', 'x-default'].filter((k) => !alt[k]);

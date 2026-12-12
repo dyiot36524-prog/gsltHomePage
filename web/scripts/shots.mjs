@@ -42,12 +42,14 @@ for (const vp of VIEWPORTS) {
   await page.setViewport(vp);
   for (const [name, route] of ROUTES) {
     await page.goto(BASE + route, { waitUntil: 'networkidle0', timeout: 60000 });
-    // 지연 로드 이미지가 뷰포트 밖에 있으면 비어 보이므로 한 번 훑고 되돌린다
+    // 지연 로드 이미지와 화면에 들어올 때 나타나는 블록이 비어 보이지 않게, 한 화면씩 내려가며 훑고 되돌린다
     await page.evaluate(async () => {
-      window.scrollTo(0, document.body.scrollHeight);
-      await new Promise((r) => setTimeout(r, 400));
-      window.scrollTo(0, 0);
-      await new Promise((r) => setTimeout(r, 250));
+      for (let y = 0; y < document.body.scrollHeight; y += innerHeight * 0.8) {
+        window.scrollTo({ top: y, behavior: 'instant' }); // 사이트의 smooth 스크롤을 건너뛴다
+        await new Promise((r) => setTimeout(r, 120));
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      await new Promise((r) => setTimeout(r, 1500));
     });
     const file = path.join(OUT, `${vp.name}-${name}.png`);
     await page.screenshot({ path: file, fullPage: true });

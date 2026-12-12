@@ -68,6 +68,8 @@ type PageSeoInput = {
    * 제목 그림보다 설득력이 큰 사진이 있는 페이지만 지정한다(회사소개의 시상식 사진 등).
    */
   image?: string;
+  /** 한국어판만 있는 페이지(공간별 IoT 솔루션). 다른 언어 판을 알리지 않는다(hreflang 없음). */
+  koOnly?: boolean;
 };
 
 /**
@@ -81,7 +83,7 @@ type PageSeoInput = {
  * 전에는 여기서 `제목 | GSLT`를 따로 조립해, 틀을 바꾸면 검색 제목과 공유 제목이
  * 서로 다른 상호를 달고 나갈 수 있었다.
  */
-export function pageSeo({ locale = DEFAULT_LOCALE, title, description, path, image }: PageSeoInput): Metadata {
+export function pageSeo({ locale = DEFAULT_LOCALE, title, description, path, image, koOnly }: PageSeoInput): Metadata {
   // 글자 수 상한은 한글 기준이다(구글이 보여 주는 폭). 외국어는 seo-check가 따로 본다.
   if (locale === DEFAULT_LOCALE) {
     const full = TITLE_TEMPLATE.replace('%s', title);
@@ -100,7 +102,7 @@ export function pageSeo({ locale = DEFAULT_LOCALE, title, description, path, ima
     // languages는 같은 페이지의 다른 언어 판(hreflang)이다.
     alternates: {
       canonical: localePath(locale, path),
-      languages: languageAlternates(path),
+      languages: koOnly ? undefined : languageAlternates(path),
       types: { 'application/rss+xml': `${SITE.url}/rss.xml` },
     },
     openGraph: {

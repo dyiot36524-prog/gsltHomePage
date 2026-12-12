@@ -13,6 +13,8 @@ import { NoBreak } from '@/lib/nobreak';
 import { getLocale } from '@/i18n/server';
 import { localePath } from '@/i18n/config';
 import { fields } from '@/i18n/messages/fields';
+import { SPACE_SOLUTIONS, spaceSolutionBySlug } from '@/lib/space-solutions';
+import SpaceSolutionView, { RelatedSpaceSolutions } from '@/components/SpaceSolutionView';
 
 /**
  * 구축 분야 랜딩 — 검색어 하나에 한 장.
@@ -29,12 +31,15 @@ import { fields } from '@/i18n/messages/fields';
  *
  * 영어·중국어·일본어 판(app/[lang]/solutions/[slug])도 이 파일이 그린다. 분야 본문은 fieldBySlugFor()가
  * 그 언어로 입혀 주고, 화면 글자는 i18n/messages/fields에 있다. 구조화 데이터도 그 언어 글자로 나간다.
+ *
+ * 같은 주소 아래 공간별 IoT 솔루션(lib/space-solutions.ts)도 있다 — slug가 그쪽이면 SpaceSolutionView가 그린다.
+ * 그쪽은 한국어판만 있어 외국어 판(app/[lang]/solutions/[slug])은 분야 여섯 장만 만든다.
  */
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return FIELDS.map((f) => ({ slug: f.slug }));
+  return [...FIELDS, ...SPACE_SOLUTIONS].map((f) => ({ slug: f.slug }));
 }
 
 type Props = { params: Promise<{ slug: string }> };
@@ -42,6 +47,8 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const locale = await getLocale();
+  const s = locale === 'ko' ? spaceSolutionBySlug(slug) : undefined;
+  if (s) return pageSeo({ title: s.title, description: s.description, path: `/solutions/${s.slug}`, koOnly: true });
   const f = fieldBySlugFor(locale, slug);
   if (!f) return {};
   return pageSeo({ locale, title: f.title, description: f.description, path: `/solutions/${f.slug}` });
@@ -61,6 +68,8 @@ export default async function FieldPage({ params }: Props) {
   const { slug } = await params;
   const locale = await getLocale();
   const t = fields[locale];
+  const s = locale === 'ko' ? spaceSolutionBySlug(slug) : undefined;
+  if (s) return <SpaceSolutionView s={s} />;
   const f = fieldBySlugFor(locale, slug);
   if (!f) notFound();
 
@@ -211,6 +220,9 @@ export default async function FieldPage({ params }: Props) {
               ))}
             </dl>
           </section>
+
+          {/* 이 분야를 구체 솔루션으로 다룬 공간별 IoT 솔루션 — 한국어판만 있어 한국어 화면에서만 잇는다. */}
+          {locale === 'ko' && <RelatedSpaceSolutions path={path} />}
 
           {/* 다른 분야로. 검색으로 한 장에 들어온 사람이 이 회사의 나머지 범위를 보는 길이고,
               검색엔진에게는 여섯 장이 한 묶음이라는 신호다. */}

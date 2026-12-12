@@ -11,7 +11,7 @@ import { ChevronDown, Globe } from '@/components/Icon';
  * 링크는 <a>다. 한국어와 외국어는 루트 레이아웃이 달라(<html lang>부터 다르다) 어차피 문서를 새로 받는다.
  * 여는 방법은 솔루션 메뉴와 같이 클릭·키보드 하나다(SolutionsMenu 설명).
  */
-export default function LanguageMenu({ overlay = false, label }: { overlay?: boolean; label: string }) {
+export default function LanguageMenu({ overlay = false, label, koOnly = false }: { overlay?: boolean; label: string; koOnly?: boolean }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -75,7 +75,7 @@ export default function LanguageMenu({ overlay = false, label }: { overlay?: boo
         {LOCALES.map((l) => (
           <li key={l}>
             <a
-              href={localePath(l, path)}
+              href={localePath(l, koOnly && l !== 'ko' ? '/' : path)}
               hrefLang={HTML_LANG[l]}
               lang={HTML_LANG[l]}
               aria-current={l === locale ? 'true' : undefined}

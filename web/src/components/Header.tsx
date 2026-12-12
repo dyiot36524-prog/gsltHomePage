@@ -23,9 +23,12 @@ import { common, solutionsFor } from '@/i18n/messages/common';
 export default async function Header({
   active = '' as NavKey,
   overlay = false,
+  koOnly = false,
 }: {
   active?: NavKey;
   overlay?: boolean;
+  /** 한국어판만 있는 페이지 — 언어 고르기가 다른 언어의 같은 주소(404) 대신 그 언어의 홈으로 간다. */
+  koOnly?: boolean;
 }) {
   // 관리자가 끈 메뉴는 내지 않는다. menu 키가 없는 항목(홈·회사소개)은 항상 보인다.
   const [menus, locale] = await Promise.all([getMenuVisibility(), getLocale()]);
@@ -90,7 +93,7 @@ export default async function Header({
           {/* 언어 고르기와 도입 문의. 문의 단추는 휴대폰에서도 보인다 — 아래 가로 스크롤 줄에는 문의가 없어서,
               이게 숨으면 휴대폰에서는 도입 문의로 가는 길이 없었다. 로고 맞은편 자리라 폭은 충분하다. */}
           <div className="flex items-center gap-1 sm:gap-2 z-10">
-            <LanguageMenu overlay={overlay} label={t.header.language} />
+            <LanguageMenu overlay={overlay} label={t.header.language} koOnly={koOnly} />
             <Link href={localePath(locale, '/contact')}
               className="flex items-center gap-2 bg-gslt-500 hover:bg-gslt-400 text-slate-900 px-4 py-2 lg:px-5 lg:py-2.5 rounded-full text-sm font-semibold whitespace-nowrap hover:scale-[1.02] active:scale-[0.98] transition-all duration-500">
               {t.nav.contact}

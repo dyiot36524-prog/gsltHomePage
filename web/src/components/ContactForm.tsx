@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { DEMO_MARK, SCENE_NAMES, type SceneSlug } from '@/lib/scene-names';
+import { SPACE_NAMES, solutionInquiry } from '@/lib/space-names';
 import { DEFAULT_LOCALE, fmt, localePath, type Locale } from '@/i18n/config';
 import type { ContactFormMessages } from '@/i18n/messages/contact';
 import { readFirstTouch } from '@/lib/traffic-source';
@@ -64,6 +65,9 @@ function demoMessage(template: string, slug: SceneSlug, local: SceneNames, korea
 /**
  * 장면 페이지(/siot/*)의 '쇼룸 시연 신청'으로 들어왔을 때의 안내와 미리 채움.
  *
+ * 공간별 IoT 솔루션 페이지(/solutions/*)의 '문의하기'(?solution=slug)도 여기서 '[솔루션명] 문의드립니다'로 미리 채운다.
+ * 안내 문구는 띄우지 않는다 — 내용 칸의 글이 곧 어떤 솔루션 문의인지 말한다.
+ *
  * 시연 신청을 따로 저장하지 않는다 — 문의함은 정해진 칸만 받는다(firestore.rules). 대신 문의 내용
  * 맨 앞에 표식을 넣어 미리 채운다. 알림 메일이 이 표식으로 시연 신청을 알아보고 제목에 표시한다.
  * 모르는 값이 오면 무시하고 일반 문의로 둔다.
@@ -83,17 +87,27 @@ function DemoNotice({
   sceneNames: SceneNames;
   korean: boolean;
 }) {
-  const param = useSearchParams().get('demo') ?? '';
+  const params = useSearchParams();
+  const param = params.get('demo') ?? '';
   const slug = Object.prototype.hasOwnProperty.call(SCENE_NAMES, param) ? (param as SceneSlug) : null;
+  const solution = params.get('solution') ?? '';
+  const solutionName = Object.prototype.hasOwnProperty.call(SPACE_NAMES, solution) ? SPACE_NAMES[solution].name : null;
 
   useEffect(() => {
     const box = messageRef.current;
     if (!box) return;
-    const prefills = new Set(
-      (Object.keys(SCENE_NAMES) as SceneSlug[]).map((s) => demoMessage(t.message, s, sceneNames, korean)),
-    );
-    if (!box.value || prefills.has(box.value)) box.value = slug ? demoMessage(t.message, slug, sceneNames, korean) : '';
-  }, [slug, messageRef, t.message, sceneNames, korean]);
+    const prefills = new Set([
+      ...(Object.keys(SCENE_NAMES) as SceneSlug[]).map((s) => demoMessage(t.message, s, sceneNames, korean)),
+      ...Object.values(SPACE_NAMES).map((n) => solutionInquiry(n.name)),
+    ]);
+    if (!box.value || prefills.has(box.value)) {
+      box.value = slug
+        ? demoMessage(t.message, slug, sceneNames, korean)
+        : solutionName
+          ? solutionInquiry(solutionName)
+          : '';
+    }
+  }, [slug, solutionName, messageRef, t.message, sceneNames, korean]);
 
   if (!slug) return null;
   return (

@@ -13,6 +13,7 @@ import { fmt, localePath } from '@/i18n/config';
 import { getLocale } from '@/i18n/server';
 import { common } from '@/i18n/messages/common';
 import { scenes } from '@/i18n/messages/scenes';
+import { RelatedSpaceSolutions } from '@/components/SpaceSolutionView';
 
 /**
  * 시옷 활용 장면 — 회의실 예약·제어 / 휴게공간 예약·재실 현황판 / 화장실 재실 표시.
@@ -172,6 +173,9 @@ export default async function ScenePage({ params }: Props) {
               ))}
             </dl>
           </section>
+
+          {/* 같은 공간을 솔루션으로 소개한 페이지(공간별 IoT 솔루션) — 한국어판만 있어 한국어 화면에서만 잇는다. */}
+          {locale === 'ko' && <RelatedSpaceSolutions path={`/siot/${s.slug}`} />}
 
           {/* 다른 장면으로. 회의실을 찾아온 담당자가 휴게공간·화장실도 같은 화면에서 된다는 것을 보는 길이고,
               검색엔진에게는 세 장이 시옷이라는 한 제품의 묶음이라는 신호다. */}

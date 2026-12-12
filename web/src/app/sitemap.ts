@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/site';
 import { FIELDS } from '@/lib/fields';
 import { SCENES } from '@/lib/scenes';
+import { SPACE_SOLUTIONS } from '@/lib/space-solutions';
 import { getAllPosts, getMenuVisibility, hasBody, isPress, postTime } from '@/lib/posts';
 import { LOCALES } from '@/i18n/config';
 import { languageAlternates, localeUrl } from '@/lib/seo';
@@ -49,6 +50,13 @@ function withLocales(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = SITE.url;
+
+  // 공간별 IoT 솔루션 — 한국어판만 있어 네 언어로 늘리지 않는다(다른 언어 판 표시도 없다).
+  const koOnly: MetadataRoute.Sitemap = SPACE_SOLUTIONS.map((s) => ({
+    url: `${base}/solutions/${s.slug}`,
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }));
 
   const fixed: MetadataRoute.Sitemap = [
     // 홈은 슬래시 없이 낸다. next.config의 trailingSlash: false 때문에 Next가
@@ -106,9 +114,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.6,
       }));
 
-    return withLocales([...fixed, ...lists, ...details]);
+    return [...withLocales([...fixed, ...lists, ...details]), ...koOnly];
   } catch {
     // Firestore를 못 읽어도 sitemap 자체가 없어지면 안 된다. 고정 목록만이라도 낸다.
-    return withLocales(fixed);
+    return [...withLocales(fixed), ...koOnly];
   }
 }

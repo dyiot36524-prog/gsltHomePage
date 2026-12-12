@@ -6,6 +6,7 @@
  *   node scripts/i18n-overflow-check.mjs [baseUrl] [shotDir]
  */
 import puppeteer from 'puppeteer-core';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const BASE = (process.argv[2] || 'http://localhost:3101').replace(/\/$/, '');
@@ -18,6 +19,9 @@ const ROUTES = [
   '/solutions/unmanned-automation', '/solutions/ai-building-bms', '/solutions/ai-office',
   '/news', '/downloads', '/faq', '/contact', '/contact/done', '/support', '/legal/privacy', '/legal/terms',
 ];
+// 한국어판만 있는 페이지(공간별 IoT 솔루션) — 한국어로만 본다. 페이지를 늘리면 여기도 늘린다.
+// 한국어 전용 공간별 솔루션 쪽 — 이름표(space-names.ts)가 18종의 원본이다
+const KO_ONLY = [...readFileSync(new URL('../src/lib/space-names.ts', import.meta.url), 'utf8').matchAll(/^  '([a-z0-9-]+)': \{ name:/gm)].map((m) => `/solutions/${m[1]}`);
 // 한국어도 본다 — 헤더의 언어 고르기 단추는 한국어 페이지에도 붙는다.
 const LANGS = ['ko', 'en', 'zh', 'ja'];
 const WIDTHS = [320, 375, 1280];
@@ -29,7 +33,7 @@ let fail = 0;
 for (const w of WIDTHS) {
   await page.setViewport({ width: w, height: 900, deviceScaleFactor: 1, isMobile: w < 768 });
   for (const l of LANGS) {
-    for (const r of ROUTES) {
+    for (const r of l === 'ko' ? [...ROUTES, ...KO_ONLY] : ROUTES) {
       const url = l === 'ko' ? `${BASE}${r || '/'}` : `${BASE}/${l}${r}`;
       const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
       await new Promise((ok) => setTimeout(ok, 700));
