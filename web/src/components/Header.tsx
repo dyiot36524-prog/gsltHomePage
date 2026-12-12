@@ -7,6 +7,7 @@ import LanguageMenu from '@/components/LanguageMenu';
 import { fmt, localePath } from '@/i18n/config';
 import { getLocale } from '@/i18n/server';
 import { common, solutionsFor } from '@/i18n/messages/common';
+import { SPACE_LABEL } from '@/lib/space-names';
 
 /**
  * overlay: 히어로 영상 위에 겹쳐 뜨는 모드. 배경을 지우고 흰 글씨로 바꾸며,
@@ -123,6 +124,13 @@ export default async function Header({
                 </Link>
               ),
             )}
+            {/* 공간별 IoT 솔루션 18종은 이 줄에 다 들어가지 않아 모아 보기(/solutions)로 보낸다. 한국어판만 있다. */}
+            {locale === 'ko' ? (
+              <Link href="/solutions"
+                className={`py-2.5 transition-colors shrink-0 ${overlay ? 'hover:text-white' : 'hover:text-gslt-700'}`}>
+                {SPACE_LABEL}
+              </Link>
+            ) : null}
             {/* 솔루션과 메뉴 사이 세로 막대. 배경이 nav 한 겹(bg-white/90)이 된 뒤로 어두운 구역 위에서는
                 바탕이 #e6e6e6 안팎까지 내려와 slate-200(#e2e8f0)이 바탕에 묻혀 사라졌다. 한 단계 진한
                 slate-300이면 흰 바탕에서도 어두운 구역 위에서도 막대로 읽힌다. */}

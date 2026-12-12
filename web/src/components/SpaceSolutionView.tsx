@@ -139,7 +139,7 @@ export default function SpaceSolutionView({ s }: { s: SpaceSolutionPage }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: jsonLd(service, breadcrumbSchema([{ name: t.ld.home, path: '/' }, { name: s.name, path }])),
+          __html: jsonLd(service, breadcrumbSchema([{ name: t.ld.home, path: '/' }, { name: SPACE_LABEL, path: '/solutions' }, { name: s.name, path }])),
         }}
       />
       {/* 영어·중국어·일본어 판이 없다 — 언어 고르기는 그 언어의 홈으로 보낸다. */}

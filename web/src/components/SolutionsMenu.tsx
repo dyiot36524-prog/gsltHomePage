@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { ChevronDown, ArrowUpRight } from '@/components/Icon';
 import { localePath, type Locale } from '@/i18n/config';
 import type { CommonMessages, solutionsFor } from '@/i18n/messages/common';
+import { SPACE_CATEGORIES, SPACE_LABEL, SPACE_NAMES } from '@/lib/space-names';
 
 /**
  * 헤더의 솔루션 패널. Header는 서버 컴포넌트로 두고 상태가 필요한 이 조각만 떼어냈다.
@@ -20,7 +21,16 @@ import type { CommonMessages, solutionsFor } from '@/i18n/messages/common';
  * 중심인지 화면이 말하지 못한다.
  *
  * 글자는 서버 헤더가 지금 언어의 사전에서 골라 넘긴다(브라우저 번들에 네 언어를 다 싣지 않게).
+ *
+ * 한국어 화면에는 판이 넓어지고 아래 줄에 공간별 IoT 솔루션 18종이 분류 네 칸으로 선다(한국어판만 있는 페이지라서).
+ * 판이 노트북 화면 높이를 넘을 수 있어 판 안에서 스크롤한다 — 고정 헤더에 매달려 있어 페이지를 내려도 따라 내려오지 않는다.
  */
+
+/** 분류 → 그 분류의 솔루션(space-names.ts 차례) */
+const SPACE_GROUPS = SPACE_CATEGORIES.map((c) => ({
+  ...c,
+  items: Object.entries(SPACE_NAMES).filter(([, v]) => v.category === c.key),
+}));
 
 type Props = {
   overlay?: boolean;
@@ -33,6 +43,7 @@ type Props = {
 
 export default function SolutionsMenu({ overlay = false, locale, solutions, t, sceneNames }: Props) {
   const [FEATURED, ...REST] = solutions;
+  const ko = locale === 'ko';
   const [open, setOpen] = useState(false);
   // 대표 카드의 대시보드 화면은 메뉴를 열 생각이 보일 때(버튼에 커서·포커스) 처음 불러온다.
   // 헤더는 모든 페이지에 있으므로, 숨은 패널 안 이미지를 바로 받으면 메뉴를 안 여는 방문자까지 받는다.
@@ -109,7 +120,9 @@ export default function SolutionsMenu({ overlay = false, locale, solutions, t, s
           open ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible translate-y-1'
         }`}
       >
-        <div className="w-[min(46rem,calc(100vw-2rem))] rounded-2xl border border-slate-200/70 bg-white p-3 shadow-xl">
+        <div
+          className={`${ko ? 'w-[min(62rem,calc(100vw-2rem))]' : 'w-[min(46rem,calc(100vw-2rem))]'} max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200/70 bg-white p-3 shadow-xl`}
+        >
           {/* 대표 솔루션 = 시옷 홈페이지(siot-home.gslt.kr)로 넘어가는 문. 로고를 크게 세우고, 넘어가서 보게 될
               대시보드 화면을 오른쪽에 걸어 '다른 사이트로 간다'를 그림으로 먼저 말한다. 주황은 GSLT의 siot-500이
               아니라 그 사이트의 주황(siothome-500, globals.css)이다. */}
@@ -192,7 +205,50 @@ export default function SolutionsMenu({ overlay = false, locale, solutions, t, s
             ))}
           </div>
 
-          <div className="mt-3 grid gap-3">
+          {/* 헤더 가운데 묶음의 whitespace-nowrap이 판까지 내려와, 좁은 칸의 글이 판 밖으로 밀려났다. 이 줄부터는 줄을 바꾼다. */}
+          <div className={`mt-3 grid gap-3 whitespace-normal ${ko ? 'grid-cols-[minmax(0,1fr)_15rem]' : ''}`}>
+            {ko ? (
+              <div className="rounded-xl border border-slate-200/70 p-5">
+                <div className="flex items-baseline justify-between gap-4">
+                  <p className="font-bold text-slate-900">
+                    {SPACE_LABEL} <span className="text-xs font-medium text-slate-500">{Object.keys(SPACE_NAMES).length}종</span>
+                  </p>
+                  <Link
+                    href="/solutions"
+                    onClick={() => close()}
+                    className={`group inline-flex items-center gap-1 text-xs font-bold text-slate-600 transition-colors hover:text-gslt-700 ${cardFocus}`}
+                  >
+                    전체 보기
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </Link>
+                </div>
+                <div className="mt-4 grid grid-cols-4 gap-x-4">
+                  {SPACE_GROUPS.map((c) => (
+                    <div key={c.key}>
+                      <p className="flex items-center gap-1.5 text-[11px] font-bold break-keep" style={{ color: c.text }}>
+                        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: c.dot }} />
+                        {c.name}
+                      </p>
+                      <ul className="mt-2">
+                        {c.items.map(([slug, v]) => (
+                          <li key={slug}>
+                            <Link
+                              href={`/solutions/${slug}`}
+                              onClick={() => close()}
+                              className={`-mx-2 block rounded-md px-2 py-1.5 text-[13px] font-bold leading-snug text-slate-700 break-keep transition-colors hover:bg-slate-50 hover:text-slate-950 ${cardFocus}`}
+                            >
+                              {v.name}
+                              {v.dev ? <span className="ml-1 text-[10px] font-medium text-slate-500">개발 중</span> : null}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+            <div className="grid content-start gap-3">
             {REST.map((s) => (
               <Link
                 key={s.href}
@@ -213,6 +269,7 @@ export default function SolutionsMenu({ overlay = false, locale, solutions, t, s
                 <span className="mt-1 block text-xs text-slate-500 break-keep leading-relaxed">{s.lead}</span>
               </Link>
             ))}
+            </div>
           </div>
         </div>
       </div>
