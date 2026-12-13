@@ -98,7 +98,7 @@ function MeetingRoom({ s }: { s: SpaceSolutionPage }) {
         <div className="grid gap-4 border-t border-white/10 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
           <div className={css.hud}>
             {steps.map((x, i) => (
-              <div key={x.fig} className={css.slot} style={v({ '--i': i })} data-static={i === 1 ? '' : undefined}>
+              <div key={`${x.fig}-${i}`} className={css.slot} style={v({ '--i': i })} data-static={i === 1 ? '' : undefined}>
                 <p className="flex items-baseline gap-3">
                   <span className="text-3xl font-black tabular-nums tracking-tight text-white">{x.meta}</span>
                   <span className="text-lg font-black" style={{ color: 'var(--glow)' }}>{x.title}</span>
@@ -183,7 +183,7 @@ function Copilot({ s }: { s: SpaceSolutionPage }) {
               const y = f === 'all' ? floorY(5) : floorY(f);
               const h = f === 'all' ? 42 * 5 : 42;
               return (
-                <g key={x.fig} className={css.hl} style={v({ '--i': i })} data-static={i === 0 ? '' : undefined}>
+                <g key={`${x.fig}-${i}`} className={css.hl} style={v({ '--i': i })} data-static={i === 0 ? '' : undefined}>
                   {i === 1
                     ? [0, 1, 2, 3, 4].map((j) => (
                         <rect key={j} x={38 + j * 20} y={floorY(3) + 12} width="12" height="18" rx="1.5" fill="#2b3142" />
@@ -221,7 +221,7 @@ function Copilot({ s }: { s: SpaceSolutionPage }) {
             <div className={`${css.hud} justify-items-end`}>
               {talks.map((x, i) => (
                 <p
-                  key={x.fig}
+                  key={`${x.fig}-${i}`}
                   className={`${css.q} max-w-full rounded-2xl rounded-br-sm bg-white/12 px-3 py-2 text-[12px] font-bold leading-snug text-white sm:px-3.5 sm:text-sm break-keep`}
                   style={v({ '--i': i })}
                   data-static={i === 0 ? '' : undefined}
@@ -233,7 +233,7 @@ function Copilot({ s }: { s: SpaceSolutionPage }) {
             <div className={css.hud}>
               {talks.map((x, i) => (
                 <p
-                  key={x.fig}
+                  key={`${x.fig}-${i}`}
                   className={`${css.a} rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-[12px] leading-snug text-slate-800 sm:px-3.5 sm:text-sm break-keep`}
                   style={v({ '--i': i })}
                   data-static={i === 0 ? '' : undefined}
@@ -249,7 +249,7 @@ function Copilot({ s }: { s: SpaceSolutionPage }) {
         </div>
         <ul className="mt-5 flex gap-5 border-t border-white/10 px-5 py-3.5 text-sm font-black text-white sm:px-6">
           {talks.map((x, i) => (
-            <li key={x.fig} className={css.tab} style={v({ '--i': i })} data-static={i === 0 ? '' : undefined}>
+            <li key={`${x.fig}-${i}`} className={css.tab} style={v({ '--i': i })} data-static={i === 0 ? '' : undefined}>
               {x.title}
             </li>
           ))}

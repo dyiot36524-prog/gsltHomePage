@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="197.233" height="396.595" viewBox="0 0 197.233 396.595" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="iPhone 18 Pro &#237;&#148;&#132;&#235;&#160;&#136;&#236;&#158;&#132;">
+<rect id="button action" y="70.9563" width="3.23333" height="19.0061" rx="1.29333" fill="#3D4045"/>
+<rect id="button volume up" y="106.434" width="3.23333" height="32.944" rx="1.29333" fill="#3D4045"/>
+<rect id="button volume down" y="146.981" width="3.23333" height="32.944" rx="1.29333" fill="#3D4045"/>
+<rect id="button side" x="194" y="124.174" width="3.23333" height="54.4843" rx="1.29333" fill="#3D4045"/>
+<rect id="titanium band" x="2.91" y="1.29333" width="191.413" height="394.008" rx="28.4533" stroke-width="2.58667" stroke="url(#paint0_linear_0_202)"/>
+<rect id="bezel" x="6.305" y="4.63582" width="184.623" height="387.323" rx="25.0583" stroke-width="4.20333" stroke="#050607"/>
+<rect id="dynamic island" x="78.57" y="13.3043" width="40.0933" height="13.3043" rx="6.65215" fill="#050607"/>
+<g id="camera">
+<ellipse cx="109.61" cy="19.9565" rx="2.58667" ry="2.53415" fill="#141A2A"/>
+<mask id="stroke0_0_202" fill="white">
+<path d="M112.197 19.9565C112.197 21.356 111.039 22.4906 109.61 22.4906C108.181 22.4906 107.023 21.356 107.023 19.9565C107.023 18.5569 108.181 17.4223 109.61 17.4223C111.039 17.4223 112.197 18.5569 112.197 19.9565Z"/>
+</mask>
+<ellipse cx="109.61" cy="19.9565" rx="2.58667" ry="2.53415" stroke-width="1.29333" stroke="#232B40" mask="url(#stroke0_0_202)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_202" x1="29.331" y1="56.6564" x2="252.963" y2="166.049" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6B6E73"/>
+<stop offset="0.5" stop-color="#383B40"/>
+<stop offset="1" stop-color="#5C5E63"/>
+</linearGradient>
+</defs>
+</svg>

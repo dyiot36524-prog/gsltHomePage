@@ -34,7 +34,7 @@ function StepHud({ items }: { items: readonly SpaceItem[] }) {
   return (
     <div className={`${css.hud} border-t border-white/10 px-5 py-4`} data-n={clampN(items.length)}>
       {items.map((x, i) => (
-        <div key={x.fig} className={css.turn} style={v({ '--i': i })} data-static={i === 0 ? '' : undefined}>
+        <div key={`${x.fig}-${i}`} className={css.turn} style={v({ '--i': i })} data-static={i === 0 ? '' : undefined}>
           <p className="flex items-baseline gap-3">
             <span className="text-sm font-black tabular-nums text-white/40">{String(i + 1).padStart(2, '0')}</span>
             <span className="text-xl font-black text-white">{x.title}</span>
@@ -108,7 +108,7 @@ function Signal({ s, inputs, core, outputs }: { s: SpaceSolutionPage; inputs: re
           </svg>
 
           {inputs.map((x, i) => (
-            <div key={x.fig} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: '17.5%', top: `${(iy[i] / 300) * 100}%` }}>
+            <div key={`${x.fig}-${i}`} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: '17.5%', top: `${(iy[i] / 300) * 100}%` }}>
               <Chip x={x} />
             </div>
           ))}
@@ -124,7 +124,7 @@ function Signal({ s, inputs, core, outputs }: { s: SpaceSolutionPage; inputs: re
 
           <div data-n={clampN(outputs.length)}>
             {outputs.map((x, i) => (
-              <div key={x.fig} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: '82.5%', top: `${(oy[i] / 300) * 100}%` }}>
+              <div key={`${x.fig}-${i}`} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: '82.5%', top: `${(oy[i] / 300) * 100}%` }}>
                 <span className="relative block">
                   <Chip x={x} className="text-white/45" />
                   <span
@@ -153,7 +153,7 @@ function Gate({ s, methods, gate }: { s: SpaceSolutionPage; methods: readonly Sp
         <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 px-4 py-6 sm:gap-6 sm:px-6 sm:py-8" data-n={n}>
           <ul className="grid gap-2 justify-self-start">
             {methods.map((x, i) => (
-              <li key={x.fig} className="relative">
+              <li key={`${x.fig}-${i}`} className="relative">
                 <Chip x={x} className="text-white/45" />
                 <span
                   className={`${css.win} absolute inset-0 rounded-lg`}
@@ -185,7 +185,7 @@ function Gate({ s, methods, gate }: { s: SpaceSolutionPage; methods: readonly Sp
           <ul className={`${css.toastList} grid gap-1.5 justify-self-end`}>
             {methods.map((x, i) => (
               <li
-                key={x.fig}
+                key={`${x.fig}-${i}`}
                 className={`${css.toast} flex items-center gap-1.5 whitespace-nowrap rounded-md bg-white/[0.06] px-2 py-1 text-[10px] font-bold text-white/75 sm:text-xs`}
                 style={v({ '--i': i })}
               >
@@ -220,7 +220,7 @@ function Board({ s, rooms, states }: { s: SpaceSolutionPage; rooms: readonly str
                   const tone = TONES[k % TONES.length];
                   return (
                     <span
-                      key={st.fig}
+                      key={`${st.fig}-${k}`}
                       className={`${css.win} flex flex-col justify-between p-2 sm:p-2.5`}
                       style={v({ '--i': i, background: `color-mix(in srgb, ${tone} 16%, transparent)`, boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${tone} 45%, transparent)` })}
                       data-static={i === 0 ? '' : undefined}
@@ -238,7 +238,7 @@ function Board({ s, rooms, states }: { s: SpaceSolutionPage; rooms: readonly str
           </ul>
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-bold text-white/60 sm:text-xs">
             {states.map((st, k) => (
-              <li key={st.fig} className="flex items-center gap-1.5">
+              <li key={`${st.fig}-${k}`} className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full" style={{ background: TONES[k % TONES.length] }} />
                 {st.title}
               </li>
@@ -296,7 +296,7 @@ export function Converge({
               const [x, y] = CHANNELS[i];
               const d = `M${x + 54} ${y} C ${x + 118} ${y}, 214 160, 266 160`;
               return (
-                <g key={c.fig}>
+                <g key={`${c.fig}-${i}`}>
                   <path className={css.wire} d={d} pathLength={100} fill="none" stroke="rgba(255,255,255,.22)" strokeWidth="1.5" />
                   <path className={css.pulse} d={d} pathLength={100} fill="none" strokeWidth="3" strokeLinecap="round" style={v({ '--i': i, stroke: 'var(--glow)' })} />
                 </g>
@@ -308,7 +308,7 @@ export function Converge({
 
           {channels.map((c, i) => (
             <div
-              key={c.fig}
+              key={`${c.fig}-${i}`}
               className="absolute -translate-x-1/2 -translate-y-1/2"
               style={{ left: `${(CHANNELS[i][0] / 400) * 100}%`, top: `${(CHANNELS[i][1] / 320) * 100}%` }}
             >
@@ -328,7 +328,7 @@ export function Converge({
             <ul className="mt-1.5 grid flex-1 grid-cols-2 content-start gap-1 sm:mt-2.5 sm:gap-1.5">
               {areas.map((x, i) => (
                 <li
-                  key={x.fig}
+                  key={`${x.fig}-${i}`}
                   className={`${css.aptTile} flex flex-col items-center gap-0.5 rounded-md py-1.5 sm:rounded-lg sm:py-2`}
                   style={v({ '--i': i, background: 'color-mix(in srgb, var(--glow) 22%, transparent)' })}
                 >

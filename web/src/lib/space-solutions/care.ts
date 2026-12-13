@@ -85,7 +85,7 @@ export const CARE: readonly SpaceSolution[] = [
       image: {
         src: '/img/solutions/nursing-hospital-safety-screen.png',
         width: 1920,
-        height: 1080,
+        height: 1032,
         alt: '요양병원 관제 화면 예시 — 병동 도면 위 긴급호출·낙상감지·이탈감지 이벤트와 이벤트 상세',
       },
       heading: '모든 병실을 한 화면에, 알림은 손 안에',

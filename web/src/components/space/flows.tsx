@@ -25,7 +25,7 @@ export function RailList({ items }: { items: readonly SpaceItem[] }) {
   return (
     <Live as="ol" className={css.rail} style={v({ '--n': items.length })}>
       {items.map((x, i) => (
-        <li key={x.fig} className={css.railStep} style={v({ '--i': i })}>
+        <li key={`${x.fig}-${i}`} className={css.railStep} style={v({ '--i': i })}>
           <span className={css.railDot} aria-hidden="true" />
           {x.meta ? (
             <p
@@ -67,7 +67,7 @@ export function Cycle({ s }: { s: SpaceSolutionPage }) {
         </svg>
         {items.map((x, i) => (
           <span
-            key={x.fig}
+            key={`${x.fig}-${i}`}
             className={`${css.node} absolute grid h-[4.25rem] w-[4.25rem] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 text-center text-[12px] font-black leading-tight sm:h-20 sm:w-20 sm:text-sm break-keep`}
             style={v({ ...at(i), '--i': i })}
           >
@@ -83,7 +83,7 @@ export function Cycle({ s }: { s: SpaceSolutionPage }) {
       </div>
       <ol className="border-t border-slate-200">
         {items.map((x, i) => (
-          <li key={x.fig} className={`${css.cycleItem} border-b border-slate-200 px-4 py-4`} style={v({ '--i': i })}>
+          <li key={`${x.fig}-${i}`} className={`${css.cycleItem} border-b border-slate-200 px-4 py-4`} style={v({ '--i': i })}>
             <p className="flex items-baseline gap-3">
               <span className="w-5 shrink-0 text-sm font-black tabular-nums text-slate-400">{i + 1}</span>
               <span className="text-lg font-black text-slate-900 break-keep">{x.title}</span>
@@ -129,7 +129,7 @@ export function Hub({ s }: { s: SpaceSolutionPage }) {
       <ul className={`${css.hubList} grid gap-4 lg:contents`}>
         {items.map((x, i) => (
           <li
-            key={x.fig}
+            key={`${x.fig}-${i}`}
             className={`${css.spoke} ${i % 2 ? css.spokeR : css.spokeL} ${HUB_PLACE[i]} border border-slate-200 bg-white p-5`}
             style={v({ '--i': i })}
           >

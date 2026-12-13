@@ -1,8 +1,9 @@
 import Image from 'next/image';
-import type { CSSProperties } from 'react';
+import type { ComponentType, CSSProperties } from 'react';
 import Reveal from '@/components/Reveal';
 import { NoBreak } from '@/lib/nobreak';
 import type { SpaceSlide } from '@/lib/space-solutions/types';
+import { HTML_SLIDES } from '@/components/space/html-slides';
 
 /** 장표 그림의 기준 가로(px) — 이보다 좁은 그림(장표 일부만 자른 것)은 같은 비율로 좁게 세워 글자 크기를 맞춘다. */
 const FULL = 1800;
@@ -10,6 +11,7 @@ const FULL = 1800;
 /**
  * 제안서 장표를 차례로 세운다 — 머리글은 글(검색·화면 읽기), 본문은 제안서 인포그래픽 그림.
  * 휴대폰에서는 그림을 줄이면 글자가 읽히지 않아 가로 820px로 두고 옆으로 밀어 보게 한다. 누르면 원본 크기로 열린다.
+ * HTML로 다시 그린 장표(HTML_SLIDES)가 있으면 그림 대신 그것을 같은 틀에 세운다 — 글이 그대로 보여 화면 읽기용 글(text)은 쓰지 않는다.
  */
 export default function Slides({ slides }: { slides: readonly SpaceSlide[] }) {
   return (
@@ -28,33 +30,50 @@ export default function Slides({ slides }: { slides: readonly SpaceSlide[] }) {
               <NoBreak>{x.sub}</NoBreak>
             </p>
           ) : null}
-          <figure className="mt-6 md:mt-8">
-            <div className="-mx-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:overflow-visible md:px-0 md:pb-0">
-              <a
-                href={x.src}
-                target="_blank"
-                rel="noopener"
-                style={{ '--w': x.width / FULL } as CSSProperties}
-                className="block min-w-[calc(820px*var(--w))] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_60px_-40px_rgba(15,23,42,.45)] transition-shadow hover:shadow-[0_28px_70px_-36px_rgba(15,23,42,.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gslt-700 md:w-[calc(100%*var(--w))] md:min-w-0"
-              >
-                <Image
-                  src={x.src}
-                  alt={`${x.title} 그림`}
-                  width={x.width}
-                  height={x.height}
-                  sizes={`(min-width: 1152px) ${Math.round(1088 * (x.width / FULL))}px, (min-width: 768px) ${Math.round(94 * (x.width / FULL))}vw, ${Math.round(820 * (x.width / FULL))}px`}
-                  className="block h-auto w-full"
-                />
-                <span className="sr-only">원본 크기로 보기(새 창)</span>
-              </a>
-            </div>
-            <figcaption className="sr-only">{x.text}</figcaption>
-            <p aria-hidden="true" className="mt-2 text-xs text-slate-500 md:hidden">
-              옆으로 밀어 보기 · 누르면 크게 보기
-            </p>
-          </figure>
+          {HTML_SLIDES[x.fig] ? (
+            <HtmlSlide fig={x.fig} ratio={x.width / FULL} Body={HTML_SLIDES[x.fig]!} />
+          ) : (
+            <figure className="mt-6 md:mt-8">
+              <div className="-mx-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:overflow-visible md:px-0 md:pb-0">
+                <a
+                  href={x.src}
+                  target="_blank"
+                  rel="noopener"
+                  style={{ '--w': x.width / FULL } as CSSProperties}
+                  className="block min-w-[calc(820px*var(--w))] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_60px_-40px_rgba(15,23,42,.45)] transition-shadow hover:shadow-[0_28px_70px_-36px_rgba(15,23,42,.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gslt-700 md:w-[calc(100%*var(--w))] md:min-w-0"
+                >
+                  <Image
+                    src={x.src}
+                    alt={`${x.title} 그림`}
+                    width={x.width}
+                    height={x.height}
+                    sizes={`(min-width: 1152px) ${Math.round(1088 * (x.width / FULL))}px, (min-width: 768px) ${Math.round(94 * (x.width / FULL))}vw, ${Math.round(820 * (x.width / FULL))}px`}
+                    className="block h-auto w-full"
+                  />
+                  <span className="sr-only">원본 크기로 보기(새 창)</span>
+                </a>
+              </div>
+              <figcaption className="sr-only">{x.text}</figcaption>
+              <p aria-hidden="true" className="mt-2 text-xs text-slate-500 md:hidden">
+                옆으로 밀어 보기 · 누르면 크게 보기
+              </p>
+            </figure>
+          )}
         </Reveal>
       ))}
     </ol>
+  );
+}
+
+/** ratio: 장표 일부만 잘라 쓴 좁은 장표는 그림 때처럼 같은 비율로 좁게 세운다 */
+function HtmlSlide({ fig, ratio, Body }: { fig: string; ratio: number; Body: ComponentType }) {
+  return (
+    <div
+      data-fig={fig}
+      style={ratio < 1 ? ({ '--w': ratio } as CSSProperties) : undefined}
+      className={`mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_24px_60px_-40px_rgba(15,23,42,.45)] sm:p-6 md:mt-8 lg:p-8 ${ratio < 1 ? 'md:w-[calc(100%*var(--w))]' : ''}`}
+    >
+      <Body />
+    </div>
   );
 }

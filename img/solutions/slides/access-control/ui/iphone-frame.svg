@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="83.8019" height="172" viewBox="0 0 83.8019 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="iPhone 18 Pro &#237;&#148;&#132;&#235;&#160;&#136;&#236;&#158;&#132;">
+<rect id="button action" y="30.7732" width="1.3738" height="8.24281" rx="0.549521" fill="#3D4045"/>
+<rect id="button volume up" y="46.1597" width="1.3738" height="14.2875" rx="0.549521" fill="#3D4045"/>
+<rect id="button volume down" y="63.7444" width="1.3738" height="14.2875" rx="0.549521" fill="#3D4045"/>
+<rect id="button side" x="82.4281" y="53.853" width="1.3738" height="23.6294" rx="0.549521" fill="#3D4045"/>
+<rect id="titanium band" x="1.23642" y="0.549521" width="81.3291" height="170.901" rx="12.0895" stroke-width="1.09904" stroke="url(#paint0_linear_0_39)"/>
+<rect id="bezel" x="2.67891" y="1.99201" width="78.4441" height="168.016" rx="10.647" stroke-width="1.78594" stroke="#050607"/>
+<rect id="dynamic island" x="33.3834" y="5.76997" width="17.0351" height="5.76997" rx="2.88498" fill="#050607"/>
+<circle id="camera" cx="46.5719" cy="8.65495" r="0.961661" fill="#141A2A" stroke-width="0.27476" stroke="#232B40"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_39" x1="12.4623" y1="24.5714" x2="108.224" y2="70.4635" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6B6E73"/>
+<stop offset="0.5" stop-color="#383B40"/>
+<stop offset="1" stop-color="#5C5E63"/>
+</linearGradient>
+</defs>
+</svg>

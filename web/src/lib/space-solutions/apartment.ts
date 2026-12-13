@@ -300,7 +300,7 @@ export const APARTMENT: readonly SpaceSolution[] = [
       image: {
         src: '/img/solutions/guard-phone-parking-screen.png',
         width: 1920,
-        height: 930,
+        height: 1010,
         alt: '경비폰 운영 구조 — 정문·북문·남문 도어폰과 차단기, 관리사무실, 스마트폰이 클라우드로 연결된 구성도',
       },
       items: [],

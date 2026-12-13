@@ -76,7 +76,7 @@ export function IconList({ items, tone = 'light' }: { items: readonly SpaceItem[
   return (
     <Live as="ul" className={`${css.stagger} mt-8 grid ${grid} ${COLS[Math.min(items.length, 5)]}`}>
       {items.map((x, i) => (
-        <li key={x.fig} className={tone === 'before' ? 'bg-slate-100 p-4 pb-5 sm:p-5 sm:pb-6' : undefined} style={v({ '--i': i })}>
+        <li key={`${x.fig}-${i}`} className={tone === 'before' ? 'bg-slate-100 p-4 pb-5 sm:p-5 sm:pb-6' : undefined} style={v({ '--i': i })}>
           <IconBox name={x.icon} tone={tone} />
           <div className="mt-4">
             <Title x={x} tone={tone} />
@@ -92,7 +92,7 @@ function Refs({ items }: { items: readonly SpaceItem[] }) {
   return (
     <Live as="ul" className={`${css.stagger} mt-6 grid gap-8 md:grid-cols-2`}>
       {items.map((x, i) => (
-        <li key={x.fig} className="border-t-2 border-slate-900 pt-6" style={v({ '--i': i })}>
+        <li key={`${x.fig}-${i}`} className="border-t-2 border-slate-900 pt-6" style={v({ '--i': i })}>
           <div className="flex items-start gap-4">
             {x.icon ? (
               <span className="grid h-14 w-14 shrink-0 place-items-center bg-slate-900 text-white" aria-hidden="true">
@@ -202,7 +202,7 @@ function Permission({ items }: { items: readonly SpaceItem[] }) {
   return (
     <Live as="ul" className={`${css.stagger} mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4`}>
       {items.map((x, i) => (
-        <li key={x.fig} className="border border-slate-200 bg-white" style={v({ '--i': i })}>
+        <li key={`${x.fig}-${i}`} className="border border-slate-200 bg-white" style={v({ '--i': i })}>
           <div className="flex h-36 flex-col sm:h-40 items-center justify-center gap-3 bg-slate-50" aria-hidden="true">
             <PermissionArt icon={x.icon} />
           </div>
@@ -300,7 +300,7 @@ function Tablets({ items }: { items: readonly SpaceItem[] }) {
     <Live className={`${css.tablets} mt-6`}>
       <ul className="grid gap-8 md:grid-cols-3">
         {items.map((x, i) => (
-          <li key={x.fig}>
+          <li key={`${x.fig}-${i}`}>
             <div
               className="aspect-[4/3] overflow-hidden rounded-[1.1rem] border-[7px] border-slate-900 bg-white shadow-[0_18px_40px_-22px_rgba(15,23,42,.55)]"
               aria-hidden="true"
@@ -324,7 +324,7 @@ function Quotes({ items }: { items: readonly SpaceItem[] }) {
   return (
     <Live as="ul" className={`${css.stagger} mt-6 grid gap-4 md:grid-cols-2`}>
       {items.map((x, i) => (
-        <li key={x.fig} className="border border-slate-200 p-5" style={v({ '--i': i })}>
+        <li key={`${x.fig}-${i}`} className="border border-slate-200 p-5" style={v({ '--i': i })}>
           <p className="flex items-center gap-2 text-sm font-black" style={{ color: 'var(--ink)' }}>
             {x.icon ? <Glyph name={x.icon} className="h-4 w-4" /> : null}
             {x.title}
@@ -391,7 +391,7 @@ function Caps({ items }: { items: readonly SpaceItem[] }) {
   return (
     <Live as="ul" className={`${css.stagger} mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4`}>
       {items.map((x, i) => (
-        <li key={x.fig} className="border border-slate-200 bg-white" style={v({ '--i': i })}>
+        <li key={`${x.fig}-${i}`} className="border border-slate-200 bg-white" style={v({ '--i': i })}>
           <div className="grid h-36 place-items-center bg-[#0c0e15]" aria-hidden="true">
             <CapArt icon={x.icon} />
           </div>
@@ -463,8 +463,8 @@ function Floorplan({ items }: { items: readonly SpaceItem[] }) {
         ))}
       </div>
       <ul className="border-t border-slate-200">
-        {items.map((x) => (
-          <li key={x.fig} data-k={x.icon} className="flex gap-4 border-b border-slate-200 py-3.5 transition-colors hover:bg-slate-50">
+        {items.map((x, i) => (
+          <li key={`${x.fig}-${i}`} data-k={x.icon} className="flex gap-4 border-b border-slate-200 py-3.5 transition-colors hover:bg-slate-50">
             {x.icon ? (
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-white" style={{ background: 'var(--dot)' }} aria-hidden="true">
                 <Glyph name={x.icon} className="h-4.5 w-4.5" />
@@ -494,7 +494,7 @@ function Tiers({ items }: { items: readonly SpaceItem[] }) {
   return (
     <Live className={`${css.tiers} mt-6 grid gap-8 md:grid-cols-3 md:gap-6`}>
       {items.map((x, c) => (
-        <div key={x.fig}>
+        <div key={`${x.fig}-${c}`}>
           <div className="flex flex-col-reverse gap-1.5 border-b-2 md:h-44 border-slate-900" aria-hidden="true">
             {LAYERS.slice(0, c + 1).map((name, b) => (
               <span key={name} className={`${css.block} flex h-12 items-center px-3 text-xs font-black break-keep`} style={{ ...LAYER_STYLE[b], ...v({ '--c': c, '--b': b }) }}>
@@ -516,7 +516,7 @@ function Stats({ items }: { items: readonly SpaceItem[] }) {
   return (
     <Live as="ul" className={`${css.stat} mt-6 grid gap-x-8 gap-y-10 ${items.length > 1 ? 'sm:grid-cols-2' : ''} ${items.length > 2 ? 'lg:grid-cols-3' : ''}`}>
       {items.map((x, i) => (
-        <li key={x.fig} className="border-t-2 border-slate-900 pt-5" style={v({ '--i': i })}>
+        <li key={`${x.fig}-${i}`} className="border-t-2 border-slate-900 pt-5" style={v({ '--i': i })}>
           <p className={`${css.figure} text-5xl md:text-6xl font-black tracking-tight tabular-nums`} style={{ color: 'var(--ink)' }}>
             {x.title}
           </p>
@@ -543,7 +543,7 @@ function Compare({ items }: { items: readonly SpaceItem[] }) {
     <Live as="ul" className={`${css.compare} mt-6 border-t border-slate-200`}>
       {items.map((x, i) => (
         <li
-          key={x.fig}
+          key={`${x.fig}-${i}`}
           className="grid gap-x-6 gap-y-1.5 border-b border-slate-200 py-5 md:grid-cols-[11rem_minmax(0,1fr)_1.5rem_minmax(0,1fr)] md:items-center"
           style={v({ '--i': i })}
         >
@@ -573,8 +573,8 @@ function Alerts({ items }: { items: readonly SpaceItem[] }) {
   return (
     <Live className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-center lg:gap-14">
       <ul className="border-t border-slate-200">
-        {items.map((x) => (
-          <li key={x.fig} className="flex gap-4 border-b border-slate-200 py-4">
+        {items.map((x, i) => (
+          <li key={`${x.fig}-${i}`} className="flex gap-4 border-b border-slate-200 py-4">
             <IconBox name={x.icon} />
             <div className="min-w-0">
               <Title x={x} />
@@ -586,7 +586,7 @@ function Alerts({ items }: { items: readonly SpaceItem[] }) {
         <span className="mx-auto block h-1.5 w-16 rounded-full bg-white/15" />
         <ul className={`${css.toastList} mt-4 grid min-h-[18rem] content-start gap-2`} data-n={n}>
           {items.slice(0, 6).map((x, i) => (
-            <li key={x.fig} className={`${css.toast} rounded-xl bg-white/[0.08] px-3 py-2.5`} style={v({ '--i': i })}>
+            <li key={`${x.fig}-${i}`} className={`${css.toast} rounded-xl bg-white/[0.08] px-3 py-2.5`} style={v({ '--i': i })}>
               <p className="flex items-center gap-2 text-[12px] font-black text-white">
                 {x.icon ? <Glyph name={x.icon} className="h-3.5 w-3.5 shrink-0" /> : null}
                 <span className="truncate">{x.title}</span>
@@ -617,7 +617,7 @@ function Board({ items }: { items: readonly SpaceItem[] }) {
                 const tone = BOARD_TONES[k % BOARD_TONES.length];
                 return (
                   <span
-                    key={st.fig}
+                    key={`${st.fig}-${k}`}
                     className={`${css.win} flex items-end p-1.5 sm:p-2`}
                     style={v({ '--i': i, background: `color-mix(in srgb, ${tone} 14%, #fff)`, boxShadow: `inset 0 0 0 1.5px ${tone}` })}
                     data-static={i === 0 ? '' : undefined}
@@ -634,7 +634,7 @@ function Board({ items }: { items: readonly SpaceItem[] }) {
       </div>
       <ul className="border-t border-slate-200">
         {items.map((x, k) => (
-          <li key={x.fig} className="flex gap-4 border-b border-slate-200 py-4">
+          <li key={`${x.fig}-${k}`} className="flex gap-4 border-b border-slate-200 py-4">
             <span aria-hidden="true" className="mt-1.5 h-3 w-3 shrink-0" style={{ background: BOARD_TONES[k % BOARD_TONES.length] }} />
             <div className="min-w-0">
               <Title x={x} />
