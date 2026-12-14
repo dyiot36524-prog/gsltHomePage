@@ -50,6 +50,8 @@ const PROBLEMS = [
   {
     t: '에너지 비효율',
     p: ['이용자 없는 시간에도', '조명 · 냉난방 가동'],
+    /** 03 장표는 가운뎃점 앞뒤를 붙여 쓴다 */
+    w: '이용자 없는 시간에도 조명·냉난방 가동',
     s: ['이용 시간 외 자동 소등 ·', '냉난방 차단'],
     c: C.amber,
     arrow: 'arrow-down-amber',
@@ -97,7 +99,7 @@ function OverviewSlide() {
                 <span className="relative block aspect-[174/78]">
                   <Image src={src(f.img)} alt="" fill unoptimized className="object-cover" />
                 </span>
-                <span className="block px-[11px] pt-[5px] pb-2.5">
+                <span className="block px-[11px] pt-[5px] pb-1.5">
                   <span className="block text-[13.5px] leading-[19px] font-bold" style={{ color: INK }}>
                     {f.name}
                   </span>
@@ -120,14 +122,14 @@ function OverviewSlide() {
         <Image src={src('arrow-right')} alt="" width={16} height={16} className="mt-8 hidden self-center lg:block" />
         <section className="flex flex-col gap-2">
           <Step>② 관리사무소 한 곳에서 전 시설을 봅니다</Step>
-          <div className="flex-1 rounded-2xl bg-[#0e1519] p-4">
+          <div className="flex-1 rounded-2xl bg-[#0e1519] p-4 lg:pb-[15px]">
             <div className="grid w-[95.3%] grid-cols-[252fr_78fr] gap-4">
-              <div className="relative aspect-[252/160] rounded-lg bg-[#1f2a30]">
+              <div className="relative aspect-[252/160]">
                 <div className="absolute inset-1">
                   <Image src={src('admin-screen.webp')} alt={ADMIN_ALT} fill unoptimized className="object-contain" />
                 </div>
               </div>
-              <div className="relative aspect-[78/160] rounded-[10px] bg-[#1f2a30]">
+              <div className="relative aspect-[78/160]">
                 <div className="absolute inset-1">
                   <Image src={src('phone-app.webp')} alt={APP_ALT} fill unoptimized className="object-contain" />
                 </div>
@@ -148,7 +150,7 @@ function OverviewSlide() {
           <Step>③ 커뮤니티센터의 세 가지 고민을 시스템으로</Step>
           <ul className="grid flex-1 gap-[11px] sm:grid-cols-3">
             {PROBLEMS.map((p) => (
-              <li key={p.t} className="relative flex flex-col overflow-hidden rounded-[14px] border border-[#d5e3e5] bg-white px-2.5 pt-3.5 pb-2.5">
+              <li key={p.t} className="relative flex flex-col overflow-hidden rounded-[14px] border border-[#d5e3e5] bg-white px-[9px] pt-[13px] pb-[9px]">
                 <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[5px]" style={{ background: p.c }} />
                 <h5 className="px-1 text-sm leading-5 font-bold" style={{ color: INK }}>
                   {p.t}
@@ -159,7 +161,7 @@ function OverviewSlide() {
                   {p.p[1]}
                 </p>
                 <Image src={src(p.arrow)} alt="" width={14} height={14} className="mx-auto mt-1.5" />
-                <p className="mt-1 rounded-[10px] border-[1.5px] px-3 py-2 text-xs leading-[17px] font-bold" style={{ color: INK, borderColor: p.c }}>
+                <p className="mt-1 rounded-[10px] border-[1.5px] px-[10.5px] py-[6.5px] text-xs leading-[17px] font-bold" style={{ color: INK, borderColor: p.c }}>
                   {p.s[0]}
                   <br />
                   {p.s[1]}
@@ -171,12 +173,12 @@ function OverviewSlide() {
         <section className="flex flex-col gap-2">
           <Step>④ 스위치 교체와 무선 장치만으로</Step>
           <div className="flex-1 rounded-2xl bg-[#f2f6f7] px-3 pt-2.5 pb-3.5">
-            <ul className="grid grid-cols-3 gap-[9px] sm:grid-cols-6">
+            <ul className="grid grid-cols-3 gap-[9px] sm:grid-cols-6 lg:grid-cols-[repeat(6,70px)]">
               {DEVICES.map((d) => (
                 <li key={d.t}>
-                  <span className="relative block h-16 rounded-[10px] bg-white">
+                  <span className="relative block h-16">
                     <span className="absolute inset-x-[9px] inset-y-1">
-                      <Image src={src(d.img)} alt="" fill unoptimized className="object-contain" />
+                      <Image src={src(d.img)} alt="" fill unoptimized className="object-contain mix-blend-multiply" />
                     </span>
                   </span>
                   <span className="mt-1 block text-center text-[10.5px] leading-[14px] font-medium" style={{ color: INK }}>
@@ -194,7 +196,7 @@ function OverviewSlide() {
           </div>
         </section>
       </div>
-      <Note>※ CoSS 무선 통신(Sub-GHz 대역 자체 무선 프로토콜)으로 다층 · 대규모 건물도 안정적으로 연결 · 화면은 예시</Note>
+      <Note className="lg:mt-5 lg:leading-[14px]">※ CoSS 무선 통신(Sub-GHz 대역 자체 무선 프로토콜)으로 다층 · 대규모 건물도 안정적으로 연결 · 화면은 예시</Note>
     </div>
   );
 }
@@ -210,14 +212,14 @@ function FacilitySlide() {
           {cards.map((f) => {
             const dark = f.name === '관리사무소';
             return (
-              <li key={f.name} className={`rounded-[14px] border p-2.5 pb-4 lg:min-h-[192px] ${dark ? 'border-[#0e1519] bg-[#0e1519]' : 'border-[#d5e3e5] bg-white'}`}>
+              <li key={f.name} className={`rounded-[14px] border p-[9px] pb-4 lg:h-[192px] ${dark ? 'border-[#0e1519] bg-[#0e1519]' : 'border-[#d5e3e5] bg-white'}`}>
                 <span className="relative block aspect-[150/88] overflow-hidden rounded-lg">
                   <Image src={src(f.img)} alt={dark ? '관리자 웹 화면 예시' : ''} fill unoptimized className="object-cover" />
                 </span>
-                <h4 className="mt-2.5 px-1.5 text-base font-bold" style={{ color: dark ? '#fff' : INK }}>
+                <h4 className="mt-2.5 px-1.5 text-base leading-[23px] font-bold" style={{ color: dark ? '#fff' : INK }}>
                   {f.name}
                 </h4>
-                <p className="mt-1 px-1.5 text-[11.5px] break-keep" style={{ color: dark ? '#b8c4c9' : GRAY }}>
+                <p className="mt-[3px] pr-1 pl-1.5 text-[11.5px] leading-[normal] break-keep lg:break-normal" style={{ color: dark ? '#b8c4c9' : GRAY }}>
                   {f.d}
                 </p>
               </li>
@@ -248,22 +250,22 @@ function WorrySlide() {
     <div>
       <ul className="grid gap-4 md:grid-cols-3">
         {PROBLEMS.map((p) => (
-          <li key={p.t} className="relative rounded-2xl border border-[#d5e3e5] bg-white px-6 py-[30px] lg:min-h-[420px]">
+          <li key={p.t} className="relative rounded-2xl border border-[#d5e3e5] bg-white px-[23px] pt-[29px] pb-[30px] lg:h-[420px]">
             <span aria-hidden="true" className="absolute -inset-x-px -top-px h-2 rounded-[4px]" style={{ background: p.c }} />
-            <h4 className="text-xl font-bold" style={{ color: INK }}>
+            <h4 className="text-xl leading-[29px] font-bold" style={{ color: INK }}>
               {p.t}
             </h4>
-            <div className="mt-5 min-h-[120px] rounded-xl border border-[#d5e3e5] bg-[#f4f8f9] p-4">
-              <span className="inline-flex h-[22px] items-center rounded-full bg-[#9aa6ab] px-2.5 text-[10px] font-bold text-white">문제</span>
+            <div className="mt-[21px] min-h-[120px] rounded-xl border border-[#d5e3e5] bg-[#f4f8f9] p-[15px]">
+              <span className="flex h-[22px] w-fit items-center rounded-full bg-[#9aa6ab] px-2.5 text-[10px] font-bold text-white">문제</span>
               <p className="mt-3.5 text-sm font-medium break-keep" style={{ color: GRAY }}>
-                {p.p.join(' ')}
+                {p.w ?? p.p.join(' ')}
               </p>
             </div>
-            <svg viewBox="-5 -1 10 38" width={10} height={38} aria-hidden="true" className="mx-auto mt-2 mb-1.5 block">
+            <svg viewBox="-5 -1 10 38" width={10} height={38} aria-hidden="true" className="mx-auto mt-[7px] mb-[5px] block">
               <path d="M0 0V36M-3.48 28.8L0 36L3.48 28.8" fill="none" stroke={p.c} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <div className="min-h-[140px] rounded-xl border-[1.5px] bg-white p-4" style={{ borderColor: p.c }}>
-              <span className="inline-flex h-[22px] items-center rounded-full px-2.5 text-[10px] font-bold text-white" style={{ background: p.c }}>
+            <div className="min-h-[140px] rounded-xl border-[1.5px] bg-white p-[14.5px]" style={{ borderColor: p.c }}>
+              <span className="flex h-[22px] w-fit items-center rounded-full px-2.5 text-[10px] font-bold text-white" style={{ background: p.c }}>
                 <Image src={src('siot-white')} alt="SIOT" width={32} height={8} className="h-2 w-auto" />
                 (시옷)
               </span>
@@ -303,8 +305,8 @@ function Cloud() {
         <circle cx={559} cy={194} r={22} />
         <circle cx={578} cy={206} r={16} />
       </g>
-      <Pic n="aws" x={482.44} y={170} w={55.121} h={33} />
-      <text x={537} y={221.8} dominantBaseline="central" textAnchor="middle" fontSize={11.22} fontWeight={700} letterSpacing={0.6732} fill={MUTED}>
+      <Pic n="aws" x={509.44} y={170} w={55.121} h={33} />
+      <text x={537} y={221.8} dominantBaseline="central" textAnchor="middle" className="font-sans" fontSize={11.22} fontWeight={700} letterSpacing={0.6732} fill={MUTED}>
         CLOUD
       </text>
       <path d="M537 232V254M459 254H606M459 254V268M606 254V300" fill="none" stroke={C.amber} strokeWidth={1.5} strokeLinecap="round" strokeDasharray="3.67 3.67" />
@@ -363,29 +365,29 @@ function SystemSlide() {
   return (
     <div>
       <div className="grid gap-4 lg:grid-cols-[292fr_335fr_515fr] lg:gap-0">
-        <section className="rounded-xl bg-[#f4f8f9] py-3.5 pr-4 pl-4 lg:pr-0">
-          <h4 className="text-[12.5px] font-bold" style={{ color: INK }}>
+        <section className="rounded-xl bg-[#f4f8f9] py-3.5 pr-4 pl-4 lg:pr-0 lg:pb-2.5">
+          <h4 className="text-[12.5px] leading-[normal] font-bold" style={{ color: INK }}>
             커뮤니티센터 시설
           </h4>
-          <p className="mt-px text-[10.5px]" style={{ color: GRAY }}>
+          <p className="mt-px text-[10.5px] leading-[normal]" style={{ color: GRAY }}>
             시설별 스마트 스위치 · 플러그 · 센서 설치
           </p>
-          <ul className="mt-2.5 grid grid-cols-2 gap-x-2 gap-y-2">
+          <ul className="mt-2 grid grid-cols-2 gap-x-2 gap-y-2">
             {FACILITIES.map((f) => (
               <li key={f.name}>
                 <span className="relative block aspect-[134/68] overflow-hidden rounded-lg">
                   <Image src={src(f.sim ?? f.img)} alt="" fill unoptimized className="object-cover" />
                 </span>
-                <span className="mt-1 block text-[11px] font-medium" style={{ color: INK }}>
+                <span className="mt-1 block text-[11px] leading-[normal] font-medium" style={{ color: INK }}>
                   {f.name}
                 </span>
               </li>
             ))}
             <li className="grid aspect-[134/68] place-content-center rounded-lg border border-dashed border-[#0a7683] bg-white text-center">
-              <span className="text-[11px] font-bold" style={{ color: TEAL }}>
+              <span className="text-[11px] leading-[normal] font-bold" style={{ color: TEAL }}>
                 + 시설 확장
               </span>
-              <span className="text-[9.5px]" style={{ color: GRAY }}>
+              <span className="mt-0.5 text-[9.5px] leading-[normal]" style={{ color: GRAY }}>
                 스위치 교체만으로 추가
               </span>
             </li>
@@ -393,48 +395,49 @@ function SystemSlide() {
         </section>
         <div className="relative lg:pt-0">
           <Cloud />
-          <div className="mt-1.5 lg:ml-[13.13%]">
-            <h4 className="text-[13px] font-bold" style={{ color: INK }}>
+          <div className="mt-1.5 lg:mt-[7px] lg:ml-[44px]">
+            <h4 className="text-[13px] leading-[normal] font-bold" style={{ color: INK }}>
               스마트폰 · 관리자 PC 제어
             </h4>
-            <p className="mt-0.5 text-[10.5px] break-keep" style={{ color: GRAY }}>
+            <p className="mt-0.5 text-[10.5px] leading-[normal] break-keep lg:mt-0" style={{ color: GRAY }}>
               IoT 디바이스 ON/OFF · 작동 상태 · 전력 사용 확인
               <br />
               그룹 제어 · 자동화 ex) 22시 전체 OFF · 재실 미감지 5분 후 OFF
             </p>
           </div>
         </div>
-        <section className="relative rounded-xl bg-[#f4f8f9] p-4 lg:grid lg:grid-cols-[185fr_308fr] lg:pt-2 lg:pr-1.5 lg:pb-0">
+        <section className="relative rounded-xl bg-[#f4f8f9] p-4 lg:h-[442px] lg:p-0">
           {/* 클라우드 → 게이트웨이 인터넷 선: 가운데 그림의 클라우드 오른쪽(598)에서 게이트웨이(712)까지 */}
           <span aria-hidden="true" className={`absolute top-12 left-[-19.03%] hidden h-[1.5px] w-[calc(19.03%+16px)] text-[#0a7683] lg:block ${DASH_X}`} />
           <span className="absolute top-8 left-[-12.82%] hidden text-[10px] font-medium lg:block" style={{ color: TEAL }}>
             인터넷
           </span>
-          <div className="lg:pt-1">
+          <div className="lg:absolute lg:top-3 lg:left-4 lg:w-[176px]">
             <div className="relative flex">
-              <span className="relative size-[72px] shrink-0 rounded-xl border border-[#d5e3e5] bg-white">
-                <span className="absolute inset-[5px]">
-                  <Image src={src('dev-gw.webp')} alt="" fill unoptimized className="object-contain" />
+              <span className="relative size-[72px] shrink-0">
+                <span className="absolute inset-1.5">
+                  <Image src={src('dev-gw.webp')} alt="" fill unoptimized className="object-contain mix-blend-multiply" />
                 </span>
               </span>
               <div className="pl-3">
-                <h4 className="text-[13px] font-bold" style={{ color: INK }}>
+                <h4 className="text-[13px] leading-[normal] font-bold whitespace-nowrap" style={{ color: INK }}>
                   게이트웨이
                 </h4>
-                <p className="mt-5 text-[10px] font-medium" style={{ color: C.indigo }}>
+                <p className="mt-[22px] text-[10px] leading-[normal] font-medium whitespace-nowrap" style={{ color: C.indigo }}>
                   CoSS 무선 통신
                 </p>
               </div>
-              <span aria-hidden="true" className={`absolute top-9 right-0 left-[72px] hidden h-[1.5px] text-[#4f5bd5] lg:block ${DASH_X}`} />
+              {/* 게이트웨이 → 디바이스 줄기(201)까지 */}
+              <span aria-hidden="true" className={`absolute top-9 left-[72px] hidden h-[1.5px] w-[113px] text-[#4f5bd5] lg:block ${DASH_X}`} />
             </div>
             {GW_BLOCKS.map(([title, lines], i) => (
-              <div key={lines[0]} className={i ? 'mt-2' : 'mt-3.5'}>
+              <div key={lines[0]} className={['mt-3.5', 'mt-[5.5px]', 'mt-[8.5px]'][i]}>
                 {title ? (
-                  <h4 className="text-[13px] font-bold" style={{ color: INK }}>
+                  <h4 className="text-[13px] leading-[normal] font-bold" style={{ color: INK }}>
                     {title}
                   </h4>
                 ) : null}
-                <p className="text-[10.5px] break-keep" style={{ color: GRAY }}>
+                <p className={`text-[10.5px] leading-[normal] break-keep ${title ? 'mt-0.5' : ''}`} style={{ color: GRAY }}>
                   {lines.map((l, j) => (
                     <span key={l}>
                       {j ? <br /> : null}
@@ -445,22 +448,22 @@ function SystemSlide() {
               </div>
             ))}
           </div>
-          <div className="relative mt-5 lg:mt-0 lg:pl-[18px]">
+          <div className="relative mt-5 lg:absolute lg:top-2 lg:left-[201px] lg:mt-0 lg:pl-[18px]">
             <span aria-hidden="true" className={`absolute top-8 bottom-8 left-0 hidden w-[1.5px] text-[#4f5bd5] lg:block ${DASH_Y}`} />
             <ul className="space-y-5">
               {SYS_DEVICES.map((d) => (
                 <li key={d.t} className="relative flex min-h-16 items-start gap-3">
                   <span aria-hidden="true" className={`absolute top-8 -left-[18px] hidden h-[1.5px] w-[18px] text-[#4f5bd5] lg:block ${DASH_X}`} />
-                  <span className="relative size-16 shrink-0 rounded-[10px] border border-[#d5e3e5] bg-white">
-                    <span className="absolute inset-[5px]">
-                      <Image src={src(d.img)} alt="" fill unoptimized className="object-contain" />
+                  <span className="relative size-16 shrink-0">
+                    <span className="absolute inset-1.5">
+                      <Image src={src(d.img)} alt="" fill unoptimized className="object-contain mix-blend-multiply" />
                     </span>
                   </span>
                   <div className="pt-1">
-                    <h5 className="text-[12.5px] font-bold" style={{ color: INK }}>
+                    <h5 className="text-[12.5px] leading-[normal] font-bold" style={{ color: INK }}>
                       {d.t}
                     </h5>
-                    <p className="mt-0.5 text-[10.5px] break-keep" style={{ color: GRAY }}>
+                    <p className="mt-0.5 text-[10.5px] leading-[normal] break-keep" style={{ color: GRAY }}>
                       {d.d[0]}
                       <br />
                       {d.d[1]}

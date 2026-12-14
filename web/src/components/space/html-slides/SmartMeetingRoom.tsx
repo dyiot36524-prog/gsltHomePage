@@ -92,15 +92,15 @@ export function FlowSlide() {
     <div>
       <ol className="grid gap-[22px] sm:grid-cols-2 lg:grid-cols-4">
         {FLOW.map((f, i) => (
-          <li key={f.title} className="relative flex flex-col rounded-2xl p-4" style={{ background: f.bg }}>
+          <li key={f.title} className="relative flex flex-col rounded-2xl p-4 lg:h-[404px] lg:pb-7" style={{ background: f.bg }}>
             <div className="flex items-center gap-2">
               <span className="grid size-[30px] shrink-0 place-items-center rounded-full text-[15px] font-bold text-white" style={{ background: TEAL }}>
                 {i + 1}
               </span>
-              <h4 className="text-[21px] font-bold" style={{ color: INK }}>{f.title}</h4>
-              <span className="ml-auto text-[13px] font-bold tabular-nums" style={{ color: MUTED }}>{f.time}</span>
+              <h4 className="-mt-px self-start text-[21px] leading-[25px] font-bold" style={{ color: INK }}>{f.title}</h4>
+              <span className="mt-[5px] ml-auto self-start text-[13px] leading-4 font-bold tabular-nums" style={{ color: MUTED }}>{f.time}</span>
             </div>
-            <div className="relative -mx-1 mt-3">
+            <div className="relative -mx-1 mt-3.5">
               <Room state={f.room} badge={f.badge} />
               {i < FLOW.length - 1 ? (
                 <span aria-hidden="true" className="pointer-events-none absolute top-1/2 -right-[38px] z-10 hidden size-[30px] -translate-y-1/2 lg:block">
@@ -109,12 +109,12 @@ export function FlowSlide() {
                 </span>
               ) : null}
             </div>
-            <p className="mt-4 text-[17px] leading-[1.4] font-bold break-keep" style={{ color: INK }}>
+            <p className="mt-[15px] text-[17px] leading-[1.4] font-bold break-keep" style={{ color: INK }}>
               {f.lines[0]}
               <br />
               {f.lines[1]}
             </p>
-            <ul className="mt-auto flex flex-wrap gap-1.5 pt-8">
+            <ul className="mt-auto flex flex-wrap gap-1.5 pt-8 [&>li]:leading-[14px]">
               {f.chips.map((c) => <Chip key={c}>{c}</Chip>)}
             </ul>
           </li>
@@ -124,11 +124,11 @@ export function FlowSlide() {
         <span>사람은 예약만,</span>
         <span className="inline-flex items-center gap-[5px] rounded-full bg-white px-3 py-1.5">
           <Image src={src('siot')} alt="SIOT" width={63} height={16} className="h-4 w-auto" />
-          <span className="text-[15px]" style={{ color: INK }}>(시옷)</span>
+          <span className="text-[15px] leading-[18px]" style={{ color: INK }}>(시옷)</span>
         </span>
         <span>이 문 · 조명 · 냉난방 · 화면을 예약 시간에 맞춰 움직입니다</span>
       </p>
-      <Note>※ 시각은 예시, 자동화 내용은 현장 설정에 따라 다름</Note>
+      <Note className="lg:mt-[34px]">※ 시각은 예시, 자동화 내용은 현장 설정에 따라 다름</Note>
     </div>
   );
 }
@@ -145,7 +145,7 @@ function Clock() {
     <svg
       viewBox="54 180 456 432"
       overflow="visible"
-      className="mx-auto block h-auto w-full max-w-[456px]"
+      className="mx-auto block h-auto w-full max-w-[456px] lg:mt-[38px] lg:-ml-[15px] lg:w-[456px] lg:max-w-none"
       role="img"
       aria-label="시계 그림: 내 예약 14:00부터 15:00 사이에만 잠금이 풀리고, 그 앞뒤 시간에는 잠겨 있음"
     >
@@ -175,10 +175,10 @@ function Clock() {
 function Phone({ pill, label, screen, alt, badge, on }: { pill: string; label: string; screen: string; alt: string; badge: [string, string]; on?: boolean }) {
   return (
     <div className="flex flex-col items-center">
-      <span className={`rounded-full px-3 py-[5px] text-sm font-bold ${on ? 'bg-[#fff1dc] text-[#9a5200]' : 'bg-[#eef1f3]'}`} style={on ? undefined : { color: BODY }}>
+      <span className={`rounded-full px-3 py-[5px] text-sm leading-[17px] font-bold ${on ? 'bg-[#fff1dc] text-[#9a5200]' : 'bg-[#eef1f3]'}`} style={on ? undefined : { color: BODY }}>
         {pill}
       </span>
-      <div className="relative mt-2.5 aspect-[160/336.8] w-[86%] max-w-[160px] sm:w-full rounded-[25.6px] bg-[#0e1519] drop-shadow-[0_9.6px_11.2px_rgba(13,51,64,0.18)]">
+      <div className="relative mt-[13px] aspect-[160/336.8] w-[86%] max-w-[160px] sm:w-full rounded-[25.6px] bg-[#0e1519] drop-shadow-[0_9.6px_11.2px_rgba(13,51,64,0.18)]">
         <div className="absolute inset-[1.66%_3%] overflow-hidden rounded-[20.8px]">
           <Image src={src(screen)} alt={alt} fill unoptimized className="object-cover" />
         </div>
@@ -188,7 +188,7 @@ function Phone({ pill, label, screen, alt, badge, on }: { pill: string; label: s
           <Image src={src(badge[1])} alt="" width={26} height={26} className="absolute top-1/4 left-1/4 size-1/2" />
         </span>
       </div>
-      <p className={`mt-5 text-center text-[17px] font-bold sm:text-[19px] ${on ? 'text-[#b86200]' : ''}`} style={on ? undefined : { color: BODY }}>
+      <p className={`mt-[21px] text-center text-[17px] leading-[23px] font-bold sm:text-[19px] ${on ? 'text-[#b86200]' : ''}`} style={on ? undefined : { color: BODY }}>
         {label}
       </p>
     </div>
@@ -204,7 +204,7 @@ const WHO = [
 export function ControlSlide() {
   return (
     <div>
-      <div className="grid items-center gap-x-[18px] gap-y-10 lg:grid-cols-[440fr_683fr]">
+      <div className="grid items-center gap-x-[18px] gap-y-10 lg:grid-cols-[441px_683px] lg:items-start">
         <Clock />
         <div>
           <div className="grid gap-x-[57px] gap-y-10 md:grid-cols-[360fr_266fr]">
@@ -213,17 +213,17 @@ export function ControlSlide() {
               <Phone pill="예약 시간 중" label="내 폰 = 리모컨" screen="phone-remote.webp" alt="예약 시간 중 앱 화면 예시: 조명·냉난방·콘센트·도어락을 폰으로 제어" badge={['phone-badge-on', 'phone-badge-icon-on']} on />
             </div>
             <div>
-              <p className="text-sm font-bold" style={{ color: MUTED }}>누가 제어할 수 있나</p>
-              <ul className="mt-1.5 space-y-3.5">
+              <p className="text-sm leading-[17px] font-bold lg:mt-1" style={{ color: MUTED }}>누가 제어할 수 있나</p>
+              <ul className="mt-[9px] space-y-3.5">
                 {WHO.map((w) => (
                   <li key={w.name} className="flex min-h-[86px] items-center gap-3.5 rounded-[14px] bg-[#f2f6f7] px-4 py-3">
                     <span className="relative size-12 shrink-0">
                       <Image src={src(w.circle)} alt="" width={48} height={48} />
                       <Image src={src(w.icon)} alt="" width={24} height={24} className="absolute top-3 left-3" />
                     </span>
-                    <span className="min-w-0 flex-1 leading-snug">
-                      <span className="block text-lg font-bold" style={{ color: INK }}>{w.name}</span>
-                      <span className={`block text-sm font-bold ${w.ok ? 'text-[#1a8456]' : 'text-[#cc3338]'}`}>{w.state}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-lg leading-[22px] font-bold" style={{ color: INK }}>{w.name}</span>
+                      <span className={`mt-1.5 block text-sm leading-[17px] font-bold ${w.ok ? 'text-[#1a8456]' : 'text-[#cc3338]'}`}>{w.state}</span>
                     </span>
                     <span className="relative size-[26px] shrink-0">
                       <Image src={src(w.ok ? 'mark-ok' : 'mark-no')} alt="" width={26} height={26} />
@@ -234,13 +234,14 @@ export function ControlSlide() {
               </ul>
             </div>
           </div>
-          <p className="mt-9 flex min-h-[58px] items-center gap-3 rounded-[14px] px-[22px] py-3 text-[17px] font-bold text-balance break-keep text-white sm:text-[19px]" style={{ background: TEAL }}>
+          <p className="mt-9 flex min-h-[58px] items-center gap-3 rounded-[14px] px-[22px] py-3 text-[17px] font-bold text-balance break-keep text-white sm:text-[19px] lg:mt-[33px]" style={{ background: TEAL }}>
             <Image src={src('icon-power')} alt="" width={24} height={24} className="shrink-0" />
-            예약이 끝나면 권한 자동 해제 · 기기 OFF
+            {/* Figma 글 상자는 띠 가운데보다 4.5px 위 */}
+            <span className="lg:-mt-[10px]">예약이 끝나면 권한 자동 해제 · 기기 OFF</span>
           </p>
         </div>
       </div>
-      <Note>※ 시각은 예시, 화면은 실제 앱 화면 예시</Note>
+      <Note className="lg:mt-4">※ 시각은 예시, 화면은 실제 앱 화면 예시</Note>
     </div>
   );
 }
@@ -257,11 +258,11 @@ function MiniTablet({ x, y, screen }: { x: number; y: number; screen?: string })
       {screen ? (
         <image href={src(screen)} x={sx} y={sy} width={32.17} height={20.107} preserveAspectRatio="xMidYMid slice" />
       ) : (
-        <g fontWeight={900} fill="#fff">
+        <g fontWeight={700} fill="#fff">
           <rect x={sx} y={sy} width={32.17} height={20.107} fill="#191f28" />
           <text x={sx + 2.8} y={sy + 6.2} fontSize={3.2} dominantBaseline="central">11-1</text>
           <text x={sx + 2.8} y={sy + 9.9} fontSize={3.2} dominantBaseline="central">대회의실</text>
-          <text x={sx + 2.8} y={sy + 13.2} fontSize={1.05} fontWeight={600} fill="#a1a5ad" dominantBaseline="central">MEETING ROOM · 11F</text>
+          <text x={sx + 2.8} y={sy + 13.2} fontSize={1.05} fontWeight={500} fill="#a1a5ad" dominantBaseline="central">MEETING ROOM · 11F</text>
         </g>
       )}
     </g>
@@ -341,11 +342,11 @@ function Tablet({ children }: { children: ReactNode }) {
 /** 명판 화면 — 글자만 있는 화면이라 그림 대신 글로 */
 function Nameplate() {
   return (
-    <div className="@container absolute inset-0 bg-[#191f28]">
-      <div className="absolute top-[12cqw] left-[8.7cqw] leading-[1.16] font-black tracking-[-0.04em] text-white">
+    <div className="@container absolute inset-0 bg-[#191f28] font-sans">
+      <div className="absolute top-[13.55cqw] left-[8.7cqw] leading-[1.09] font-bold tracking-[-0.1em] text-white">
         <p className="text-[10cqw]">11-1</p>
         <p className="text-[10cqw]">대회의실</p>
-        <p className="mt-[3.6cqw] text-[3.2cqw] font-semibold tracking-normal text-[#a1a5ad]">MEETING ROOM · 11F</p>
+        <p className="mt-[4.3cqw] text-[3.2cqw] font-medium tracking-normal text-[#a1a5ad]">MEETING ROOM · 11F</p>
       </div>
     </div>
   );
@@ -382,16 +383,16 @@ export function BoardSlide() {
         </svg>
         <ul className="mt-4 grid gap-4 md:grid-cols-3 lg:mt-[1.401%]">
           {BOARDS.map((b) => (
-            <li key={b.k} className="flex flex-col rounded-2xl bg-[#f2f6f7] p-4">
+            <li key={b.k} className="flex flex-col rounded-2xl bg-[#f2f6f7] p-4 lg:h-[314px] lg:pb-2.5">
               <div className="flex items-center gap-2">
                 <span className="relative grid size-[26px] shrink-0 place-items-center">
                   <Bleed src={src('badge')} size={26} inset={[0.1154, 0.1923, 0.2692, 0.1923]} />
                   <span className="relative text-[14.3px] font-bold text-white">{b.k}</span>
                 </span>
-                <h4 className="text-xl font-bold" style={{ color: INK }}>{b.title}</h4>
+                <h4 className="text-xl leading-6 font-bold" style={{ color: INK }}>{b.title}</h4>
               </div>
-              <p className="mt-2 text-[13.5px] break-keep" style={{ color: BODY }}>{b.desc}</p>
-              <ul className="mt-2 flex flex-wrap gap-1.5">
+              <p className="mt-2.5 text-[13.5px] leading-4 break-keep" style={{ color: BODY }}>{b.desc}</p>
+              <ul className="mt-2.5 flex flex-wrap gap-1.5 [&>li]:leading-[14px]">
                 {b.chips.map(([t, dot]) => <Chip key={t} dot={dot && src(dot)} strong>{t}</Chip>)}
               </ul>
               <div className="mt-auto pt-2.5">
@@ -403,7 +404,7 @@ export function BoardSlide() {
           ))}
         </ul>
       </div>
-      <Note>※ 위 그림은 설치 위치 개념도, 아래는 실제 제품 화면 예시</Note>
+      <Note className="lg:mt-3">※ 위 그림은 설치 위치 개념도, 아래는 실제 제품 화면 예시</Note>
     </div>
   );
 }
@@ -420,7 +421,7 @@ const TILES = [
 export function AdminSlide() {
   return (
     <div>
-      <div className="grid items-start gap-x-[41px] gap-y-6 lg:grid-cols-[740fr_383fr]">
+      <div className="grid items-start gap-x-[41.5px] gap-y-6 lg:grid-cols-[740px_382.5px]">
         <div className="overflow-hidden rounded-[10px] border border-[#dce5e8] bg-white shadow-[0_8px_24px_rgba(13,51,64,0.1)]">
           <div className="relative h-[29px] bg-[#f1f4f6]" aria-hidden="true">
             {['dot-red', 'dot-yellow', 'dot-green'].map((d, i) => (
@@ -437,9 +438,9 @@ export function AdminSlide() {
             className="block h-auto w-full"
           />
         </div>
-        <ul className="grid grid-cols-2 gap-x-[13px] gap-y-5 md:grid-cols-4 lg:grid-cols-2">
+        <ul className="grid grid-cols-2 gap-x-[13px] gap-y-5 md:grid-cols-4 lg:grid-cols-[184.8px_184.8px] lg:gap-x-[12.9px] lg:gap-y-[19.5px]">
           {TILES.map((t) => (
-            <li key={t.title} className="rounded-2xl bg-[#f2f6f7] px-4 pt-5 pb-5 lg:min-h-[214px]">
+            <li key={t.title} className="rounded-2xl bg-[#f2f6f7] px-4 pt-5 pb-5 lg:h-[214.3px]">
               <span className="relative ml-0.5 block size-[50px]">
                 <Image src={src('tile-circle')} alt="" width={50} height={50} />
                 <Image src={src(t.icon)} alt="" width={24} height={24} className="absolute top-[13px] left-[13px]" />
@@ -454,7 +455,7 @@ export function AdminSlide() {
           ))}
         </ul>
       </div>
-      <Note>※ 예약 보드 그림은 실제 화면을 단순화한 예시</Note>
+      <Note className="lg:mt-[82px]">※ 예약 보드 그림은 실제 화면을 단순화한 예시</Note>
     </div>
   );
 }
@@ -475,10 +476,10 @@ const MARKS: [number, number, number][] = [
 function Plan() {
   return (
     <div className="-mx-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:overflow-visible sm:px-0 sm:pb-0">
-      <div className="relative aspect-[627/425] min-w-[560px] overflow-hidden rounded-2xl border border-[#e6ecee] bg-white shadow-[0_8px_12px_rgba(13,51,64,0.07)] sm:min-w-0">
+      <div className="relative aspect-[627/425] min-w-[560px] overflow-hidden sm:min-w-0">
         <svg
           viewBox="0 0 627 425"
-          className="absolute -top-px -left-px block h-[calc(100%+2px)] w-[calc(100%+2px)]"
+          className="absolute inset-0 block size-full"
           role="img"
           aria-label="회의실 평면도 예시: 1 출입 제어기와 10 예약 현황판은 문 앞 복도, 2 장면 패널은 문 옆, 3 큐브 클릭커와 8 재실 감지 센서는 테이블, 4 다운라이트는 천장, 5 커튼 모터는 창가, 6 IR 리모컨은 화면 옆, 7 냉난방 게이트웨이는 에어컨 옆, 9 CO₂ 감지기는 벽"
         >
@@ -553,21 +554,21 @@ const SENSE: Device[] = [
 function Devices({ title, color, items, start }: { title: string; color: string; items: Device[]; start: number }) {
   return (
     <div>
-      <h4 className="border-b-2 pb-1 text-[19px] font-bold" style={{ color, borderColor: color }}>{title}</h4>
+      <h4 className="border-b-2 pb-2 text-[19px] leading-[23px] font-bold" style={{ color, borderColor: color }}>{title}</h4>
       <ol className="mt-[9px] space-y-2.5">
         {items.map(([name, model, cover], i) => {
           const n = start + i;
           return (
             <li key={name} className="flex items-center">
               <span className="grid size-[30px] shrink-0 place-items-center rounded-full text-[15px] font-bold text-white" style={{ background: color }}>{n}</span>
-              <span className="relative ml-1.5 h-[42px] w-[54px] shrink-0 overflow-hidden rounded-lg border border-[#e3e8eb] bg-white">
-                <span className={`absolute inset-[2px] overflow-hidden ${cover ? 'rounded-[5px]' : ''}`}>
+              <span className="relative ml-1.5 h-[42px] w-[54px] shrink-0">
+                <span className={`absolute inset-[3px] overflow-hidden ${cover ? 'rounded-[5px]' : ''}`}>
                   <Image src={src(`dev-${String(n).padStart(2, '0')}.webp`)} alt="" fill unoptimized className={cover ? 'object-cover' : 'object-contain'} />
                 </span>
               </span>
-              <span className="ml-2.5 min-w-0">
-                <span className="block text-[17px] leading-tight whitespace-nowrap" style={{ color: INK }}>{name}</span>
-                <span className="block text-xs" style={{ color: MUTED }}>{model}</span>
+              <span className="mt-px ml-2.5 min-w-0 self-start">
+                <span className="block text-[17px] leading-5 whitespace-nowrap" style={{ color: INK }}>{name}</span>
+                <span className="mt-[5px] block text-xs leading-[14px]" style={{ color: MUTED }}>{model}</span>
               </span>
             </li>
           );
@@ -579,16 +580,16 @@ function Devices({ title, color, items, start }: { title: string; color: string;
 
 export function DeviceSlide() {
   return (
-    <div className="grid items-start gap-x-[29px] gap-y-8 lg:grid-cols-2">
+    <div className="grid items-start gap-x-[29px] gap-y-8 lg:grid-cols-[627px_486px]">
       <Plan />
       <div>
         <div className="grid gap-x-[19px] gap-y-8 sm:grid-cols-2">
           <Devices title="제어" color={TEAL} items={CONTROL} start={1} />
           <div>
             <Devices title="감지 · 표시" color={INK} items={SENSE} start={8} />
-            <div className="mt-[22px] rounded-xl bg-[#f2f6f7] px-4 pt-3.5 pb-4">
-              <span className="inline-block rounded-full border bg-white px-[9px] py-0.5 text-xs font-bold" style={{ color: TEAL, borderColor: TEAL }}>옵션</span>
-              <p className="mt-2 text-[13px] leading-[1.55] break-keep" style={{ color: BODY }}>
+            <div className="mt-[22px] rounded-xl bg-[#f2f6f7] pt-3.5 pr-3 pb-5 pl-4">
+              <span className="block w-fit rounded-full border bg-white px-[9px] py-0.5 text-xs leading-[14px] font-bold" style={{ color: TEAL, borderColor: TEAL }}>옵션</span>
+              <p className="mt-2.5 text-[13px] leading-[1.55] break-keep lg:whitespace-nowrap" style={{ color: BODY }}>
                 임원 회의실: SUBLIME Max 통합 패널
                 <br />
                 빈 회의실: UV-C 살균 (재실 감지 연동)
@@ -612,24 +613,24 @@ function Compare({ after }: { after?: boolean }) {
   const items = after ? AFTER : BEFORE;
   return (
     <section className={`rounded-xl px-6 pt-[18px] pb-6 lg:min-h-[330px] ${after ? 'border-[1.5px] border-[#0e96a6] bg-[#e4f5f7]' : 'border border-[#e2e9eb] bg-white'}`}>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <span className={`inline-flex h-[26px] items-center rounded-[13px] px-3 text-xs font-bold ${after ? 'text-white' : 'bg-[#edf1f2]'}`} style={after ? { background: TEAL } : { color: MUTED }}>
+      <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
+        <span className={`mt-1 inline-flex h-[26px] items-center rounded-[13px] px-3 text-xs font-bold ${after ? 'text-white' : 'bg-[#edf1f2]'}`} style={after ? { background: TEAL } : { color: MUTED }}>
           {after ? '도입 후' : '도입 전'}
         </span>
-        <h4 className="text-[19px] font-bold" style={{ color: after ? INK : BODY }}>
+        <h4 className="-mt-px text-[19px] leading-[23px] font-bold" style={{ color: after ? INK : BODY }}>
           {after ? '시스템이 준비하는 회의실' : '사람이 준비하는 회의실'}
         </h4>
       </div>
-      <ul className="mt-6 space-y-[27px]">
+      <ul className="mt-[23px] space-y-[31px]">
         {items.map((t) => (
-          <li key={t} className="flex items-center gap-3 text-[14.5px] break-keep" style={{ color: after ? INK : BODY }}>
-            <Image src={src(after ? 'dot-teal' : 'dot-hollow')} alt="" width={11} height={11} className="shrink-0" />
+          <li key={t} className="flex items-start gap-3 text-[14.5px] leading-[17px] break-keep" style={{ color: after ? INK : BODY }}>
+            <Image src={src(after ? 'dot-teal' : 'dot-hollow')} alt="" width={11} height={11} className="mt-1.5 shrink-0" />
             {t}
           </li>
         ))}
       </ul>
       {after ? (
-        <ul className="mt-10 flex flex-wrap gap-2.5">
+        <ul className="mt-[44px] flex flex-wrap gap-2.5">
           {TAGS.map((t) => (
             <li key={t} className="inline-flex h-[30px] items-center rounded-[15px] border border-[#0e96a6] bg-white px-3 text-[12.5px] font-bold" style={{ color: TEAL }}>{t}</li>
           ))}

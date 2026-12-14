@@ -120,7 +120,7 @@ export function OverviewSlide() {
             <ExampleTag className="bottom-2 left-2.5">예시 이미지</ExampleTag>
             <Callouts frame={INT} items={INT_CALLOUTS} />
           </div>
-          <ol className="mt-3 grid grid-cols-2 gap-x-2 gap-y-1.5 rounded-[14px] bg-[#f2f6f7] px-3.5 py-3.5 lg:h-[169px]">
+          <ol className="mt-3 grid grid-cols-2 gap-x-2 gap-y-1.5 rounded-[14px] bg-[#f2f6f7] px-3.5 py-3.5 lg:h-[169px] lg:grid-cols-[192px_1fr] lg:gap-x-0">
             {LEGEND.map(([n, t, d]) => (
               <li key={n} className="flex gap-1.5 break-keep">
                 <Marker n={n} s={18} bg={n === 'G' ? BODY : TEAL} />
@@ -133,36 +133,36 @@ export function OverviewSlide() {
           </ol>
         </div>
       </div>
-      <div className="mt-[15px] flex flex-col items-center gap-3 rounded-[14px] bg-[#f2f6f7] px-5 py-4 lg:h-[90px] lg:flex-row lg:items-start lg:justify-between lg:gap-2 lg:pt-[18px] lg:pb-0">
+      <div className="mt-[15px] flex flex-col items-center gap-3 rounded-[14px] bg-[#f2f6f7] px-5 py-4 lg:h-[90px] lg:flex-row lg:items-start lg:justify-start lg:gap-0 lg:pt-[18px] lg:pb-0">
         <div className="relative flex flex-col items-center gap-1.5 lg:mt-[18px]">
           <p className="text-[12.5px] leading-[18px] font-bold lg:absolute lg:bottom-full lg:left-0 lg:mb-1.5" style={{ color: INK }}>현장 장비</p>
           <ul className="flex gap-2">
             {FIELD.map(([img, w, h]) => (
-              <li key={img} className="grid size-10 place-items-center rounded-lg border border-[#e1e9ec] bg-white">
-                <Image src={src(img)} alt="" width={w} height={h} unoptimized style={{ width: w, height: h }} />
+              <li key={img} className="grid size-10 place-items-center">
+                <Image src={src(img)} alt="" width={w} height={h} unoptimized className="mix-blend-multiply" style={{ width: w, height: h }} />
               </li>
             ))}
           </ul>
         </div>
-        <FlowArrow className="rotate-90 lg:mt-[32px] lg:rotate-0" />
-        <div className="relative flex flex-col items-center gap-0.5 lg:mt-[10px]">
+        <FlowArrow className="rotate-90 lg:mt-[32px] lg:ml-4 lg:rotate-0" />
+        <div className="relative flex flex-col items-center gap-0.5 lg:mt-[10px] lg:ml-[9px]">
           <p className="text-[10.5px] leading-[14px] font-medium whitespace-nowrap lg:absolute lg:bottom-full lg:left-1/2 lg:mb-0.5 lg:-translate-x-1/2" style={{ color: BODY }}>게이트웨이</p>
-          <span className="grid size-14 place-items-center rounded-[10px] border border-[#e1e9ec] bg-white">
-            <Image src={src('gateway.webp')} alt="게이트웨이 사진" width={44} height={44} unoptimized className="size-11" />
+          <span className="grid size-14 place-items-center">
+            <Image src={src('gateway.webp')} alt="게이트웨이 사진" width={44} height={44} unoptimized className="size-11 mix-blend-multiply" />
           </span>
         </div>
-        <FlowArrow className="rotate-90 lg:mt-[32px] lg:rotate-0" />
-        <div className="flex flex-col items-center gap-3 sm:flex-row lg:gap-4">
+        <FlowArrow className="rotate-90 lg:mt-[32px] lg:ml-[11px] lg:rotate-0" />
+        <div className="flex flex-col items-center gap-3 sm:flex-row lg:ml-[9px] lg:items-start lg:gap-4">
           <span className="block w-32 shrink-0 rounded-md bg-[#1d2326] p-[5px]">
             <Image src={src('dashboard-mini.webp')} alt="시옷 통합관제 화면 예시: 쉼터 상태 요약, 지도, 현황 표" width={354} height={198} unoptimized className="block h-auto w-full rounded-[2px]" />
           </span>
-          <div className="text-center whitespace-nowrap sm:text-left">
+          <div className="text-center whitespace-nowrap sm:text-left lg:mt-2.5 lg:w-[219px]">
             <p className="text-[13.5px] leading-[19px] font-bold" style={{ color: INK }}>시옷 통합관제</p>
             <p className="mt-px text-[11.5px] leading-4" style={{ color: BODY }}>쉼터마다 온도 · 공기질 · 재실 · 영상을<br />한 화면에서 실시간으로</p>
           </div>
         </div>
         <FlowArrow className="rotate-90 lg:mt-[32px] lg:rotate-0" />
-        <ul className="flex flex-wrap justify-center gap-2 lg:mt-[26px] lg:flex-nowrap">
+        <ul className="flex flex-wrap justify-center gap-2 lg:mt-[26px] lg:ml-[11px] lg:flex-nowrap">
           {['자동 제어', '이상 알림', '모바일 관제', '월간 리포트'].map((t) => (
             <li key={t} className="h-[23px] rounded-full px-[9px] text-xs leading-[23px] font-bold whitespace-nowrap text-white" style={{ background: TEAL }}>{t}</li>
           ))}
@@ -256,7 +256,7 @@ export function AutomationSlide() {
       </div>
       <ul className="mt-4 grid grid-cols-1 gap-x-3.5 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-3">
         {AUTO_RULES.map(([when, then, by]) => (
-          <li key={when} className="flex items-start justify-between gap-2 rounded-xl border border-[#d5e3e5] bg-white pt-[11px] pr-[13px] pb-4 pl-[15px]">
+          <li key={when} className="flex items-start justify-between gap-2 rounded-xl border border-[#d5e3e5] bg-white pt-[11px] pr-[13px] pb-4 pl-[15px] lg:h-[82px] lg:pr-[11px]">
             <span className="pt-0.5 break-keep">
               <span className="block text-[13.5px] leading-[19px] font-bold" style={{ color: INK }}>{when}</span>
               <span className="mt-[5px] block text-[13.5px] leading-[19px] font-bold" style={{ color: TEAL }}>→ {then}</span>
@@ -316,19 +316,19 @@ export function ControlSlide() {
           </div>
         </div>
         <div>
-          <ol className="space-y-[18px]">
+          <ol className="space-y-[18px] lg:pt-1">
             {PARTS.map(([t, d], i) => (
               <li key={t} className="flex gap-2 break-keep">
                 <Marker n={String(i + 1)} />
-                <span>
+                <span className="lg:mt-px">
                   <span className="block text-sm leading-5 font-bold" style={{ color: INK }}>{t}</span>
                   <span className="mt-px block text-[11.5px] leading-4" style={{ color: BODY }}>{d}</span>
                 </span>
               </li>
             ))}
           </ol>
-          <div className="mt-[30px] flex gap-2.5 rounded-2xl border border-[#e6ebed] bg-white py-3 pr-3 pl-[13px] drop-shadow-[0_6px_8px_rgba(14,21,25,0.14)]">
-            <span className="grid size-9 shrink-0 place-items-center rounded-[9px] border border-[#e6ebed] bg-white">
+          <div className="mt-[30px] flex gap-2.5 rounded-2xl border border-[#e6ebed] bg-white py-3 pr-3 pl-[13px] drop-shadow-[0_6px_8px_rgba(14,21,25,0.14)] lg:h-[78px] lg:pt-[11px] lg:pb-0">
+            <span className="grid size-9 shrink-0 place-items-center lg:mt-0.5">
               <Image src={src('siot')} alt="SIOT" width={28} height={7} className="h-[7.1px] w-7" />
             </span>
             <span className="min-w-0 break-keep">
@@ -340,7 +340,7 @@ export function ControlSlide() {
           <p className="mt-2 text-[11px] leading-[15px] font-medium break-keep" style={{ color: BODY }}>모바일 관제: 이상이 생기면 담당자 휴대폰으로 바로 알림</p>
         </div>
       </div>
-      <Note className="mt-10">※ 대시보드 화면 · 쉼터 이름 · 수치는 예시입니다</Note>
+      <Note className="mt-11">※ 대시보드 화면 · 쉼터 이름 · 수치는 예시입니다</Note>
     </div>
   );
 }

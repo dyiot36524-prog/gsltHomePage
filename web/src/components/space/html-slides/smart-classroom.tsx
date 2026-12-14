@@ -11,7 +11,7 @@ import { BODY, INK, MUTED, Note, TEAL, Txt, Wide, slideAssets } from './kit';
 const { src, Pic } = slideAssets('smart-classroom/ui');
 
 const SectionChip = ({ children }: { children: ReactNode }) => (
-  <h4 className="inline-block rounded-full px-3 py-1 text-[13px] leading-4 font-bold break-keep text-white" style={{ background: TEAL }}>{children}</h4>
+  <h4 className="inline-block rounded-full px-3 py-1 align-top text-[13px] leading-4 font-bold break-keep text-white" style={{ background: TEAL }}>{children}</h4>
 );
 
 const Banner = ({ children }: { children: ReactNode }) => (
@@ -33,15 +33,15 @@ const LANES = [
 
 function Lane({ l }: { l: (typeof LANES)[number] }) {
   return (
-    <li className="relative grid grid-cols-[minmax(0,150px)_16px_60px] items-center gap-x-2 gap-y-2.5 rounded-[14px] border border-[#d5e3e5] bg-white py-3 pr-4 pl-[15px] lg:h-[84px] lg:grid-cols-[150fr_32fr_60fr_156fr_1px_201fr] lg:gap-x-0 lg:py-0">
+    <li className="relative grid grid-cols-[minmax(0,150px)_16px_60px] items-center gap-x-2 gap-y-2.5 rounded-[14px] border border-[#d5e3e5] bg-white py-3 pr-4 pl-[15px] lg:h-[84px] lg:grid-cols-[150px_32px_60px_156px_1px_201px] lg:gap-x-0 lg:py-0 lg:pr-[14px]">
       <span aria-hidden="true" className="absolute inset-y-[-1px] left-[-1px] w-[5px] rounded-[3px]" style={{ background: l.c }} />
       <Image src={src(l.img)} alt={l.alt} width={300} height={l.h} unoptimized className="h-auto w-full" />
       <Image src={src('arrow')} alt="" width={16} height={16} className="justify-self-center" />
-      <span className="relative aspect-square w-[60px] rounded-[10px] bg-[#f2f6f7] lg:w-full lg:max-w-[60px]">
-        <Image src={src(l.tile)} alt="" fill unoptimized className="object-contain p-2" />
+      <span className="relative aspect-square w-[60px]">
+        <Image src={src(l.tile)} alt="" fill unoptimized className="object-contain p-[5px]" />
       </span>
-      <div className="col-span-full lg:col-span-1 lg:px-2.5">
-        <p className="text-[12.5px] leading-[18px] font-bold" style={{ color: INK }}><Lines a={l.name} /></p>
+      <div className="col-span-full lg:col-span-1 lg:mt-[13px] lg:self-start lg:px-2.5">
+        <p className="text-[12.5px] leading-[17px] font-bold" style={{ color: INK }}><Lines a={l.name} /></p>
         <p className="mt-0.5 text-[11px] leading-[15px]" style={{ color: BODY }}><Lines a={l.desc} /></p>
       </div>
       <span aria-hidden="true" className="hidden h-14 w-px bg-[#dbe5e7] lg:block" />
@@ -102,11 +102,11 @@ export function OverviewSlide() {
         <div>
           <SectionChip>② 관리실 PC · 스마트폰 한 화면에서</SectionChip>
           <div className="mt-2 grid grid-cols-[104.5fr_216fr] gap-3 rounded-2xl bg-[#f2f6f7] p-3.5 lg:grid-cols-[104.5fr_216fr_123.5fr] lg:gap-x-[11.5px] lg:gap-y-3.5 lg:pb-7">
-            <Image src={src('phone.webp')} alt={PHONE_ALT} width={250} height={496} unoptimized className="h-auto w-full lg:row-span-2" />
-            <Image src={src('monitor.webp')} alt={PC_ALT} width={460} height={371} unoptimized className="h-auto w-full lg:mt-1" />
+            <Image src={src('phone-cut.webp')} alt={PHONE_ALT} width={250} height={496} unoptimized className="h-auto w-full lg:row-span-2" />
+            <Image src={src('monitor-cut.webp')} alt={PC_ALT} width={460} height={371} unoptimized className="h-auto w-full lg:mt-1" />
             <div className="col-span-full lg:col-span-1 lg:mt-0.5 lg:pl-[4.5px]">
               <p className="text-[13px] leading-[18px] font-bold" style={{ color: INK }}><Lines a={['강의실에서', '공용부까지']} /></p>
-              <p className="mt-2.5 text-xs leading-[18px]" style={{ color: BODY }}><Lines a={['강의실 · 복도 · 로비', '보일러실 · 물탱크', '각종 설비 관리']} /></p>
+              <p className="mt-2.5 text-xs leading-[18px] lg:mt-2" style={{ color: BODY }}><Lines a={['강의실 · 복도 · 로비', '보일러실 · 물탱크', '각종 설비 관리']} /></p>
             </div>
             <p className="col-span-full text-xs leading-[17px] break-keep lg:col-span-2 lg:col-start-2" style={{ color: BODY }}>
               모든 IoT 디바이스를 스마트폰과 관리자 PC에서 제어하고, 작동 여부 · 전력 사용 여부를 확인합니다.
@@ -119,19 +119,20 @@ export function OverviewSlide() {
           <SectionChip>③ 조건을 정해 두면 스스로 켜고 끕니다</SectionChip>
           <ul className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
             {AUTOS.map((a) => (
-              <li key={a.title} className="rounded-[14px] border border-[#d5e3e5] bg-white p-2.5 lg:h-[148px]">
+              <li key={a.title} className="rounded-[14px] border border-[#d5e3e5] bg-white p-2.5 lg:h-[148px] lg:p-[9px]">
                 <div className="flex items-center gap-2.5">
-                  <span className="relative grid size-[52px] shrink-0 place-items-center rounded-[10px] bg-[#f2f6f7]">
+                  {/* 사진 둘레 회색 칸은 없애고, 글자뿐인 22:00 칸만 남긴다 */}
+                  <span className={`relative grid size-[52px] shrink-0 place-items-center rounded-[10px] ${a.img ? '' : 'bg-[#f2f6f7]'}`}>
                     {a.img ? (
-                      <Image src={src(a.img)} alt="" fill unoptimized className="object-contain p-1.5" />
+                      <Image src={src(a.img)} alt="" fill unoptimized className="object-contain p-1" />
                     ) : (
                       <span className="text-[13px] font-bold" style={{ color: TEAL }}>22:00</span>
                     )}
                   </span>
-                  <p className="text-[13px] font-bold" style={{ color: INK }}>{a.title}</p>
+                  <p className="text-[13px] leading-[18px] font-bold" style={{ color: INK }}>{a.title}</p>
                 </div>
-                <p className="mt-2.5 inline-block rounded-full border border-[#f7d39b] bg-[#fff1dc] px-2.5 py-1 text-[11px] leading-[15px] font-bold whitespace-nowrap text-[#b86200]">{a.when}</p>
-                <p className="mt-[7px] px-0.5 text-xs leading-[17px] font-medium" style={{ color: INK }}><Lines a={a.act} /></p>
+                <p className="mt-2.5 inline-block rounded-full border border-[#f7d39b] bg-[#fff1dc] px-2.5 py-1 align-top text-[11px] leading-4 font-bold whitespace-nowrap text-[#b86200]">{a.when}</p>
+                <p className="mt-[7px] px-0.5 text-xs leading-[17px] font-medium lg:mt-1.5" style={{ color: INK }}><Lines a={a.act} /></p>
               </li>
             ))}
           </ul>
@@ -140,7 +141,7 @@ export function OverviewSlide() {
           <SectionChip>④ 디밍: 필요한 만큼의 빛만 켭니다</SectionChip>
           <div className="mt-2 grid grid-cols-1 gap-y-2 rounded-2xl bg-[#f4f8f9] pr-4 pb-3 lg:h-[148px] lg:grid-cols-[234px_minmax(0,1fr)] lg:pb-0">
             <DimChart />
-            <ul className="space-y-[9px] pl-4 lg:pt-[11px] lg:pl-0">
+            <ul className="space-y-[9px] pl-4 lg:pt-[13px] lg:pl-0">
               {DIM_USES.map((u, i) => (
                 <li key={u.t} className="grid grid-cols-[20px_minmax(0,1fr)] gap-x-2">
                   <span className="mt-[-1px] grid size-5 place-items-center rounded-full text-[11px] font-bold" style={{ background: u.bg, color: u.c }}>{i + 1}</span>
@@ -154,7 +155,7 @@ export function OverviewSlide() {
           </div>
         </div>
       </div>
-      <Note className="mt-5">※ 자동화는 게이트웨이에 저장되어 인터넷이 끊겨도 유지 · 별도 배선 · 배관 공사 없이 설치 · 화면은 예시</Note>
+      <Note className="mt-5!">※ 자동화는 게이트웨이에 저장되어 인터넷이 끊겨도 유지 · 별도 배선 · 배관 공사 없이 설치 · 화면은 예시</Note>
     </div>
   );
 }
@@ -181,16 +182,17 @@ const DARK = '#43392f';
 /** 장표 속 '관리사무실 → 건물 공용부' 그림(가로 2688px 원본)의 비율을 따른 HTML */
 function AdminMap() {
   return (
-    <div className="relative grid grid-cols-1 items-start gap-y-4 sm:grid-cols-[821fr_246fr_1579fr]">
+    <div className="relative grid grid-cols-1 items-start gap-y-4 sm:grid-cols-[821fr_246fr_1579fr] lg:px-[4.5px]">
       <div>
-        <div className="rounded-sm bg-[#e0dcd3] px-3 pt-[7px] pb-3.5">
+        <div className="rounded-sm bg-[#e0dcd3] px-3 pt-[7px] pb-3.5 lg:h-[109px] lg:pt-1.5">
           <h4 className="text-[13px] leading-[18px] font-bold" style={{ color: DARK }}>관리사무실/관제실</h4>
-          <div className="mt-3 flex items-end gap-[2.4%] pl-[6%]">
-            <Image src={src('phone.webp')} alt={PHONE_ALT} width={250} height={496} unoptimized className="h-auto w-[16%]" />
-            <Image src={src('monitor.webp')} alt={PC_ALT} width={460} height={371} unoptimized className="h-auto w-[54%]" />
+          <div className="mt-3 flex items-end gap-[2.4%] pl-[6%] lg:gap-[4.7px] lg:pl-[4.7px]">
+            <Image src={src('phone-cut.webp')} alt={PHONE_ALT} width={250} height={496} unoptimized className="h-auto w-[16%] lg:h-[60px] lg:w-[29.3px]" />
+            {/* lg: 장표 그림처럼 받침 없이 화면만 */}
+            <Image src={src('monitor-cut.webp')} alt={PC_ALT} width={460} height={371} unoptimized className="h-auto w-[54%] lg:h-[57.3px] lg:w-[98.7px] lg:object-cover lg:object-top" />
           </div>
         </div>
-        <p className="mt-2.5 px-1 text-[10.5px] leading-[14px] break-keep" style={{ color: DARK }}>
+        <p className="mt-2.5 px-1 text-[10.5px] leading-[14px] break-keep lg:pr-2 lg:leading-[13px]" style={{ color: DARK }}>
           관리사무실에서 건물 공용부까지 유선 통신 공사 없이 스마트폰 또는 관리자 PC로 빌딩의 모든 전등, 전열, 전자제품을 제어할 수 있습니다.
         </p>
       </div>
@@ -198,13 +200,13 @@ function AdminMap() {
         <span className="absolute -top-[3.75px] -left-[3px] size-1.5 rounded-full bg-[#4d72c3]" />
         <span className="absolute -top-[3.75px] -right-[3px] size-1.5 rounded-full bg-[#4d72c3]" />
       </span>
-      <div className="rounded-sm bg-[#e0dcd3] px-3 pt-[7px] pb-5 sm:col-start-3">
-        <h4 className="pl-1 text-[13px] leading-[18px] font-bold" style={{ color: DARK }}>건물 공용부</h4>
-        <ul className="mt-2.5 grid grid-cols-3 gap-x-px gap-y-2">
+      <div className="rounded-sm bg-[#e0dcd3] px-3 pt-[7px] pb-5 sm:col-start-3 lg:h-[187px] lg:pt-1.5 lg:pr-2 lg:pb-0">
+        <h4 className="pl-1 text-[13px] leading-[18px] font-bold lg:pl-1.5" style={{ color: DARK }}>건물 공용부</h4>
+        <ul className="mt-2.5 grid grid-cols-3 gap-x-px gap-y-2 lg:mt-1 lg:grid-cols-[117fr_108fr_109fr]">
           {AREAS.map(([name, items]) => (
-            <li key={name} className="min-h-16 bg-white px-1.5 pt-1 pb-2">
-              <p className="text-xs leading-4 font-bold break-keep" style={{ color: DARK }}>{name}</p>
-              <ul className="mt-0.5 list-disc pl-3.5 text-[10px] leading-[13px]" style={{ color: DARK }}>
+            <li key={name} className="min-h-16 bg-white px-1.5 pt-1 pb-2 lg:h-16 lg:pt-0.5 lg:pb-0">
+              <p className="text-xs leading-4 font-bold break-keep lg:leading-[14px]" style={{ color: DARK }}>{name}</p>
+              <ul className="mt-0.5 list-disc pl-3.5 text-[10px] leading-[13px] lg:mt-0 lg:leading-3" style={{ color: DARK }}>
                 {items.map((t) => <li key={t}>{t}</li>)}
               </ul>
             </li>
@@ -218,20 +220,20 @@ function AdminMap() {
 export function SetupSlide() {
   return (
     <div>
-      <div className="grid grid-cols-1 gap-y-6 lg:grid-cols-[170fr_345fr_627fr]">
+      <div className="grid grid-cols-1 gap-y-6 lg:h-[410px] lg:grid-cols-[170fr_345fr_627fr]">
         <div className="flex justify-center lg:self-center">
           <Image src={src('devices.webp')} alt="강의실 장비 사진: 에어컨, 천장 조명, 모니터, 빔프로젝터, TV, 공기청정기, 키오스크" width={360} height={527} unoptimized className="h-auto w-[170px]" />
         </div>
-        <ul className="grid gap-[14px] lg:grid-rows-3 lg:pl-[15px]">
+        <ul className="grid gap-[14px] lg:grid-rows-[repeat(3,126px)] lg:pl-[15px]">
           {CONTROLS.map((k) => (
-            <li key={k.t} className="relative rounded-[14px] border border-[#d5e3e5] bg-white pt-5 pr-4 pb-6 pl-6">
+            <li key={k.t} className="relative rounded-[14px] border border-[#d5e3e5] bg-white pt-5 pr-4 pb-6 pl-6 lg:pt-[19px] lg:pl-[23px]">
               <span aria-hidden="true" className="absolute inset-y-[-1px] left-[-1px] w-1.5 rounded-[3px]" style={{ background: k.c }} />
-              <h4 className="text-[17px] font-bold" style={{ color: INK }}>{k.t}</h4>
-              <p className="mt-2.5 text-[12.5px] break-keep text-[#5a666b]">{k.d}</p>
+              <h4 className="text-[17px] leading-5 font-bold" style={{ color: INK }}>{k.t}</h4>
+              <p className="mt-2.5 text-[12.5px] break-keep text-[#5a666b] lg:mt-3.5 lg:leading-[15px]">{k.d}</p>
             </li>
           ))}
         </ul>
-        <div className="lg:self-center lg:pl-5"><AdminMap /></div>
+        <div className="lg:mt-[112px] lg:self-start lg:pl-5"><AdminMap /></div>
       </div>
       <Banner>유선 공사 없이 관리사무실에서 건물 공용부까지: 전등·냉난방·전자제품을 한 화면에서</Banner>
     </div>
@@ -269,13 +271,13 @@ export function DimmingSlide() {
             {BARS.map((b) => <li key={b.v} className="text-center text-[11px] font-medium" style={{ color: MUTED }}>{b.axis}</li>)}
           </ul>
         </div>
-        <ul className="grid gap-[14px] lg:grid-rows-3">
+        <ul className="grid gap-[14px] lg:grid-rows-[repeat(3,126px)]">
           {DIM_USES.map((u, i) => (
             <li key={u.t} className="grid grid-cols-[44px_minmax(0,1fr)] gap-x-[18px] rounded-[14px] border border-[#d5e3e5] bg-white px-[21px] pt-[23px] pb-6">
               <span className="grid size-11 place-items-center rounded-full text-lg font-bold" style={{ background: u.bg, color: u.c }}>{i + 1}</span>
               <span className="break-keep">
-                <span className="block text-[17px] font-bold" style={{ color: INK }}>{u.t}</span>
-                <span className="mt-1.5 block text-[13px] text-[#5a666b]">{u.d}</span>
+                <span className="block text-[17px] leading-5 font-bold" style={{ color: INK }}>{u.t}</span>
+                <span className="mt-1.5 block text-[13px] text-[#5a666b] lg:mt-3 lg:leading-4">{u.d}</span>
               </span>
             </li>
           ))}
@@ -299,8 +301,8 @@ function LinkMap() {
   return (
     <svg viewBox="119 130 424 332" className="block h-auto w-full overflow-visible" role="img" aria-label="연결 구성도: 스마트폰은 무선인터넷으로, 관리자 PC는 인터넷으로 클라우드(AWS)에 연결되고, 클라우드는 인터넷으로 게이트웨이에 연결됨">
       <Pic n="cloud.webp" x={277} y={151.2} w={149.4} h={95.7} />
-      <Pic n="phone.webp" x={129.1} y={240.8} w={110.1} h={218.3} />
-      <Pic n="monitor.webp" x={269.1} y={280.2} w={216} h={174} />
+      <Pic n="phone-cut.webp" x={129.1} y={240.8} w={110.1} h={218.3} />
+      <Pic n="monitor-cut.webp" x={269.1} y={280.2} w={216} h={174} />
       <path d="M274.4 219.5H184V237.8" fill="none" stroke={ORANGE} strokeWidth={1.5} strokeDasharray="4 4" />
       <circle cx={274.4} cy={219.5} r={3} fill={ORANGE} />
       <circle cx={184} cy={237.8} r={3} fill={ORANGE} />
@@ -372,8 +374,8 @@ export function SystemSlide() {
         <div className="lg:ml-[10.55%]">
           <LinkMap />
           <div className="mt-4 pl-[4.9%] lg:mt-5">
-            <h4 className="text-[15px] font-bold" style={{ color: HEAD }}>스마트폰 / 관리자 PC제어</h4>
-            <p className="mt-1 text-[11px] leading-[15px] break-keep" style={{ color: TEXT }}><Lines a={PC_LINES} /></p>
+            <h4 className="text-[15px] font-bold lg:text-[15.6px] lg:leading-[22.5px]" style={{ color: HEAD }}>스마트폰 / 관리자 PC제어</h4>
+            <p className="mt-1 text-[11px] leading-[15px] break-keep lg:-mt-0.5 lg:max-w-[340px] lg:leading-[13.6px]" style={{ color: TEXT }}><Lines a={PC_LINES} /></p>
           </div>
         </div>
         <div className="lg:w-[91.62%]">

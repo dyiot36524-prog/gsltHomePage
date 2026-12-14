@@ -1,9 +1,15 @@
 import Image from 'next/image';
+import { Noto_Sans_KR } from 'next/font/google';
 import type { ComponentType, CSSProperties } from 'react';
 import Reveal from '@/components/Reveal';
 import { NoBreak } from '@/lib/nobreak';
 import type { SpaceSlide } from '@/lib/space-solutions/types';
 import { HTML_SLIDES } from '@/components/space/html-slides';
+import SlideFit from '@/components/space/SlideFit';
+
+/** 제안서 Figma 장표 글꼴(94장 모두 Noto Sans KR 400·500·700) — 장표 본문만 이 글꼴로 그려 글 폭·줄바꿈을 장표와 맞춘다.
+ *  빌드 때 받아 우리 도메인에서 낸다(외부 요청 없음). 한글은 글자 범위별 조각이라 쓰인 글자 조각만 받는다. */
+const slideFont = Noto_Sans_KR({ subsets: ['latin'], preload: false, fallback: ['Pretendard', 'system-ui', 'sans-serif'] });
 
 /** 장표 그림의 기준 가로(px) — 이보다 좁은 그림(장표 일부만 자른 것)은 같은 비율로 좁게 세워 글자 크기를 맞춘다. */
 const FULL = 1800;
@@ -73,7 +79,11 @@ function HtmlSlide({ fig, ratio, Body }: { fig: string; ratio: number; Body: Com
       style={ratio < 1 ? ({ '--w': ratio } as CSSProperties) : undefined}
       className={`mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_24px_60px_-40px_rgba(15,23,42,.45)] sm:p-6 md:mt-8 lg:p-8 ${ratio < 1 ? 'md:w-[calc(100%*var(--w))]' : ''}`}
     >
-      <Body />
+      {/* Figma 장표 본문 1142px(1280 중 좌우 69px 여백) — 캡쳐는 x 40~1240(1200px)을 1.5배로 뽑아 좁은 장표는 1200·ratio에서 여백 29·2를 뺀다.
+          처음 zoom 값은 틀 1088px(1152px↑ 화면)의 안쪽 폭(틀 − 여백 64 − 테두리 2) 기준 */}
+      <SlideFit className={slideFont.className} dw={Math.round(1200 * ratio - 58)} k={(1088 * ratio - 66) / Math.round(1200 * ratio - 58)}>
+        <Body />
+      </SlideFit>
     </div>
   );
 }

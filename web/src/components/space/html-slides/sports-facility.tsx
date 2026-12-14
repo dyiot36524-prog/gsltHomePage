@@ -17,10 +17,10 @@ const GREEN = '#1a9a55';
 const BAND = '#f2f6f7';
 
 /** 그림 위 꼬리표 — siot: 시옷 플랫폼(연청록), real: 실제 화면(주황) */
-function Pill({ real, children }: { real?: boolean; children: ReactNode }) {
+function Pill({ real, small, children }: { real?: boolean; small?: boolean; children: ReactNode }) {
   return (
     <span
-      className="inline-flex h-[21px] w-fit items-center rounded-full px-2.5 text-[10.5px] font-bold whitespace-nowrap"
+      className={`flex w-fit shrink-0 items-center rounded-full px-[9px] font-bold whitespace-nowrap ${small ? 'h-5 text-[10px]' : 'h-[21px] text-[10.5px]'}`}
       style={real ? { background: ORANGE, color: '#fff' } : { background: '#e3f3f6', color: TEAL }}
     >
       {children}
@@ -29,9 +29,9 @@ function Pill({ real, children }: { real?: boolean; children: ReactNode }) {
 }
 
 /** 흐름 화살표(데스크톱만) */
-function Arrow({ c = TEAL }: { c?: string }) {
+function Arrow({ c = TEAL, className = '' }: { c?: string; className?: string }) {
   return (
-    <span aria-hidden="true" className="hidden items-center justify-center lg:flex">
+    <span aria-hidden="true" className={`hidden items-center justify-center lg:flex ${className}`}>
       <svg viewBox="0 0 26 12" width={26} height={12} fill="none" stroke={c} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
         <path d="M0.9 6H24.9M19 1.1L24.9 6L19 10.9" />
       </svg>
@@ -77,8 +77,8 @@ function Monitor({ neck, base, label, ...b }: Parameters<typeof Bezel>[0] & { ne
 function Caption({ title, lines, size = 15 }: { title: string; lines: string[]; size?: number }) {
   return (
     <div>
-      <h4 className="font-bold break-keep" style={{ color: INK, fontSize: size }}>{title}</h4>
-      <p className="mt-1 text-xs leading-[18px] break-keep" style={{ color: BODY }}>
+      <h4 className="leading-[1.45] font-bold break-keep" style={{ color: INK, fontSize: size }}>{title}</h4>
+      <p className="mt-0.5 text-xs leading-[18px] break-keep" style={{ color: BODY }}>
         {lines.map((l) => <span key={l} className="block">{l}</span>)}
       </p>
     </div>
@@ -86,9 +86,9 @@ function Caption({ title, lines, size = 15 }: { title: string; lines: string[]; 
 }
 
 /** 장표 밑 청록 띠 */
-function Banner({ children }: { children: ReactNode }) {
+function Banner({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <p className="mt-3 flex min-h-16 items-center rounded-2xl px-5 py-4 text-[15px] leading-snug font-bold break-keep text-white sm:px-7 sm:text-base" style={{ background: TEAL }}>
+    <p className={`mt-3 flex min-h-16 items-center rounded-2xl px-5 py-4 text-[15px] leading-snug font-bold break-keep text-white sm:px-7 sm:text-base ${className}`} style={{ background: TEAL }}>
       {children}
     </p>
   );
@@ -100,19 +100,19 @@ const TODAY: [string, string, string?][] = [['예약', '29건'], ['이용 중', 
 
 function ReserveSlide() {
   return (
-    <div>
-      <div className="grid gap-y-8 lg:grid-cols-[241fr_42fr_500fr_44fr_315fr]">
+    <div className="lg:[word-spacing:-0.04em]">
+      <div className="grid gap-y-8 lg:grid-cols-[241px_42px_500px_44px_315px]">
         <section className="flex flex-col">
           <Pill>시옷 플랫폼</Pill>
-          <div className="mt-2 flex items-center lg:h-[275px]">
-            <Image src={src('imac.webp')} alt="관리자 PC 예약 등록 화면 예시: 시옷 플랫폼 예약 캘린더" width={343} height={293} unoptimized className="h-auto w-[77%] max-w-[240px]" />
+          <div className="mt-2 flex items-center lg:mt-0 lg:block lg:h-[319px]">
+            <Image src={src('imac.webp')} alt="관리자 PC 예약 등록 화면 예시: 시옷 플랫폼 예약 캘린더" width={343} height={293} unoptimized className="h-auto w-[77%] max-w-[240px] lg:mt-[67.7px] lg:ml-[30.3px] lg:w-[171.5px]" />
           </div>
-          <div className="mt-3"><Caption title="관리자 예약 등록" lines={['공간 · 시간 · 인원을 골라 등록', '전화 · 방문 예약도 바로 받습니다']} /></div>
+          <div className="mt-3 lg:mt-0"><Caption title="관리자 예약 등록" lines={['공간 · 시간 · 인원을 골라 등록', '전화 · 방문 예약도 바로 받습니다']} /></div>
         </section>
-        <span className="hidden lg:mt-[29px] lg:flex lg:h-[275px] lg:justify-center"><Arrow /></span>
+        <Arrow className="lg:h-3 lg:mt-[156px]" />
         <section className="flex flex-col">
           <Pill real>실제 화면 · 코트 시설</Pill>
-          <div className="mt-2 flex items-center lg:h-[275px]">
+          <div className="mt-2 flex items-center lg:mt-[9px] lg:block lg:h-[310px]">
             <div className="w-full">
               <Monitor
                 img="screen-timetable.webp"
@@ -123,45 +123,45 @@ function ReserveSlide() {
               />
             </div>
           </div>
-          <div className="mt-3"><Caption title="예약 현황 · 타임테이블" lines={['층(2F · 5F)별 코트 6면을 시간 순서로 보고', '이름 또는 번호 뒤 4자리로 바로 찾습니다']} /></div>
+          <div className="mt-3 lg:mt-0"><Caption title="예약 현황 · 타임테이블" lines={['층(2F · 5F)별 코트 6면을 시간 순서로 보고', '이름 또는 번호 뒤 4자리로 바로 찾습니다']} /></div>
         </section>
-        <span className="hidden lg:mt-[29px] lg:flex lg:h-[275px] lg:justify-center"><Arrow /></span>
+        <Arrow className="lg:h-3 lg:mt-[156px]" />
         <section className="flex flex-col">
-          <div className="grid grid-cols-[126fr_165fr] gap-x-6 lg:h-[304px]">
-            <div className="flex flex-col gap-2">
+          <div className="grid grid-cols-[126fr_165fr] gap-x-6 lg:h-[340px] lg:grid-cols-[128px_165px] lg:gap-x-[22px]">
+            <div className="flex flex-col gap-2 lg:gap-[17px]">
               <Pill>시옷 플랫폼</Pill>
               <Image
-                src={src('phone-qr.webp')}
+                src={src('phone-qr-cut.webp')}
                 alt="모바일 QR 출입권 화면 예시: 홍길동님의 입장권, D코트 9월 4일(금) 15:00 – 17:00, QR 코드와 예약번호, 입장 가능 14:30 · 노쇼 기준 15:15 · 이용 종료 17:00"
                 width={256} height={528} unoptimized className="h-auto w-full max-w-[128px]"
               />
             </div>
             <div className="flex flex-col gap-2">
               <Pill real>실제 화면</Pill>
-              <div className="rounded-xl border border-[#d5e3e5] bg-white px-3 pt-3 pb-1.5 shadow-[0_4px_12px_rgba(14,21,25,0.06)] lg:mt-2">
-                <h4 className="text-[12.5px] font-bold" style={{ color: INK }}>오늘 운영 요약</h4>
-                <p className="text-[10.5px] font-medium" style={{ color: MUTED }}>11-14 (토)</p>
-                <dl className="mt-1.5 divide-y divide-[#eef3f4]">
+              <div className="rounded-xl border border-[#d5e3e5] bg-white pt-3 pr-3.5 pb-1.5 pl-3 shadow-[0_4px_6px_rgba(14,21,25,0.08)] lg:mt-[9px] lg:h-[196px]">
+                <h4 className="text-[12.5px] leading-[18px] font-bold" style={{ color: INK }}>오늘 운영 요약</h4>
+                <p className="text-[10.5px] leading-[14px]" style={{ color: MUTED }}>11-14 (토)</p>
+                <dl className="mt-2">
                   {TODAY.map(([k, v, c]) => (
-                    <div key={k} className="flex items-center justify-between gap-2 py-[7px]">
-                      <dt className="text-[11.5px] font-medium" style={{ color: BODY }}>{k}</dt>
-                      <dd className="text-[13px] font-bold whitespace-nowrap" style={{ color: c ?? INK }}>{v}</dd>
+                    <div key={k} className="flex items-center justify-between gap-2 border-t border-[#eef3f4] py-2">
+                      <dt className="text-[11.5px] leading-4" style={{ color: BODY }}>{k}</dt>
+                      <dd className="text-[13px] leading-4 font-bold whitespace-nowrap" style={{ color: c ?? INK }}>{v}</dd>
                     </div>
                   ))}
                 </dl>
               </div>
             </div>
           </div>
-          <div className="mt-3"><Caption title="모바일 QR 출입권 · 발송 확인" lines={['예약이 확정되면 문자로 QR이 나가고', '발송 실패 건수는 운영 요약에서 확인합니다']} /></div>
+          <div className="mt-3 lg:mt-0"><Caption title="모바일 QR 출입권 · 발송 확인" lines={['예약이 확정되면 문자로 QR이 나가고', '발송 실패 건수는 운영 요약에서 확인합니다']} /></div>
         </section>
       </div>
-      <div className="mt-5 grid items-center gap-x-4 gap-y-3 rounded-[14px] px-5 py-4 lg:grid-cols-[306fr_745fr]" style={{ background: BAND }}>
+      <div className="mt-5 grid items-center gap-x-4 gap-y-3 rounded-[14px] px-5 py-4 lg:relative lg:mt-4 lg:block lg:h-24 lg:px-6 lg:pt-[18px] lg:pb-0" style={{ background: BAND }}>
         <div>
           <h4 className="text-sm font-bold" style={{ color: INK }}>예약 한 건에 함께 잡히는 일정</h4>
-          <p className="mt-1 text-xs font-medium" style={{ color: BODY }}>예: 2층 1코트 14:00 – 16:00</p>
-          <p className="mt-0.5 text-[11px] font-medium" style={{ color: MUTED }}>앞뒤 5분은 현장 설정값</p>
+          <p className="mt-1 text-xs leading-[17px]" style={{ color: BODY }}>예: 2층 1코트 14:00 – 16:00</p>
+          <p className="mt-[3px] text-[11px] leading-[15px]" style={{ color: MUTED }}>앞뒤 5분은 현장 설정값</p>
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0 lg:absolute lg:top-[14px] lg:left-[349px] lg:w-[742px]">
         <Wide minWidth={640}>
           <svg viewBox="418 598 742 76" className="block h-auto w-full" role="img" aria-label="예약 14:00 – 16:00 한 건의 일정: 13:55 전원 · 조명 · 냉난방 ON, 14:00부터 입장 QR 유효(스캔은 입장 기록), 16:00 예약 종료, 16:05 전원 OFF">
             <Txt x={423.86} y={602} s={11.5} c={ORANGE}>13:55 전원 · 조명 · 냉난방 ON</Txt>
@@ -226,26 +226,26 @@ function PowerChart() {
         const y = 186 + 42 * i;
         return (
           <g key={name}>
-            <rect x={532} y={y + 26} width={666} height={3} fill="#d5dfe2" />
+            <rect x={532} y={y + 26} width={666} height={3} rx={1.5} fill="#d5dfe2" />
             {on.map(([x, w]) => <rect key={x} x={x} y={y + 24} width={w} height={7} rx={3.5} fill={ORANGE} />)}
             {booked.map(([x, w]) => <rect key={x} x={x} y={y + 6} width={w} height={14} rx={3} fill={BLUE} />)}
           </g>
         );
       })}
       <rect x={413} y={447} width={16} height={9} rx={2} fill={BLUE} />
-      <Txt x={435} cy={451.5} s={11} c={BODY} w={500}>예약 (실제 예약 현황)</Txt>
-      <rect x={574} y={448} width={16} height={7} rx={3.5} fill={ORANGE} />
-      <Txt x={596} cy={451.5} s={11} c={BODY} w={500}>전원 ON (예약 5분 전 ~ 종료 5분 뒤, 연속 예약은 이어서 ON)</Txt>
-      <rect x={932} y={450} width={16} height={3} fill="#d5dfe2" />
-      <Txt x={954} cy={451.5} s={11} c={BODY} w={500}>전원 OFF</Txt>
+      <Txt x={434} cy={452} s={11} c={BODY} w={500}>예약 (실제 예약 현황)</Txt>
+      <rect x={574} y={449} width={16} height={7} rx={3} fill={ORANGE} />
+      <Txt x={595} cy={452} s={11} c={BODY} w={500}>전원 ON (예약 5분 전 ~ 종료 5분 뒤, 연속 예약은 이어서 ON)</Txt>
+      <rect x={932} y={451} width={16} height={3} rx={1.5} fill="#d5dfe2" />
+      <Txt x={953} cy={452} s={11} c={BODY} w={500}>전원 OFF</Txt>
     </svg>
   );
 }
 
 function PowerSlide() {
   return (
-    <div>
-      <div className="grid gap-x-7 gap-y-8 lg:grid-cols-[316fr_798fr]">
+    <div className="lg:[word-spacing:-0.04em]">
+      <div className="grid gap-x-7 gap-y-8 lg:grid-cols-[316px_798px]">
         <section>
           <Pill real>실제 화면 · 설정</Pill>
           <div className="mt-[7px]">
@@ -256,37 +256,39 @@ function PowerSlide() {
               neck={[41, 18]} base={[114, 5]}
             />
           </div>
-          <div className="mt-3 rounded-xl px-4 pt-3 pb-1.5" style={{ background: BAND }}>
-            <h4 className="text-[13px] font-bold" style={{ color: INK }}>전원 공급 기준 (이 현장 설정값)</h4>
-            <dl className="mt-1.5 divide-y divide-[#dde6e8]">
+          <div className="mt-3 rounded-xl px-4 pt-3.5 pb-1.5 lg:h-[188px]" style={{ background: BAND }}>
+            <h4 className="text-[13px] leading-[18px] font-bold" style={{ color: INK }}>전원 공급 기준 (이 현장 설정값)</h4>
+            <dl className="mt-2">
               {RULES.map(([k, v, c]) => (
-                <div key={k} className="flex items-center justify-between gap-3 py-2">
-                  <dt className="text-xs font-medium" style={{ color: BODY }}>{k}</dt>
-                  <dd className="text-[12.5px] font-bold whitespace-nowrap" style={{ color: c ?? INK }}>{v}</dd>
+                <div key={k} className="flex items-center justify-between gap-3 border-t border-[#dde6e8] py-2">
+                  <dt className="text-xs leading-[17px]" style={{ color: BODY }}>{k}</dt>
+                  <dd className="text-[12.5px] leading-[17px] font-bold whitespace-nowrap" style={{ color: c ?? INK }}>{v}</dd>
                 </div>
               ))}
             </dl>
           </div>
         </section>
-        <section className="flex min-w-0 flex-col gap-5">
-          <Wide minWidth={680}>
-            <PowerChart />
-          </Wide>
-          <ul className="grid gap-3 sm:grid-cols-3">
+        <section className="flex min-w-0 flex-col gap-5 lg:gap-[26px]">
+          <div className="lg:-mt-1">
+            <Wide minWidth={680}>
+              <PowerChart />
+            </Wide>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-3 lg:gap-[18px]">
             {STATS.map(([k, v, d, c]) => (
-              <li key={k} className="flex overflow-hidden rounded-xl border border-[#d5e3e5] bg-white">
+              <li key={k} className="flex overflow-hidden rounded-xl border border-[#d5e3e5] bg-white lg:h-[100px]">
                 <span aria-hidden="true" className="w-[5px] shrink-0" style={{ background: c }} />
-                <span className="px-4 py-3">
-                  <span className="block text-xs font-bold" style={{ color: c }}>{k}</span>
-                  <span className="block text-[26px] leading-tight font-bold" style={{ color: INK }}>{v}</span>
-                  <span className="block text-[11.5px] font-medium break-keep" style={{ color: BODY }}>{d}</span>
+                <span className="py-3 pr-4 pl-3.5 lg:pt-[13px]">
+                  <span className="block text-xs leading-[17px] font-bold" style={{ color: c }}>{k}</span>
+                  <span className="mt-[3px] block text-[26px] leading-[34px] font-bold" style={{ color: INK }}>{v}</span>
+                  <span className="mt-1 block text-[11.5px] leading-4 break-keep" style={{ color: BODY }}>{d}</span>
                 </span>
               </li>
             ))}
           </ul>
         </section>
       </div>
-      <Banner>예약이 없는 코트와 시간에는 전원이 들어가지 않습니다 · 계산은 이날 예약 화면 기준 예시</Banner>
+      <Banner className="lg:mt-2.5">예약이 없는 코트와 시간에는 전원이 들어가지 않습니다 · 계산은 이날 예약 화면 기준 예시</Banner>
     </div>
   );
 }
@@ -295,90 +297,90 @@ function PowerSlide() {
 
 function LaneHead({ title, lines }: { title: string; lines: string[] }) {
   return (
-    <div className="lg:self-start lg:pt-3.5">
-      <h4 className="text-base font-bold" style={{ color: INK }}>{title}</h4>
-      <p className="mt-0.5 text-xs font-medium" style={{ color: BODY }}>{lines.map((l) => <span key={l} className="block">{l}</span>)}</p>
+    <div className="lg:absolute lg:top-5 lg:left-5">
+      <h4 className="text-base leading-[22px] font-bold" style={{ color: INK }}>{title}</h4>
+      <p className="mt-0.5 text-xs leading-[17px]" style={{ color: BODY }}>{lines.map((l) => <span key={l} className="block">{l}</span>)}</p>
     </div>
   );
 }
 
 function Record({ title, sub, to }: { title: string; sub: string; to: string }) {
   return (
-    <div className="flex min-h-[68px] items-center gap-3 rounded-xl border border-[#d5e3e5] bg-white px-4 py-3">
+    <div className="flex min-h-[68px] items-center gap-3 rounded-xl border border-[#d5e3e5] bg-white py-3 pr-[17px] pl-3.5 lg:h-[76px] lg:items-start">
       <span className="min-w-0 flex-1">
-        <span className="block text-[12.5px] font-bold" style={{ color: INK }}>{title}</span>
-        <span className="mt-0.5 block text-[11px] font-medium" style={{ color: MUTED }}>{sub}</span>
+        <span className="block text-[12.5px] leading-[18px] font-bold" style={{ color: INK }}>{title}</span>
+        <span className="mt-1 block text-[11px] leading-[15px]" style={{ color: MUTED }}>{sub}</span>
       </span>
-      <span className="flex items-baseline gap-1.5 whitespace-nowrap" aria-label={`0에서 ${to}`}>
-        <span className="text-[15px] font-bold" style={{ color: MUTED }}>0</span>
-        <span className="text-sm font-bold" style={{ color: MUTED }}>→</span>
-        <span className="text-lg font-bold" style={{ color: TEAL }}>{to}</span>
+      <span className="flex items-center gap-2 whitespace-nowrap lg:mt-1.5" aria-label={`0에서 ${to}`}>
+        <span className="text-[15px] leading-[21px] font-bold" style={{ color: MUTED }}>0</span>
+        <span className="text-sm leading-[21px] font-bold" style={{ color: MUTED }}>→</span>
+        <span className="text-lg leading-6 font-bold" style={{ color: TEAL }}>{to}</span>
       </span>
     </div>
   );
 }
 
-function SmallScreen({ pill, caption, children }: { pill: string; caption: string; children: ReactNode }) {
+function SmallScreen({ pill, caption, className, children }: { pill: string; caption: string; className: string; children: ReactNode }) {
   return (
-    <figure className="flex flex-col">
-      <Pill real>{pill}</Pill>
-      <div className="mt-[7px]">{children}</div>
-      <figcaption className="mt-0.5 text-center text-[11.5px] font-bold" style={{ color: INK }}>{caption}</figcaption>
+    <figure className={`flex flex-col lg:absolute lg:top-2.5 ${className}`}>
+      <Pill real small>{pill}</Pill>
+      <div className="mt-[7px] lg:mt-2">{children}</div>
+      <figcaption className="mt-0.5 text-center text-[11.5px] leading-4 font-bold lg:absolute lg:inset-x-0 lg:top-[178px] lg:mt-0" style={{ color: INK }}>{caption}</figcaption>
     </figure>
   );
 }
 
 function EntrySlide() {
   return (
-    <div className="space-y-3">
-      <section className="grid gap-y-5 rounded-[14px] px-5 py-4 lg:grid-cols-[147fr_236fr_38fr_342fr_38fr_301fr] lg:items-center lg:py-2.5" style={{ background: BAND }}>
+    <div className="lg:[word-spacing:-0.04em] space-y-3">
+      <section className="relative grid gap-y-5 rounded-[14px] px-5 py-4 lg:block lg:h-[206px] lg:p-0" style={{ background: BAND }}>
         <LaneHead title="정상 입장" lines={['예약 시간에 도착']} />
-        <div className="flex items-center gap-[18px]">
-          <div className="flex w-[78px] shrink-0 flex-col gap-1.5">
-            <Pill>시옷 플랫폼</Pill>
-            <Image src={src('phone-qr.webp')} alt="문자로 받은 QR 출입권 화면 예시(이름 가림)" width={256} height={528} unoptimized className="h-auto w-[78px]" />
+        <div className="flex items-center gap-[18px] lg:contents">
+          <div className="flex w-[78px] shrink-0 flex-col gap-1.5 lg:absolute lg:top-2.5 lg:left-[167px] lg:w-[82px]">
+            <Pill small>시옷 플랫폼</Pill>
+            <Image src={src('phone-qr-cut.webp')} alt="문자로 받은 QR 출입권 화면 예시(이름 가림)" width={256} height={528} unoptimized className="h-auto w-[78px] lg:ml-0.5 lg:w-[79.4px]" />
           </div>
-          <Caption size={14} title="QR 출입권" lines={['문자로 받은 QR을', '예약 시작 시각부터 사용']} />
+          <div className="lg:absolute lg:top-[62px] lg:left-[265px]"><Caption size={14} title="QR 출입권" lines={['문자로 받은 QR을', '예약 시작 시각부터 사용']} /></div>
         </div>
-        <Arrow />
-        <div className="flex items-center gap-3">
-          <Image src={src('access-scan.webp')} alt="출입 단말에 휴대폰 QR을 대는 모습" width={366} height={266} unoptimized className="h-auto w-[53%] max-w-[183px] shrink-0" />
-          <Caption size={14} title="출입 단말에 스캔" lines={['문 열림 · 입장 기록', '전원은 이미 5분 전에 ON']} />
+        <Arrow className="lg:absolute lg:top-[97px] lg:left-[409px]" />
+        <div className="flex items-center gap-3 lg:contents">
+          <Image src={src('access-scan.webp')} alt="출입 단말에 휴대폰 QR을 대는 모습" width={366} height={266} unoptimized className="h-auto w-[53%] max-w-[183px] shrink-0 lg:absolute lg:top-[34px] lg:left-[447px] lg:w-[183px]" />
+          <div className="lg:absolute lg:top-[62px] lg:left-[643px]"><Caption size={14} title="출입 단말에 스캔" lines={['문 열림 · 입장 기록', '전원은 이미 5분 전에 ON']} /></div>
         </div>
-        <Arrow />
-        <div className="flex flex-col gap-2.5">
+        <Arrow className="lg:absolute lg:top-[97px] lg:left-[789px]" />
+        <div className="flex flex-col gap-2.5 lg:absolute lg:top-6 lg:left-[827px] lg:w-[295px]">
           <Record title="운영 요약 · 입장 완료" sub="실제 화면의 운영 요약 칸" to="1건" />
           <Record title="회원 · 방문" sub="최근 방문 일자도 함께 기록" to="+1" />
         </div>
       </section>
-      <section className="grid gap-y-5 rounded-[14px] py-4 pr-5 pl-5 lg:grid-cols-[147fr_150fr_42fr_234fr_44fr_236fr_42fr_224fr] lg:items-center lg:py-2.5 lg:pr-[3px]" style={{ background: '#fcf2f2' }}>
+      <section className="relative grid gap-y-5 rounded-[14px] py-4 pr-5 pl-5 lg:block lg:h-[212px] lg:p-0" style={{ background: '#fcf2f2' }}>
         <LaneHead title="노쇼" lines={['15분 안에', '입장 없음']} />
-        <div className="flex flex-col items-center gap-1 rounded-xl border border-[#f0d4d4] bg-white px-2 py-4 lg:mt-3 lg:min-h-[150px]">
-          <span className="rounded-full bg-[#eef0fc] px-2.5 py-[3px] text-[10.5px] font-bold whitespace-nowrap" style={{ color: BLUE }}>예약 14:00 – 16:00</span>
-          <span className="mt-1 text-[32px] leading-tight font-bold" style={{ color: RED }}>14:15</span>
-          <span className="text-[12.5px] font-bold" style={{ color: INK }}>입장 기록 없음</span>
-          <span className="text-[11px] font-medium" style={{ color: MUTED }}>시작 후 15분 경과</span>
+        <div className="flex flex-col items-center rounded-xl border border-[#f0d4d4] bg-white px-2 py-4 lg:absolute lg:top-[22px] lg:left-[167px] lg:h-[168px] lg:w-[150px] lg:pt-[14px] lg:pb-0">
+          <span className="flex h-[21px] items-center rounded-full bg-[#eef0fc] px-[9px] text-[10.5px] font-bold whitespace-nowrap" style={{ color: BLUE }}>예약 14:00 – 16:00</span>
+          <span className="mt-3 text-[32px] leading-10 font-bold lg:mt-[17px]" style={{ color: RED }}>14:15</span>
+          <span className="mt-1.5 text-[12.5px] leading-[18px] font-bold" style={{ color: INK }}>입장 기록 없음</span>
+          <span className="mt-1 text-[11px] leading-[15px]" style={{ color: MUTED }}>시작 후 15분 경과</span>
         </div>
-        <Arrow c={RED} />
-        <SmallScreen pill="실제 화면 · 노쇼 정책" caption="판정: 자동(15분) 또는 관리자 수동">
+        <Arrow c={RED} className="lg:absolute lg:top-[100px] lg:left-[325px]" />
+        <SmallScreen pill="실제 화면 · 노쇼 정책" caption="판정: 자동(15분) 또는 관리자 수동" className="lg:left-[359px] lg:w-[234px]">
           <Monitor img="screen-settings.webp" alt="노쇼 정책 설정 화면 예시: 노쇼 판정 기준 시간과 판정 방식" w={234} h={133} pad={7} sw={220} sh={114} r={6.3} neck={[30, 15]} base={[84, 4]} />
         </SmallScreen>
-        <Arrow c={RED} />
-        <div className="rounded-xl border border-[#f0d4d4] bg-white p-[13px] lg:mt-3 lg:min-h-[150px]">
-          <p className="text-[11.5px] font-bold" style={{ color: INK }}>2층 1코트 · 예약 14:00 – 16:00</p>
-          <p className="mt-2 flex gap-[3px] rounded-md border-[1.2px] border-dashed p-[1px]" style={{ borderColor: RED }}>
+        <Arrow c={RED} className="lg:absolute lg:top-[100px] lg:left-[603px]" />
+        <div className="rounded-xl border border-[#f0d4d4] bg-white p-3 lg:absolute lg:top-[22px] lg:left-[637px] lg:h-[168px] lg:w-[236px]">
+          <p className="text-[11.5px] leading-4 font-bold" style={{ color: INK }}>2층 1코트 · 예약 14:00 – 16:00</p>
+          <p className="mt-2.5 flex gap-0.5 rounded-md border-[1.2px] border-dashed p-[1px]" style={{ borderColor: RED }}>
             <span className="grid min-h-[26px] w-[26px] shrink-0 place-items-center rounded bg-[#fde3e3] text-[10px] font-bold" style={{ color: RED }}>노쇼</span>
-            <span className="grid flex-1 place-items-center rounded bg-[#e3f5ec] px-1 text-[11px] font-bold text-[#1a7f4b]">14:15 – 16:00 다시 예약 가능</span>
+            <span className="flex flex-1 items-center rounded bg-[#e3f5ec] px-2 text-[11px] leading-[15px] font-bold text-[#1a7f4b]">14:15 – 16:00 다시 예약 가능</span>
           </p>
           <span aria-hidden="true" className="mt-2 block h-1.5 rounded-full" style={{ background: ORANGE }} />
-          <p className="mt-1.5 text-[11px] font-medium" style={{ color: ORANGE }}>전원은 예약 종료(16:00)까지 유지</p>
-          <p className="mt-2 text-[11.5px] leading-[17px] font-medium" style={{ color: BODY }}>
+          <p className="mt-1.5 text-[11px] leading-[15px] font-medium" style={{ color: ORANGE }}>전원은 예약 종료(16:00)까지 유지</p>
+          <p className="mt-[11px] text-[11.5px] leading-[17px]" style={{ color: BODY }}>
             <span className="block">남은 시간대는 자동으로 풀려</span>
             <span className="block">다른 예약을 받습니다</span>
           </p>
         </div>
-        <Arrow c={RED} />
-        <SmallScreen pill="실제 화면 · 회원" caption="회원별 노쇼 횟수 +1 누적">
+        <Arrow c={RED} className="lg:absolute lg:top-[100px] lg:left-[881px]" />
+        <SmallScreen pill="실제 화면 · 회원" caption="회원별 노쇼 횟수 +1 누적" className="lg:left-[915px] lg:w-[224px]">
           <Monitor img="screen-members.webp" alt="회원 화면 예시: 회원번호 · 이름(가림) · 연락처(가운데 4자리 가림) · 방문 · 노쇼 횟수 목록" w={224} h={126} pad={7} sw={210} sh={107} r={6} neck={[29, 15]} base={[81, 4]} />
         </SmallScreen>
       </section>
@@ -390,7 +392,7 @@ function EntrySlide() {
 /* ══ 05 공간 관리 · 입실 · 퇴실 자동화 ═══════════ */
 
 function Num({ n }: { n: number }) {
-  return <span className="grid size-[22px] shrink-0 place-items-center rounded-full border-2 border-white text-xs font-bold text-white shadow-[0_2px_6px_rgba(14,21,25,0.25)]" style={{ background: TEAL }}>{n}</span>;
+  return <span className="grid size-[22px] shrink-0 place-items-center rounded-full border-2 border-white text-[12px] leading-none font-bold text-white shadow-[0_2px_4px_rgba(0,0,0,0.18)]" style={{ background: TEAL }}>{n}</span>;
 }
 
 type Tile = { name: string; img: string; w: number; h: number; state: string; on?: boolean };
@@ -414,21 +416,21 @@ const LEAVE: Tile[] = [
 
 function Scenario({ time, c, title, lines, tiles }: { time: string; c: string; title: string; lines: string[]; tiles: Tile[] }) {
   return (
-    <div className="grid gap-x-3 gap-y-3 rounded-[14px] p-3 sm:grid-cols-[172fr_454fr] sm:pr-4 sm:pl-[18px]" style={{ background: BAND }}>
-      <div className="sm:pt-3">
-        <span className="inline-flex h-[21px] items-center rounded-full px-2.5 text-[11px] font-bold text-white" style={{ background: c }}>{time}</span>
-        <h4 className="mt-2.5 text-[17px] font-bold" style={{ color: INK }}>{title}</h4>
-        <p className="mt-1 text-xs leading-[18px] font-medium" style={{ color: BODY }}>{lines.map((l) => <span key={l} className="block">{l}</span>)}</p>
+    <div className="grid gap-x-3 gap-y-3 rounded-[14px] p-3 sm:grid-cols-[172fr_454fr] sm:pr-4 sm:pl-[18px] lg:h-[156px] lg:grid-cols-[166px_454px]" style={{ background: BAND }}>
+      <div className="sm:pt-3 lg:pt-1.5">
+        <span className="inline-flex h-[21px] items-center rounded-full px-[9px] text-[11px] font-bold text-white" style={{ background: c }}>{time}</span>
+        <h4 className="mt-[9px] text-[17px] leading-6 font-bold" style={{ color: INK }}>{title}</h4>
+        <p className="mt-1 text-xs leading-[18px]" style={{ color: BODY }}>{lines.map((l) => <span key={l} className="block">{l}</span>)}</p>
       </div>
       <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {tiles.map((t) => (
-          <li key={t.name} className="flex flex-col items-center rounded-xl border border-[#e1e9ec] bg-white px-1 pt-3.5 pb-3.5">
+          <li key={t.name} className="flex flex-col items-center rounded-xl border border-[#e1e9ec] bg-white px-1 pt-3.5 pb-3.5 lg:h-[132px] lg:pt-[13px] lg:pb-0">
             <span className="flex h-[50px] items-center">
               <Image src={src(t.img)} alt="" width={t.w * 2} height={t.h * 2} unoptimized style={{ width: t.w, height: t.h }} />
             </span>
-            <span className="mt-[7px] text-xs font-bold" style={{ color: INK }}>{t.name}</span>
+            <span className="mt-[7px] text-xs leading-[17px] font-bold" style={{ color: INK }}>{t.name}</span>
             <span
-              className="mt-2 inline-flex h-[21px] items-center rounded-full px-2.5 text-[10.5px] font-bold whitespace-nowrap"
+              className="mt-[9px] inline-flex h-[21px] items-center rounded-full px-[9px] text-[10.5px] font-bold whitespace-nowrap"
               style={t.on ? { background: ORANGE, color: '#fff' } : { background: '#e3e9ec', color: BODY }}
             >
               {t.state}
@@ -442,11 +444,11 @@ function Scenario({ time, c, title, lines, tiles }: { time: string; c: string; t
 
 function SpaceSlide() {
   return (
-    <div>
+    <div className="lg:[word-spacing:-0.04em]">
       <div className="grid gap-x-4 gap-y-8 lg:grid-cols-[460fr_666fr]">
-        <section>
-          <Pill real>실제 화면 · 공간 관리</Pill>
-          <div className="mt-[7px]">
+        <section className="lg:pt-0.5">
+          <Pill real small>실제 화면 · 공간 관리</Pill>
+          <div className="mt-[7px] lg:mt-2">
             <Monitor
               img="screen-space.webp"
               alt="공간 관리 화면 예시: 2층 · 5층 코트 6면 목록과 운영 상태, 최근 입실 · 퇴실, 입실 · 퇴실 버튼, 연결된 입실 · 퇴실 자동화"
@@ -457,16 +459,16 @@ function SpaceSlide() {
               <span aria-hidden="true" className="absolute top-[14.2%] left-[71.7%] scale-75 sm:scale-100"><Num n={2} /></span>
             </Monitor>
           </div>
-          <ol className="mt-5 space-y-3">
+          <ol className="mt-5 space-y-[13px]">
             {[
               ['원격 입실 · 퇴실', "관리자가 버튼으로 바로 처리하고, 기록에는 '직접 조작'으로 남습니다"],
               ['코트마다 자동화 연결', '입실 · 퇴실 자동화와 출입 단말을 코트별로 지정합니다'],
             ].map(([t, d], i) => (
               <li key={t} className="flex gap-2.5">
                 <Num n={i + 1} />
-                <span className="min-w-0">
+                <span className="min-w-0 pt-px">
                   <h4 className="text-sm font-bold" style={{ color: INK }}>{t}</h4>
-                  <p className="mt-0.5 text-xs font-medium break-keep" style={{ color: BODY }}>{d}</p>
+                  <p className="mt-0.5 text-xs leading-[17px] break-keep" style={{ color: BODY }}>{d}</p>
                 </span>
               </li>
             ))}
@@ -476,8 +478,8 @@ function SpaceSlide() {
           <Scenario time="13:55 · 입실" c={ORANGE} title="입실 자동화" lines={['예약 5분 전 자동', '또는 관리자 입실 버튼']} tiles={ENTER} />
           <Scenario time="16:05 · 퇴실" c={BODY} title="퇴실 자동화" lines={['종료 5분 뒤 자동', '또는 관리자 퇴실 버튼']} tiles={LEAVE} />
           <div>
-            <Pill>시옷 플랫폼</Pill>
-            <div className="mt-[5px] flex flex-wrap items-center gap-x-4 gap-y-3">
+            <Pill small>시옷 플랫폼</Pill>
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-3 lg:gap-x-[18px]">
               <div className="flex gap-2.5">
                 {['screen-tab1.webp', 'screen-tab2.webp'].map((n, i) => (
                   <div key={n} className="w-[103px]">
@@ -486,8 +488,8 @@ function SpaceSlide() {
                 ))}
               </div>
               <div className="min-w-[240px] flex-1">
-                <h4 className="text-[13px] font-bold" style={{ color: INK }}>장비 제어와 복합 레이어 자동화</h4>
-                <p className="mt-0.5 text-[11.5px] font-medium break-keep" style={{ color: BODY }}>
+                <h4 className="text-[13px] leading-[18px] font-bold" style={{ color: INK }}>장비 제어와 복합 레이어 자동화</h4>
+                <p className="mt-1 text-[11.5px] leading-[17px] break-keep" style={{ color: BODY }}>
                   <span className="block">에어컨 · 디밍 조명 · 빔프로젝터 등 제조사가 달라도 한 화면에서 제어하고,</span>
                   <span className="block">시간 · 예약 · 재실 조건을 겹쳐 자동화를 만듭니다</span>
                 </p>
@@ -496,7 +498,7 @@ function SpaceSlide() {
           </div>
         </section>
       </div>
-      <Banner>코트를 늘려도 같은 방식: 공간을 추가하고 입실 · 퇴실 자동화만 연결하면 됩니다</Banner>
+      <Banner className="lg:mt-[15px]">코트를 늘려도 같은 방식: 공간을 추가하고 입실 · 퇴실 자동화만 연결하면 됩니다</Banner>
     </div>
   );
 }
@@ -512,11 +514,11 @@ const FEATURES: [string, string[]][] = [
 
 function MemberSlide() {
   return (
-    <div>
+    <div className="lg:[word-spacing:-0.04em]">
       <div className="grid gap-x-7 gap-y-8 lg:grid-cols-[500fr_614fr]">
         <section>
-          <Pill real>실제 화면 · 회원</Pill>
-          <div className="mt-[7px]">
+          <Pill real small>실제 화면 · 회원</Pill>
+          <div className="mt-[7px] lg:mt-2">
             <Monitor
               img="screen-members.webp"
               alt="회원 화면 예시: 회원번호 · 이름(가림) · 연락처(가운데 4자리 가림) · 태그 · 등록일 · 최근 방문 · 방문 · 노쇼 횟수 목록"
@@ -524,30 +526,30 @@ function MemberSlide() {
               neck={[65, 22]} base={[180, 6]}
             />
           </div>
-          <ol className="mt-4 flex flex-wrap items-center gap-x-[7px] gap-y-2" aria-label="회원 관리 흐름">
+          <ol className="mt-4 flex flex-wrap items-center gap-x-[5px] gap-y-2" aria-label="회원 관리 흐름">
             {STEPS.map((s, i) => {
               const now = i === 3;
               return (
-                <li key={s} className="flex items-center gap-[7px]" aria-current={now ? 'step' : undefined}>
+                <li key={s} className="flex items-center gap-[5px]" aria-current={now ? 'step' : undefined}>
                   {i ? (
-                    <svg aria-hidden="true" viewBox="0 0 6.5 11.5" width={6.5} height={11.5} fill="none" stroke="#8fb9bf" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+                    <svg aria-hidden="true" viewBox="0 0 6.5 11.5" width={6.5} height={11.5} className="-mx-[0.75px]" fill="none" stroke="#8fb9bf" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
                       <path d="M0.75 0.75L5.75 5.75L0.75 10.75" />
                     </svg>
                   ) : null}
-                  <span className="inline-flex h-[21px] items-center rounded-full px-2.5 text-[11px] font-bold whitespace-nowrap" style={now ? { background: TEAL, color: '#fff' } : { background: '#e3f3f6', color: TEAL }}>{s}</span>
+                  <span className="inline-flex h-[21px] items-center rounded-full px-[9px] text-[11px] font-bold whitespace-nowrap" style={now ? { background: TEAL, color: '#fff' } : { background: '#e3f3f6', color: TEAL }}>{s}</span>
                 </li>
               );
             })}
           </ol>
-          <p className="mt-3 text-[11.5px] leading-[17px] font-medium break-keep" style={{ color: BODY }}>
+          <p className="mt-3 text-[11.5px] leading-[17px] break-keep lg:mt-[17px]" style={{ color: BODY }}>
             <span className="block">연락처는 가운데 4자리를 가려 표시 · 이름 · 연락처 · 회원번호로 검색</span>
             <span className="block">회원별 방문 · 노쇼 횟수와 태그 · 메모를 함께 관리</span>
           </p>
         </section>
         <section>
           <div className="grid gap-x-[26px] gap-y-6 sm:grid-cols-[380fr_208fr]">
-            <div className="flex flex-col gap-[7px]">
-              <Pill>시옷 플랫폼 · 통합 관제</Pill>
+            <div className="flex flex-col gap-2">
+              <Pill small>시옷 플랫폼 · 통합 관제</Pill>
               <div className="sm:-mx-[5.26%]">
                 <div className="mx-auto w-[90.48%]">
                   <Bezel img="screen-dashboard.webp" alt="통합 관제 대시보드 화면 예시: 전력 사용량, 디바이스 연결 · 전체, 환경센서 측정값, 재실 · 출입, 전력 상위 5개, 디바이스 로그 · 자동화 로그" w={380} h={231} pad={10} r={12} />
@@ -557,25 +559,25 @@ function MemberSlide() {
                 </div>
               </div>
             </div>
-            <div className="flex flex-col gap-[7px] sm:pt-[66px]">
-              <Pill>시옷 플랫폼 · 도면 제어</Pill>
+            <div className="flex flex-col gap-2 sm:pt-[74px]">
+              <Pill small>시옷 플랫폼 · 도면 제어</Pill>
               <Bezel img="screen-floor.webp" alt="도면 제어 화면 예시: 층 도면 위 장비 위치와 켜짐 · 꺼짐 상태" w={208} h={136} pad={9} r={14} />
             </div>
           </div>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-3">
+          <ul className="mt-8 grid gap-3 sm:grid-cols-3 lg:mt-[25px]">
             {FEATURES.map(([t, d]) => (
-              <li key={t} className="overflow-hidden rounded-xl" style={{ background: BAND }}>
-                <span aria-hidden="true" className="block h-1" style={{ background: TEAL }} />
-                <span className="block px-3.5 pt-3 pb-4">
+              <li key={t} className="relative rounded-xl lg:h-[130px]" style={{ background: BAND }}>
+                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 rounded-[2px]" style={{ background: TEAL }} />
+                <span className="block px-4 pt-5 pb-4">
                   <h4 className="text-sm font-bold" style={{ color: INK }}>{t}</h4>
-                  <p className="mt-1 text-xs leading-[18px] font-medium break-keep" style={{ color: BODY }}>{d.join(' ')}</p>
+                  <p className="mt-2 text-xs leading-[18px] break-keep" style={{ color: BODY }}>{d.map((l) => <span key={l} className="block">{l}</span>)}</p>
                 </span>
               </li>
             ))}
           </ul>
         </section>
       </div>
-      <Banner>직원이 없어도 누가 언제 썼는지, 지금 어디가 켜져 있는지 압니다</Banner>
+      <Banner className="lg:mt-4">직원이 없어도 누가 언제 썼는지, 지금 어디가 켜져 있는지 압니다</Banner>
     </div>
   );
 }

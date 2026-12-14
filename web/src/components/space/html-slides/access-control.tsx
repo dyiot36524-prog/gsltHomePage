@@ -38,9 +38,9 @@ function Banner({ children, className = 'mt-5' }: { children: ReactNode; classNa
 /* ══ 02 시옷 연동 구성도 ═══════════════════════════ */
 
 const DEVICES = [
-  { photo: 'dev-a08.webp', w: 160, name: '출입 제어기 A08', plan: '구성안 ①', auth: '카드 · PIN · 폰', place: '사무실 · 회의실 · 실별 문' },
+  { photo: 'dev-a08-cut.webp', w: 160, name: '출입 제어기 A08', plan: '구성안 ①', auth: '카드 · PIN · 폰', place: '사무실 · 회의실 · 실별 문' },
   { photo: 'dev-s535.webp', w: 200, name: '안면인식 로비폰 S535', plan: '구성안 ②', auth: '얼굴 · 카드 · 폰 · 방문객 호출', place: '로비 · 공동현관 · 외부 출입구' },
-  { photo: 'dev-a05.webp', w: 194, name: '출입 제어기 A05', plan: '구성안 ③', auth: '얼굴 · 카드 · 폰', place: '사무실 · 실별 · 내부 보안구역' },
+  { photo: 'dev-a05-cut.webp', w: 194, name: '출입 제어기 A05', plan: '구성안 ③', auth: '얼굴 · 카드 · 폰', place: '사무실 · 실별 · 내부 보안구역' },
 ];
 
 const OUTS = [
@@ -62,20 +62,20 @@ function Flow({ className = '' }: { className?: string }) {
 function LinkSlide() {
   return (
     <div>
-      <p className="text-base break-keep text-[#5a666b]">
+      <p className="text-base leading-[19px] break-keep text-[#5a666b]">
         어느 단말을 골라도 같은 <Siot tone="gray" />(시옷) 연동 구조
       </p>
-      <div className="mt-5 flex flex-col gap-3 lg:grid lg:grid-cols-[285fr_60fr_237fr_44fr_165fr_40fr_311fr] lg:items-start lg:gap-0">
+      <div className="mt-[21px] flex flex-col gap-3 lg:grid lg:grid-cols-[300px_81px_200px_50px_160px_40px_311px] lg:items-start lg:gap-0">
         <div>
           <p className="flex h-[34px] items-center justify-center text-sm font-bold text-white" style={{ background: TEAL }}>① 출입 단말: 3안 중 택 1</p>
           <ul className="space-y-2">
             {DEVICES.map((d) => (
               <li key={d.name} className="flex min-h-[106px] bg-[#f5f8f9]">
-                <span className="flex w-1/3 shrink-0 items-center justify-center py-2">
+                <span className="flex w-1/3 shrink-0 items-center justify-center py-2 lg:pr-0.5">
                   <Image src={src(d.photo)} alt="" width={d.w} height={420} unoptimized className="h-[90px] w-auto" />
                 </span>
                 <div className="min-w-0 pt-3 pr-2 pb-2 leading-[1.2] break-keep">
-                  <h4 className="text-sm font-bold" style={{ color: INK }}>{d.name}</h4>
+                  <h4 className="text-sm leading-[1.2] font-bold" style={{ color: INK }}>{d.name}</h4>
                   <p className="mt-1 text-[11.5px] font-bold" style={{ color: TEAL }}>{d.plan}</p>
                   <p className="mt-[5px] text-[11.5px]" style={{ color: BODY }}>{d.auth}</p>
                   <p className="mt-[18px] text-[11px]" style={{ color: MUTED }}>{d.place}</p>
@@ -85,8 +85,8 @@ function LinkSlide() {
           </ul>
         </div>
         <Flow className="lg:mt-[209px]" />
-        <div className="rounded-xl border-[1.5px] bg-white px-4 pt-[14.5px] pb-4 leading-[1.2] lg:mt-[148px] lg:h-[130px]" style={{ borderColor: TEAL }}>
-          <h4 className="text-sm font-bold whitespace-nowrap" style={{ color: TEAL }}>
+        <div className="rounded-xl border-[1.5px] bg-white px-[14.5px] pt-[14.5px] pb-4 leading-[1.2] lg:mt-[148px] lg:h-[130px]" style={{ borderColor: TEAL }}>
+          <h4 className="text-sm leading-[1.2] font-bold whitespace-nowrap" style={{ color: TEAL }}>
             ② <Siot tone="teal" />(시옷) 게이트웨이
           </h4>
           <p className="mt-[9px] text-[11.5px]" style={{ color: BODY }}>단말 · 문 · 조명·공조 연결</p>
@@ -97,7 +97,7 @@ function LinkSlide() {
           <span className="absolute inset-0 rounded-full bg-[#cdebee]" />
           <span className="absolute inset-[15%] rounded-full bg-[#008c99]/18" />
           <div className="absolute inset-0 flex flex-col items-center justify-center leading-[1.2]">
-            <h4 className="text-sm font-bold whitespace-nowrap" style={{ color: CYAN }}>
+            <h4 className="text-sm leading-[1.2] font-bold whitespace-nowrap" style={{ color: CYAN }}>
               ③ <Siot tone="cyan" />(시옷) 클라우드
             </h4>
             <p className="mt-[5px] text-[10px] whitespace-nowrap text-[#5a666b]">권한 · 로그 · 자동화 규칙</p>
@@ -117,13 +117,13 @@ function LinkSlide() {
         <ul className="space-y-3 lg:mt-[30px] lg:space-y-[39px]">
           {OUTS.map((o) => (
             <li key={o.title} className="rounded-xl border-[1.5px] bg-white px-[20.5px] pt-[12.5px] pb-4 leading-[1.2] lg:h-24" style={{ borderColor: o.c }}>
-              <h4 className="text-sm font-bold" style={{ color: o.c }}>{o.title}</h4>
+              <h4 className="text-sm leading-[1.2] font-bold" style={{ color: o.c }}>{o.title}</h4>
               <p className="mt-[19px] text-[11.5px] break-keep" style={{ color: BODY }}>{o.desc}</p>
             </li>
           ))}
         </ul>
       </div>
-      <Banner className="mt-8">단말은 바꿔도 운영 화면 · 권한 · 기록 · 자동화는 그대로</Banner>
+      <Banner className="mt-8 lg:mt-9">단말은 바꿔도 운영 화면 · 권한 · 기록 · 자동화는 그대로</Banner>
     </div>
   );
 }
@@ -147,7 +147,7 @@ const DOOR: [string, string, string] = ['문 열림', '전기정 · 퇴실 버�
 
 const OPTIONS: Record<'a08' | 's535' | 'a05', Option> = {
   a08: {
-    photo: 'dev-a08.webp', w: 160, name: '출입 제어기 A08', rec: '추천 · 사무실 · 회의실 · 실별 문',
+    photo: 'dev-a08-cut.webp', w: 160, name: '출입 제어기 A08', rec: '추천 · 사무실 · 회의실 · 실별 문',
     fits: ['사원증·카드 체계를 그대로 둘 때', '얼굴 등록 동의가 부담될 때', '실별 문이 많아 단가가 중요할 때'],
     steps: [['A08 단말', '카드 · PIN · QR · 모바일 키', '인증'], DOOR, [null, '권한 · 출입 기록 · 자동화 규칙', '관리'], ['자동으로 이어지는 일', AUTO, '자동화']],
     values: [
@@ -174,7 +174,7 @@ const OPTIONS: Record<'a08' | 's535' | 'a05', Option> = {
     banner: ['로비 한 대 +', ': 안내 데스크 없는 건물 입구'],
   },
   a05: {
-    photo: 'dev-a05.webp', w: 194, name: '출입 제어기 A05', rec: '추천 · 사무실 · 실별 · 보안구역',
+    photo: 'dev-a05-cut.webp', w: 194, name: '출입 제어기 A05', rec: '추천 · 사무실 · 실별 · 보안구역',
     fits: ['손이 바쁜 실내 동선 (짐 · 카트)', '카드 분실 · 대여가 잦을 때', '보안구역을 얼굴로 통제할 때'],
     steps: [['A05 단말', '얼굴(핸즈프리) · 카드 · QR · 폰', '인증'], DOOR, [null, '권한 · 출입 기록 · 얼굴 등록·동의', '관리'], ['자동으로 이어지는 일', AUTO, '자동화']],
     values: [
@@ -199,8 +199,8 @@ function Down() {
 function OptionSlide({ o }: { o: Option }) {
   return (
     <div>
-      <div className="grid gap-5 lg:grid-cols-[285fr_490fr_367fr] lg:gap-0">
-        <div className="rounded-2xl border border-[#d5e3e5] bg-[#f4f8f9] px-5 pt-[15px] pb-2.5">
+      <div className="grid gap-5 lg:grid-cols-[300px_500px_342px] lg:gap-0">
+        <div className="rounded-2xl border border-[#d5e3e5] bg-[#f4f8f9] px-[19px] pt-[15px] pb-2.5 lg:h-[412px]">
           <Image src={src(o.photo)} alt="" width={o.w} height={420} unoptimized className="mx-auto h-[200px] w-auto" />
           <h4 className="mt-3.5 text-center text-[15px] leading-[1.2] font-bold" style={{ color: INK }}>{o.name}</h4>
           <p className="mt-[34px] flex min-h-7 items-center justify-center rounded-[14px] bg-[#eaf4f3] px-3 text-center text-xs font-bold break-keep" style={{ color: TEAL }}>
@@ -218,7 +218,7 @@ function OptionSlide({ o }: { o: Option }) {
         </div>
         <div className="lg:pl-5">
           <p className="text-[13.4px] leading-[1.2] font-bold" style={{ color: TEAL }}>구성도</p>
-          <div className="mt-2.5 grid grid-cols-[minmax(0,1fr)_auto] gap-x-[18px] lg:grid-cols-[300fr_130fr]">
+          <div className="mt-2.5 grid grid-cols-[minmax(0,1fr)_auto] gap-x-[18px] lg:grid-cols-[300px_auto]">
             {o.steps.map(([t, d, tag], i) => (
               <Fragment key={tag}>
                 {i > 0 ? (
@@ -228,10 +228,10 @@ function OptionSlide({ o }: { o: Option }) {
                   </>
                 ) : null}
                 <div
-                  className={`min-h-[60px] rounded-[10px] px-4 py-[9px] leading-[1.2] ${i === 0 ? '' : 'border border-[#d5e3e5] bg-white'}`}
+                  className={`min-h-[60px] rounded-[10px] border px-[15px] py-[9px] leading-[1.2] ${i === 0 ? 'border-transparent' : 'border-[#d5e3e5] bg-white'}`}
                   style={i === 0 ? { background: TEAL } : undefined}
                 >
-                  <h4 className="text-sm font-bold" style={{ color: i === 0 ? '#fff' : INK }}>
+                  <h4 className="text-sm leading-[1.2] font-bold" style={{ color: i === 0 ? '#fff' : INK }}>
                     {t ?? (
                       <>
                         <Siot tone="ink" />
@@ -246,7 +246,7 @@ function OptionSlide({ o }: { o: Option }) {
             ))}
           </div>
         </div>
-        <div className="rounded-xl border-[1.5px] border-[#0e96a6] bg-[#e4f5f7] px-6 pt-[18.5px] pb-6">
+        <div className="rounded-xl border-[1.5px] border-[#0e96a6] bg-[#e4f5f7] px-[22.5px] pt-[18.5px] pb-6 lg:h-[412px]">
           <h4 className="text-lg leading-[1.2] font-bold" style={{ color: INK }}>얻는 가치</h4>
           <ul className="mt-7 space-y-6 leading-[1.2] lg:space-y-[67px]">
             {o.values.map(([t, d]) => (
@@ -281,12 +281,12 @@ const GUIDE = ['카드 체계 유지, 빠른 도입 → A08', '방문객 많은 
 
 function CompareSlide() {
   return (
-    <div className="grid items-start gap-x-7 gap-y-6 lg:grid-cols-[760fr_354fr]">
+    <div className="grid items-start gap-x-7 gap-y-6 lg:grid-cols-[770px_344px]">
       <div className="min-w-0">
         <Wide minWidth={640}>
           <table className="w-full table-fixed border-collapse text-center leading-[1.2]">
             <colgroup>
-              <col className="w-[18%]" />
+              <col className="w-[22.08%]" />
               <col />
               <col />
               <col />
@@ -304,7 +304,7 @@ function CompareSlide() {
                 <tr key={i} className={`h-11 last:border-b last:border-[#e2e9eb] ${i % 2 ? 'bg-[#f5f8f9]' : 'bg-white'}`}>
                   <th scope="row" className="pl-4 text-left text-[13px] whitespace-nowrap" style={{ color: INK }}>{label}</th>
                   {vals.map((v, j) => (
-                    <td key={j} className={`px-1 py-2 text-[12.5px] break-keep ${i === 0 ? 'font-bold' : ''}`} style={{ color: i === 0 ? INK : BODY }}>{v}</td>
+                    <td key={j} className={`px-2 py-2 text-[12.5px] break-keep ${i === 0 ? 'font-bold' : ''}`} style={{ color: i === 0 ? INK : BODY }}>{v}</td>
                   ))}
                 </tr>
               ))}
@@ -316,9 +316,9 @@ function CompareSlide() {
           (시옷) 연동(공통): 출입 이벤트 → 조명·공조 ON · 경비 모드 · CCTV 15초 녹화 · 관리자 알림
         </p>
       </div>
-      <div className="rounded-xl border-[1.5px] border-[#0e96a6] bg-[#e4f5f7] px-6 pt-[18.5px] pb-6 leading-[1.2] lg:min-h-[316px]">
-        <h4 className="text-lg font-bold" style={{ color: INK }}>선택 가이드</h4>
-        <ul className="mt-[26px] space-y-[35px] text-sm font-bold break-keep" style={{ color: TEAL }}>
+      <div className="rounded-xl border-[1.5px] border-[#0e96a6] bg-[#e4f5f7] px-[22.5px] pt-[18.5px] pb-6 lg:min-h-[316px]">
+        <h4 className="text-lg leading-[1.2] font-bold" style={{ color: INK }}>선택 가이드</h4>
+        <ul className="mt-[26px] space-y-[35px] text-sm leading-[1.2] font-bold break-keep" style={{ color: TEAL }}>
           {GUIDE.map((g) => <li key={g}>{g}</li>)}
           <li>
             혼합 구성 권장
@@ -413,15 +413,13 @@ function VisitorSlide() {
         {VISIT.map(({ title, lines, Art }, i) => (
           <Fragment key={title}>
             {i > 0 ? (
-              <li aria-hidden="true" className="hidden text-center text-xl text-[#9aaab2] lg:mt-[180px] lg:block">→</li>
+              <li aria-hidden="true" className="hidden text-center text-xl leading-[1.2] text-[#9aaab2] lg:mt-[184px] lg:block">→</li>
             ) : null}
             <li className="rounded-2xl border border-[#e2e9eb] bg-white p-[15px] pb-6 lg:min-h-[396px]">
-              <div className="rounded-xl bg-[#f5f8f9]">
-                <Art />
-              </div>
-              <div className="mt-5 flex items-center gap-2.5 px-1.5">
+              <Art />
+              <div className="mt-5 flex items-start gap-2.5 px-1.5">
                 <span className="grid size-7 shrink-0 place-items-center rounded-full text-[13px] font-bold text-white" style={{ background: TEAL }}>{i + 1}</span>
-                <h4 className="text-lg font-bold break-keep" style={{ color: INK }}>{title}</h4>
+                <h4 className="text-lg leading-[1.2] font-bold break-keep" style={{ color: INK }}>{title}</h4>
               </div>
               <p className="mt-[18px] px-1.5 text-[13px] leading-[1.55]" style={{ color: BODY }}>
                 {lines[0]}

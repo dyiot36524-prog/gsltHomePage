@@ -49,10 +49,13 @@ function SiotWord({ h, c, children = '(시옷)' }: { h: number; c?: string; chil
   );
 }
 
-/** 장표 밑 색 띠(한 줄 결론) */
-function Banner({ children, bg = TEAL }: { children: ReactNode; bg?: string }) {
+/** 장표 밑 색 띠(한 줄 결론) — 데스크톱은 장표처럼 높이 64 · 글 위 20 고정, mt는 장표마다 위 요소와의 간격 */
+function Banner({ children, bg = TEAL, className = 'mt-[22px]' }: { children: ReactNode; bg?: string; className?: string }) {
   return (
-    <p className="mt-[22px] flex min-h-16 items-center rounded-lg px-5 py-3.5 text-[15px] leading-normal font-bold break-keep text-white sm:px-7 sm:text-base" style={{ background: bg }}>
+    <p
+      className={`flex min-h-16 items-center rounded-lg px-5 py-3.5 text-[15px] leading-normal font-bold break-keep text-white sm:px-7 sm:text-[16px] lg:h-16 lg:items-start lg:pt-5 lg:pb-0 lg:leading-[19px] ${className}`}
+      style={{ background: bg }}
+    >
       <span>{children}</span>
     </p>
   );
@@ -61,15 +64,16 @@ function Banner({ children, bg = TEAL }: { children: ReactNode; bg?: string }) {
 /** 테두리 알약 칩 */
 function Pill({ children, color = TEAL }: { children: ReactNode; color?: string }) {
   return (
-    <span className="inline-flex items-center self-start rounded-full border bg-white px-2.5 py-1 text-[11.5px] leading-normal font-bold whitespace-nowrap" style={{ color, borderColor: color }}>
+    <span className="inline-flex items-center self-start rounded-full border bg-white px-2.5 py-1 text-[11.5px] leading-[1.2] font-bold whitespace-nowrap" style={{ color, borderColor: color }}>
       {children}
     </span>
   );
 }
 
 /** SVG 안의 그림 조각 — fit: none(늘림) · meet(contain) · slice(cover) */
-function Fit({ n, x, y, w, h = w, fit = 'none' }: { n: string; x: number; y: number; w: number; h?: number; fit?: 'none' | 'meet' | 'slice' }) {
-  return <image href={src(n)} x={x} y={y} width={w} height={h} preserveAspectRatio={fit === 'none' ? 'none' : `xMidYMid ${fit}`} />;
+function Fit({ n, x, y, w, h = w, fit = 'none', mul }: { n: string; x: number; y: number; w: number; h?: number; fit?: 'none' | 'meet' | 'slice'; mul?: boolean }) {
+  // mul: 흰 바탕 사진을 색 바탕 위에 놓을 때 흰 네모가 보이지 않게
+  return <image href={src(n)} x={x} y={y} width={w} height={h} preserveAspectRatio={fit === 'none' ? 'none' : `xMidYMid ${fit}`} style={mul ? { mixBlendMode: 'multiply' } : undefined} />;
 }
 
 /** SVG 안의 글 — cy가 글 가운데, halo를 주면 흰 테로 뒤의 선을 가린다 */
@@ -105,15 +109,15 @@ const PROBLEMS: { title: string; desc: string; fix: [string, string]; chip: Reac
 
 function ProblemSlide() {
   return (
-    <div>
+    <div className="lg:leading-[1.2]">
       <ol className="grid gap-[14px] sm:grid-cols-2 lg:grid-cols-5">
         {PROBLEMS.map((p, i) => (
-          <li key={p.title} className="flex flex-col gap-3 rounded-xl bg-[#f5f8f9] p-5 lg:min-h-[400px]">
-            <span className="text-[28px] leading-tight font-bold" style={{ color: CYAN }}>{String(i + 1).padStart(2, '0')}</span>
-            <h4 className="text-[17px] leading-snug font-bold break-keep" style={{ color: INK }}>{p.title}</h4>
+          <li key={p.title} className="flex flex-col gap-3 rounded-xl bg-[#f5f8f9] p-5 lg:h-[400px]">
+            <span className="text-[28px] font-bold" style={{ color: CYAN }}>{String(i + 1).padStart(2, '0')}</span>
+            <h4 className="text-[17px] font-bold break-keep" style={{ color: INK }}>{p.title}</h4>
             <p className="text-[13px] leading-[1.55] break-keep" style={{ color: BODY }}>{p.desc}</p>
             <div className="mt-4 border-t border-[#dde5e8] lg:mt-auto" />
-            <p className="text-xs font-bold" style={{ color: MUTED }}>해결</p>
+            <p className="text-[12px] font-bold" style={{ color: MUTED }}>해결</p>
             <p className="text-[14.5px] leading-[1.5] font-bold break-keep" style={{ color: TEAL }}>
               {p.fix[0]}
               <br />
@@ -130,21 +134,22 @@ function ProblemSlide() {
 
 /* ══ 03 제도 변화 ═══════════════════════════════ */
 
-const LAW_TAGS: [string, boolean][] = [
-  ['화재초기 불꽃감지', false], ['열화상 감지', true], ['영상 확인', false], ['전기차 화재감지', true], ['소방형식승인', false], ['국산', true],
+/** [글, 빨강?, 장표 폭] */
+const LAW_TAGS: [string, boolean, number][] = [
+  ['화재초기 불꽃감지', false, 102], ['열화상 감지', true, 73], ['영상 확인', false, 73], ['전기차 화재감지', true, 92], ['소방형식승인', false, 80], ['국산', true, 42],
 ];
 
 function LawSlide() {
   return (
-    <div>
+    <div className="lg:leading-[1.2]">
       <div className="grid items-start gap-x-[31px] gap-y-6 lg:grid-cols-[520fr_591fr]">
         <div>
-          <div className="flex flex-col rounded-2xl border border-[#d5e3e5] bg-[#f4f8f9] px-6 pt-5 pb-[26px] lg:min-h-[300px]">
-            <h4 className="text-base font-bold break-keep" style={{ color: INK }}>인천광역시 재난 알림 시스템 입법예고</h4>
-            <p className="mt-3 text-[13px] break-keep text-[#5a666b]">관리주체에 재난 시 입주민 신속 전파 책무 신설</p>
+          <div className="flex flex-col rounded-2xl border border-[#d5e3e5] bg-[#f4f8f9] px-6 pt-[21px] pb-[25px] lg:h-[300px]">
+            <h4 className="text-[16px] font-bold break-keep" style={{ color: INK }}>인천광역시 재난 알림 시스템 입법예고</h4>
+            <p className="mt-[15px] text-[13px] break-keep text-[#5a666b]">관리주체에 재난 시 입주민 신속 전파 책무 신설</p>
             <div className="mt-10 flex gap-3 lg:mt-auto">
               <span className="h-[104px] w-1 shrink-0 rounded-[2px]" style={{ background: RED }} />
-              <p className="pt-0.5 text-sm leading-[1.45] font-bold break-keep" style={{ color: INK }}>
+              <p className="pt-0.5 text-[14px] font-bold break-keep" style={{ color: INK }}>
                 화재는 초기 대응과 신속한 전파가 핵심.
                 <br />
                 초기 감지 · 정확한 위치 파악 · 신속한 전파를
@@ -153,9 +158,9 @@ function LawSlide() {
               </p>
             </div>
           </div>
-          <ul className="mt-[26px] flex flex-wrap gap-2.5">
-            {LAW_TAGS.map(([t, red]) => (
-              <li key={t} className={`inline-flex h-[26px] items-center rounded-[13px] px-[11px] text-[10.5px] font-bold ${red ? 'bg-[#d9534f]/14' : 'bg-[#c97a12]/14'}`} style={{ color: red ? RED : ORANGE }}>
+          <ul className="mt-[26px] flex flex-wrap gap-2.5 lg:max-w-[480px]">
+            {LAW_TAGS.map(([t, red, w]) => (
+              <li key={t} className={`inline-flex h-[26px] items-center rounded-[13px] px-[11px] text-[10.5px] font-bold ${red ? 'bg-[#d9534f]/14' : 'bg-[#c97a12]/14'}`} style={{ color: red ? RED : ORANGE, minWidth: w }}>
                 {t}
               </li>
             ))}
@@ -167,7 +172,7 @@ function LawSlide() {
           width={1162}
           height={860}
           unoptimized
-          className="block h-auto w-full rounded-2xl"
+          className="block h-auto w-full rounded-2xl object-contain lg:h-[430px]"
         />
       </div>
       <Banner bg={RED}>
@@ -183,21 +188,22 @@ const DETECT_STEPS = ['열화상 이상 온도 감지', '방재실 · 관리자 
 
 function SystemSlide() {
   return (
-    <div className="-mx-1 overflow-hidden rounded-2xl bg-[#141c22] sm:mx-0">
-      <div className="grid lg:grid-cols-[571fr_600fr]">
-        <div className="px-5 pt-6 pb-8 sm:px-[29px] lg:pt-[25px] lg:pb-5">
-          <h4 className="text-lg font-bold text-[#ffb27a]">3in1 화재감지 시스템</h4>
-          <ol className="mt-8 lg:mt-[50px]">
+    // 데스크톱: 어두운 판 = 장표 x 40~1240 · y 104~694(캡쳐 범위), 오른쪽 600px은 y 600까지 사진
+    <div className="-mx-1 overflow-hidden rounded-2xl bg-[#141c22] sm:mx-0 lg:-mx-[29px] lg:leading-[1.2]">
+      <div className="grid lg:h-[496px] lg:grid-cols-[600px_600px]">
+        <div className="px-5 pt-6 pb-8 sm:px-[29px] lg:pt-[46px] lg:pb-0">
+          <h4 className="text-[18px] font-bold text-[#ffb27a]">3in1 화재감지 시스템</h4>
+          <ol className="mt-8 lg:mt-[54px] lg:w-[540px]">
             {DETECT_STEPS.map((t, i) => (
               <li key={t}>
                 {i > 0 ? (
-                  <span aria-hidden="true" className="relative ml-9 flex h-[18px] w-2.5 justify-center">
+                  <span aria-hidden="true" className="relative ml-[35px] flex h-[18px] w-2.5 justify-center">
                     <span className="absolute top-1 h-2.5 w-0.5 rounded-full bg-[#ffb27a]" />
                     <Image src={src('chevron-down')} alt="" width={9} height={9} className="absolute top-[6px]" />
                   </span>
                 ) : null}
-                <div className="flex min-h-[86px] items-center gap-[19px] rounded-xl bg-white/6 px-5 py-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full text-base font-bold text-[#141c22]" style={{ background: i === 2 ? RED : '#ffb27a' }}>
+                <div className="flex min-h-[86px] items-center gap-[19px] rounded-xl bg-white/6 px-5 py-3 lg:h-[86px]">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full text-[16px] font-bold text-[#141c22]" style={{ background: i === 2 ? RED : '#ffb27a' }}>
                     {i + 1}
                   </span>
                   <span className="text-[15px] font-bold break-keep text-white">{t}</span>
@@ -207,27 +213,32 @@ function SystemSlide() {
           </ol>
           <p className="mt-10 inline-flex h-[22px] items-center rounded-[11px] bg-[#ffb27a]/12 px-2.5 text-[10px] font-bold text-[#ffb27a]">불꽃감지기 KFI 소방형식승인</p>
         </div>
-        <div className="relative flex items-center justify-center px-5 py-8 lg:py-6">
-          <Image src={src('news.webp')} alt="" fill unoptimized sizes="600px" className="object-cover" />
+        <div className="relative flex items-center justify-center px-5 py-8 lg:block lg:p-0">
+          {/* 데스크톱: 장표처럼 사진을 x 640~1280 · y 0~600 칸에 cover로 채운 뒤 보이는 곳(y 104~)만 */}
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="absolute inset-0 lg:inset-auto lg:top-[-104px] lg:left-[-213px] lg:h-[600px] lg:w-[1067px]">
+              <Image src={src('news.webp')} alt="" fill unoptimized sizes="1067px" className="object-cover" />
+            </div>
+          </div>
           <div className="absolute inset-0 bg-[#141c22]/50" />
-          <figure className="relative w-full max-w-[420px] rounded-3xl border border-[#ffb27a] bg-white/8 px-3 pt-2 pb-5 lg:w-[70%]">
+          <figure className="relative w-full max-w-[420px] lg:absolute lg:top-[14px] lg:left-[120px] lg:w-[420px] lg:max-w-none">
             <Image
               src={src('cam-3in1.webp')}
               alt="3in1 화재감지 카메라 제품 사진: 분홍색 원형 전면에 UV/IR 불꽃 감지 센서와 열화상 · CCTV 렌즈"
               width={266}
               height={270}
               unoptimized
-              className="mx-auto block h-auto w-[86%]"
+              className="mx-auto block h-auto w-[78%] object-contain lg:h-[364px] lg:w-[328px]"
             />
-            <figcaption className="mt-1 text-center">
-              <span className="block text-lg font-bold text-white">3in1 화재감지 카메라</span>
-              <span className="mt-1 block text-xs text-[#b8c4c9]">UV/IR 불꽃감지 · 열화상 · CCTV 일체형</span>
+            <figcaption className="mt-1 text-center lg:absolute lg:inset-x-0 lg:top-[352px] lg:mt-0">
+              <span className="block text-[18px] font-bold text-white">3in1 화재감지 카메라</span>
+              <span className="mt-1 block text-[12px] text-[#b8c4c9] lg:mt-[8.4px]">UV/IR 불꽃감지 · 열화상 · CCTV 일체형</span>
             </figcaption>
           </figure>
         </div>
       </div>
-      <div className="px-5 pb-[17px] sm:px-[29px]">
-        <Banner bg={RED}>감지 → 알림 → 소방 수신기 전달까지, 사람이 없어도 먼저 움직이는 화재 감시</Banner>
+      <div className="px-5 pb-[17px] sm:px-[29px] lg:pb-[28px]">
+        <Banner bg={RED} className="mt-[22px] lg:mt-[2px]">감지 → 알림 → 소방 수신기 전달까지, 사람이 없어도 먼저 움직이는 화재 감시</Banner>
       </div>
     </div>
   );
@@ -267,7 +278,7 @@ function Architecture() {
       <T x={606} cy={0.09} s={16.5} c="#000" a="middle">SIOT 공간운영 플랫폼</T>
       <Fit n="aws" x={580.94} y={97.13} w={50.11} h={30} />
       <T x={606} cy={144.24} s={10.2} c={MUTED} a="middle" ls={0.612}>CLOUD</T>
-      <T x={649.5} cy={161.4} s={9.5} c={TEAL} halo>MQTT</T>
+      <T x={649.5} cy={160} s={9.5} c={TEAL} halo>MQTT</T>
       <defs>
         <clipPath id="fd-arch-phone">
           <rect x={137.6} y={129.5} width={57.4} height={121.5} rx={8} />
@@ -280,36 +291,36 @@ function Architecture() {
       <Fit n="tablet-screen.webp" x={266.676} y={141.33} w={117.648} h={73.56} fit="slice" />
       <T x={325.5} cy={253.86} s={11.5} a="middle">방재실 태블릿</T>
       <Fit n="nvr" x={450.5} y={172} w={96} h={84} />
-      <T x={498.5} cy={271.3} s={12.8} c={TEAL} a="middle">NVR · 영상 저장</T>
-      <T x={594.5} cy={220.4} s={9.5} c={TEAL} halo>15초 녹화</T>
+      <T x={498.5} cy={269.5} s={12.8} c={TEAL} a="middle">NVR · 영상 저장</T>
+      <T x={594.5} cy={219.06} s={9.5} c={TEAL} halo>15초 녹화</T>
       <Fit n="gateway.webp" x={666} y={172} w={108} />
       <Siot x={640.32} y={287.15} h={10.496} c={TEAL} />
       <T x={681.68} cy={292.4} s={12.8} c={TEAL}>(시옷) IoT 게이트웨이</T>
       <rect x={811.5} y={118.5} width={117} height={73} rx={4.5} fill="#0e1519" stroke="#4a5459" strokeWidth={3} />
-      <T x={823} cy={133.07} s={7} c="#7fd3da">FIRE WATCH · 감시 현황</T>
-      <T x={823} cy={152} s={15} c="#fff">정상 24 / 24</T>
-      <T x={823} cy={171.3} s={7.5} c="#b8c4c9" w={400}>주의 0 · 경보 0 · 점검 1</T>
-      <rect x={823} y={179.72} width={100} height={4} rx={2} fill={CYAN} />
-      <T x={870} cy={208.3} s={12.8} a="middle">방재실 현황판</T>
+      <T x={823} cy={132} s={7} c="#7fd3da">FIRE WATCH · 감시 현황</T>
+      <T x={823} cy={148} s={15} c="#fff">정상 24 / 24</T>
+      <T x={823} cy={164.5} s={7.5} c="#b8c4c9" w={400}>주의 0 · 경보 0 · 점검 1</T>
+      <rect x={823} y={172} width={100} height={4} rx={2} fill={CYAN} />
+      <T x={870} cy={206.5} s={12.8} a="middle">방재실 현황판</T>
       <Fit n="monitor.webp" x={1004.79} y={120.94} w={177.412} h={147.843} />
       <svg x={1010.23} y={126.81} width={166.532} height={96.508} viewBox="0 0 166.532 96.508">
         <image href={src('monitor-screen.webp')} width={166.532} height={110.99} preserveAspectRatio="none" />
       </svg>
       <T x={1093.5} cy={302.5} s={11.5} a="middle">관제 PC (관리자 웹)</T>
-      <T x={293.5} cy={371.4} s={10.2} c={TEAL} halo>유선 · PoE · 접점</T>
+      <T x={293.5} cy={370} s={10.2} c={TEAL} halo>유선 · PoE · 접점</T>
       <rect x={831.52} y={364} width={40} height={14.77} fill="#fff" />
-      <Siot x={837.52} y={367.2} h={8.364} c={TEAL} />
-      <T x={870.48} cy={371.4} s={10.2} c={TEAL} halo>(시옷) 무선 · Zigbee</T>
+      <Siot x={837.52} y={365.82} h={8.364} c={TEAL} />
+      <T x={870.48} cy={370} s={10.2} c={TEAL} halo>(시옷) 무선 · Zigbee</T>
       {GROUPS.map((g) => {
         const x0 = g.x + (g.w - (g.items.length * 92 - 8)) / 2;
         return (
           <g key={g.title}>
-            <rect x={g.x} y={402} width={g.w} height={35.81} fill={TEAL} />
-            <T x={g.x + g.w / 2} cy={419.9} s={12.3} c="#fff" a="middle">{g.title}</T>
+            <rect x={g.x} y={402} width={g.w} height={33} fill={TEAL} />
+            <T x={g.x + g.w / 2} cy={418.5} s={12.3} c="#fff" a="middle">{g.title}</T>
             {g.items.map(([label, n, [dx, dy, w, h], fit], i) => (
               <g key={label}>
-                <Fit n={n} x={x0 + i * 92 + dx} y={449.8 + dy} w={w} h={h} fit={fit} />
-                <T x={x0 + i * 92 + 42} cy={543.2} s={10.2} w={500} a="middle">{label}</T>
+                <Fit n={n} x={x0 + i * 92 + dx} y={447 + dy} w={w} h={h} fit={fit} />
+                <T x={x0 + i * 92 + 42} cy={539} s={10.2} w={500} a="middle">{label}</T>
               </g>
             ))}
           </g>
@@ -321,7 +332,8 @@ function Architecture() {
 
 function ArchSlide() {
   return (
-    <Wide minWidth={720}>
+    // 구성도 좌표는 장표 x 40~1240(1200) — 데스크톱은 본문 양옆 29px 밖까지 그대로 1:1
+    <Wide minWidth={720} className="lg:-mx-[29px]">
       <Architecture />
     </Wide>
   );
@@ -351,15 +363,15 @@ function DualFlow() {
     >
       <rect x={55.6} y={168.6} width={620.8} height={396.8} rx={15.4} fill="none" stroke="#93a1a7" strokeWidth={1.2} strokeDasharray="4 3" />
       <rect x={69} y={180} width={250} height={34} fill={TEAL} />
-      <T x={194} cy={198.1} s={14} c="#fff" a="middle">① 현장 화재 감지</T>
+      <T x={194} cy={197.1} s={14} c="#fff" a="middle">① 현장 화재 감지</T>
       {SOURCES.map((r, i) => {
         const y = 214 + i * 108;
         return (
           <g key={r.title}>
             <rect x={69} y={y} width={250} height={100} fill="#f5f8f9" />
-            <Fit n={r.n} x={78} y={y + 19} w={62} fit="meet" />
-            <T x={152} cy={y + 36.1} s={14}>{r.title}</T>
-            <T x={152} cy={y + 58.3} s={11.5} c={TEAL}>{r.sub}</T>
+            <Fit n={r.n} x={78} y={y + 19} w={62} fit="meet" mul />
+            <T x={152} cy={y + 35.1} s={14}>{r.title}</T>
+            <T x={152} cy={y + 57.5} s={11.5} c={TEAL}>{r.sub}</T>
             <rect x={319} y={y + 49} width={26} height={2} fill={CYAN} />
           </g>
         );
@@ -367,32 +379,32 @@ function DualFlow() {
       <rect x={344} y={263} width={2} height={237} fill={CYAN} />
       <rect x={345} y={304} width={37} height={2} fill={CYAN} />
       <Fit n="arrow-teal" x={382} y={301} w={8} />
-      <T x={352} cy={294.9} s={9.5} c={MUTED}>이벤트</T>
+      <T x={352} cy={293.5} s={9.5} c={MUTED}>이벤트</T>
       <rect x={345} y={498} width={37} height={2} fill={RED} />
       <Fit n="arrow-red" x={382} y={495} w={8} />
-      <T x={352} cy={488.9} s={9.5} c={RED}>접점</T>
+      <T x={352} cy={487.5} s={9.5} c={RED}>접점</T>
 
-      <rect x={391} y={256.5} width={268} height={130.67} rx={11} fill="#fff" stroke={TEAL} strokeWidth={2} />
-      <T x={408} cy={284.36} s={15} c={TEAL}>②</T>
-      <Siot x={427} y={278.21} h={12.3} c={TEAL} />
-      <T x={475.47} cy={284.36} s={15} c={TEAL}>(시옷) 게이트웨이</T>
+      <rect x={391} y={256.5} width={268} height={119} rx={11} fill="#fff" stroke={TEAL} strokeWidth={2} />
+      <T x={408} cy={283.25} s={15} c={TEAL}>②</T>
+      <Siot x={426.75} y={276.35} h={12.3} c={TEAL} />
+      <T x={475.22} cy={283.25} s={15} c={TEAL}>(시옷) 게이트웨이</T>
       <Fit n="icon-server" x={622} y={271.5} w={22} />
-      <rect x={408} y={301.22} width={234} height={1} fill="#dde5e8" />
-      {GATEWAY_LINES.map((t, i) => <T key={t} x={408} cy={316.55 + i * 22.65} s={11.5} c={BODY} w={400}>{`·  ${t}`}</T>)}
+      <rect x={408} y={297.5} width={234} height={1} fill="#dde5e8" />
+      {GATEWAY_LINES.map((t, i) => <T key={t} x={408} cy={312 + i * 20} s={11.5} c={BODY} w={400}>{`·  ${t}`}</T>)}
 
-      <rect x={390.75} y={466.25} width={268.5} height={71.42} rx={11.25} fill="#fbeceb" stroke={CYAN} strokeWidth={1.5} />
-      <T x={405.5} cy={491.14} s={14} c={RED}>③ 소방 수신기 (기존 설비)</T>
-      <T x={405.5} cy={514.6} s={11.5} c={BODY} w={400}>불꽃 감지 신호 → 화재 신호 직접 전달</T>
+      <rect x={390.75} y={466.25} width={268.5} height={65.5} rx={11.25} fill="#fbeceb" stroke={CYAN} strokeWidth={1.5} />
+      <T x={405.5} cy={490.1} s={14} c={RED}>③ 소방 수신기 (기존 설비)</T>
+      <T x={405.5} cy={510.5} s={11.5} c={BODY} w={400}>불꽃 감지 신호 → 화재 신호 직접 전달</T>
 
       <rect x={660} y={329} width={52} height={2} fill={CYAN} />
       <Fit n="arrow-teal" x={712} y={326} w={8} />
-      <T x={670} cy={319.9} s={9.5} c={MUTED}>MQTT</T>
+      <T x={670} cy={318.5} s={9.5} c={MUTED}>MQTT</T>
       <circle cx={800} cy={330} r={80} fill="#cdebee" />
       <circle cx={800} cy={330} r={56} fill={CYAN} fillOpacity={0.18} />
-      <T x={722} cy={322.14} s={14} c={CYAN}>④</T>
-      <Siot x={739} y={316.64} h={11} c={INK} />
-      <T x={785.35} cy={322.14} s={14} c={CYAN}>(시옷) 클라우드</T>
-      <T x={800} cy={345.24} s={10} c={BODY} w={400} a="middle">알림 · 이력 · 자동화</T>
+      <T x={722} cy={321.1} s={14} c={CYAN}>④</T>
+      <Siot x={739} y={315} h={11} c={INK} />
+      <T x={785.35} cy={321.1} s={14} c={CYAN}>(시옷) 클라우드</T>
+      <T x={800} cy={344.5} s={10} c={BODY} w={400} a="middle">알림 · 이력 · 자동화</T>
 
       <rect x={880} y={329} width={25} height={2} fill={CYAN} />
       <rect x={904} y={241} width={2} height={246} fill={CYAN} />
@@ -400,10 +412,10 @@ function DualFlow() {
         <g key={o.desc}>
           <rect x={905} y={o.y + 35} width={17} height={2} fill={o.color} />
           <Fit n={o.arrow} x={922} y={o.y + 32} w={8} />
-          <rect x={930.75} y={o.y + 0.75} width={279.5} height={76.42} rx={11.25} fill="#fff" stroke={o.color} strokeWidth={1.5} />
-          {i === 2 ? <Siot x={947.5} y={o.y + 21.9} h={11.48} c={RED} /> : null}
-          <T x={i === 2 ? 992.74 : 947.5} cy={o.y + 27.64} s={14} c={o.color}>{o.title}</T>
-          <T x={947.5} cy={o.y + 52.1} s={11.5} c={BODY} w={400}>{o.desc}</T>
+          <rect x={930.75} y={o.y + 0.75} width={279.5} height={70.5} rx={11.25} fill="#fff" stroke={o.color} strokeWidth={1.5} />
+          {i === 2 ? <Siot x={947.5} y={o.y + 20.26} h={11.48} c={RED} /> : null}
+          <T x={i === 2 ? 992.74 : 947.5} cy={o.y + 26.6} s={14} c={o.color}>{o.title}</T>
+          <T x={947.5} cy={o.y + 48} s={11.5} c={BODY} w={400}>{o.desc}</T>
         </g>
       ))}
     </svg>
@@ -413,10 +425,11 @@ function DualFlow() {
 function FlowSlide() {
   return (
     <div>
-      <Wide minWidth={720}>
+      {/* 흐름도 viewBox x 54~1212 = 본문 −15~1143 — 데스크톱은 1:1 */}
+      <Wide minWidth={720} className="lg:-ml-[15px] lg:w-[1158px]">
         <DualFlow />
       </Wide>
-      <Banner>
+      <Banner className="mt-[22px] lg:mt-[35px]">
         <SiotWord h={13.12} c="#fff">(시옷) 경로와 소방 경로를 따로:</SiotWord> 한쪽이 멈춰도 다른 쪽이 지키는 2중 감시
       </Banner>
     </div>
@@ -442,29 +455,29 @@ const BASE_SETUP: [string, ReactNode][] = [
 
 function PlaceSlide() {
   return (
-    <div>
+    <div className="lg:leading-[1.2]">
       <div className="grid gap-[14px] lg:grid-cols-[766fr_375fr] lg:gap-px">
         <ol className="grid gap-[14px] sm:grid-cols-2">
           {PLACES.map(([t, d], i) => (
-            <li key={t} className="flex gap-4 rounded-xl bg-[#f5f8f9] p-5 lg:min-h-[124px]">
-              <span className="text-2xl leading-tight font-bold" style={{ color: CYAN }}>{String(i + 1).padStart(2, '0')}</span>
-              <div className="min-w-0 space-y-1.5 pt-0.5">
-                <h4 className="text-base font-bold break-keep" style={{ color: INK }}>{t}</h4>
+            <li key={t} className="flex gap-4 rounded-xl bg-[#f5f8f9] p-5 lg:h-[124px]">
+              <span className="text-[24px] font-bold" style={{ color: CYAN }}>{String(i + 1).padStart(2, '0')}</span>
+              <div className="min-w-0 space-y-1.5">
+                <h4 className="text-[16px] font-bold break-keep" style={{ color: INK }}>{t}</h4>
                 <p className="text-[12.5px] leading-[1.55] break-keep" style={{ color: BODY }}>{d}</p>
               </div>
             </li>
           ))}
         </ol>
-        <section className="rounded-xl border-[1.5px] border-[#008c99] bg-[#eaf6f7] p-6">
+        <section className="rounded-xl border-[1.5px] border-[#008c99] bg-[#eaf6f7] p-[22.5px]">
           <div className="flex items-center gap-2.5">
             <Image src={src('icon-server')} alt="" width={24} height={24} />
             <h4 className="text-[17px] font-bold" style={{ color: TEAL }}>기본 구성 (안)</h4>
           </div>
           <div className="mt-3 h-px bg-[#c3dfe2]" />
-          <dl className="mt-3 space-y-2 text-[12.5px] leading-normal">
+          <dl className="mt-3 space-y-3 text-[12.5px]">
             {BASE_SETUP.map(([k, v]) => (
-              <div key={k} className="flex gap-2">
-                <dt className="w-[50px] shrink-0 font-bold" style={{ color: TEAL }}>{k}</dt>
+              <div key={k} className="flex gap-3">
+                <dt className="w-14 shrink-0 font-bold" style={{ color: TEAL }}>{k}</dt>
                 <dd className="break-keep" style={{ color: INK }}>{v}</dd>
               </div>
             ))}
@@ -488,17 +501,18 @@ const SCENARIO: { title: string; chip: ReactNode; color: string; img?: [string, 
 
 function ScenarioSlide() {
   return (
-    <div>
+    <div className="lg:leading-[1.2]">
       <ol className="grid gap-[14px] sm:grid-cols-2 lg:grid-cols-5 lg:gap-[35.5px]">
         {SCENARIO.map((s, i) => (
-          <li key={s.title} className="relative flex flex-col gap-2.5 rounded-xl bg-[#f5f8f9] p-[18px] lg:min-h-[400px]">
-            <span className="text-xs font-bold" style={{ color: CYAN }}>STEP {i + 1}</span>
-            <h4 className="text-lg font-bold break-keep" style={{ color: INK }}>{s.title}</h4>
+          <li key={s.title} className="relative flex flex-col gap-2.5 rounded-xl bg-[#f5f8f9] p-[18px] lg:h-[400px]">
+            <span className="text-[12px] font-bold" style={{ color: CYAN }}>STEP {i + 1}</span>
+            <h4 className="text-[18px] font-bold break-keep" style={{ color: INK }}>{s.title}</h4>
             <Pill color={s.color}>{s.chip}</Pill>
-            <div className="relative h-[120px] rounded-lg bg-white">
+            {/* 그림 자리(164×120)만 두고 흰 네모 칸은 없앴다 — 흰 바탕 사진은 multiply로 카드 회색에 녹인다 */}
+            <div className="relative h-[120px]">
               {s.img ? (
                 <div className="absolute inset-2">
-                  <Image src={src(s.img[0])} alt={s.img[1]} fill unoptimized sizes="148px" className="object-contain" />
+                  <Image src={src(s.img[0])} alt={s.img[1]} fill unoptimized sizes="148px" className="object-contain mix-blend-multiply" />
                 </div>
               ) : (
                 <Image src={src(s.icon!)} alt="" width={56} height={56} className="absolute top-8 left-1/2 -translate-x-1/2" />
@@ -535,7 +549,7 @@ const VERSUS: [string, string][] = [
 function CompareSlide() {
   const last = VERSUS.length - 1;
   return (
-    <div>
+    <div className="lg:leading-[1.2]">
       <div className="grid items-start gap-x-[21px] gap-y-8 lg:grid-cols-[710fr_411fr]">
         <div>
           <div className="grid grid-cols-[349fr_361fr] items-center">
@@ -550,16 +564,16 @@ function CompareSlide() {
           </div>
           <ul className="mt-2">
             {VERSUS.map(([a, b], i) => (
-              <li key={a} className={`grid grid-cols-[349fr_361fr] text-[13px] leading-[1.45] break-keep ${i < last ? 'border-b border-[#d5e3e5]' : ''}`}>
+              <li key={a} className={`grid grid-cols-[349fr_361fr] text-[13px] leading-[1.45] break-keep lg:leading-[1.2] ${i < last ? 'border-b border-[#d5e3e5]' : ''}`}>
                 <span
-                  className={`flex items-start gap-2.5 bg-[#cdebee]/60 pr-2 pl-4 font-bold ${i === 0 ? 'rounded-t-xl pt-4' : 'pt-3'} ${i === last ? 'rounded-b-xl pb-[35px]' : 'pb-[25px]'}`}
+                  className={`flex items-start gap-2.5 bg-[#cdebee]/60 pr-2 pl-4 font-bold ${i === 0 ? 'rounded-t-xl pt-4' : 'pt-3'} ${i === last ? 'rounded-b-xl pb-[35px] lg:pb-[38px]' : 'pb-[25px] lg:pb-[27px]'}`}
                   style={{ color: INK }}
                 >
-                  <Image src={src('dot-teal')} alt="" width={10} height={10} className="mt-1 shrink-0" />
+                  <Image src={src('dot-teal')} alt="" width={10} height={10} className="mt-1 shrink-0 lg:mt-1.5" />
                   {a}
                 </span>
                 <span className={`flex items-start gap-2.5 pr-2 pl-[22px] text-[#5a666b] ${i === 0 ? 'pt-4' : 'pt-3'}`}>
-                  <Image src={src('dot-hollow')} alt="" width={10} height={10} className="mt-1 shrink-0" />
+                  <Image src={src('dot-hollow')} alt="" width={10} height={10} className="mt-1 shrink-0 lg:mt-1.5" />
                   {b}
                 </span>
               </li>
@@ -575,10 +589,10 @@ function CompareSlide() {
             unoptimized
             className="block h-auto w-full rounded-[14px]"
           />
-          <figcaption className="mt-2.5 text-xs font-bold" style={{ color: INK }}>설치 사례: 기업 본사 전기차 충전소</figcaption>
+          <figcaption className="mt-2.5 text-[12px] font-bold" style={{ color: INK }}>설치 사례: 기업 본사 전기차 충전소</figcaption>
         </figure>
       </div>
-      <Banner>선택이 아닌 필수가 되는 화재 초기 감지</Banner>
+      <Banner className="mt-[22px] lg:mt-[30px]">선택이 아닌 필수가 되는 화재 초기 감지</Banner>
     </div>
   );
 }
@@ -589,7 +603,7 @@ function CompareSlide() {
 function AppPhone({ children }: { children: ReactNode }) {
   return (
     <div className="relative h-[392px] w-[190px] shrink-0 rounded-[30px] bg-[#0e1519]">
-      <div className="absolute inset-[7px] flex flex-col gap-2.5 overflow-hidden rounded-[24px] bg-white px-3.5 pt-4 pb-3.5 leading-normal">
+      <div className="absolute inset-[7px] flex flex-col gap-2.5 overflow-hidden rounded-[24px] bg-white px-3.5 pt-4 pb-3.5 leading-[1.2]">
         <div className="flex justify-between font-bold">
           <span className="text-[9.5px]" style={{ color: INK }}>9:41</span>
           <span className="text-[8.5px]" style={{ color: MUTED }}>FIRE WATCH</span>
@@ -610,9 +624,9 @@ const APP_FEATURES: [string, string][] = [
 
 function AppSlide() {
   return (
-    <div>
+    <div className="lg:leading-[1.2]">
       <div className="grid gap-8 lg:grid-cols-[420px_1fr]">
-        <div>
+        <div className="relative">
           <div className="flex flex-wrap justify-center gap-4 rounded-xl bg-[#eaf6f7] px-4 py-4 lg:justify-start lg:py-1 lg:pr-[7px] lg:pl-[17px]">
             <AppPhone>
               <p className="text-[15px] font-bold" style={{ color: INK }}>화재 경보</p>
@@ -628,11 +642,13 @@ function AppSlide() {
               <p className="text-[15px] font-bold" style={{ color: INK }}>감지 현황</p>
               <div className="flex flex-col gap-1.5 rounded-xl bg-[#f5f8f9] p-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold" style={{ color: INK }}>B2 충전구역</span>
+                  <span className="text-[12px] font-bold" style={{ color: INK }}>B2 충전구역</span>
                   <span className="rounded-full bg-[#fbeceb] px-2 py-[3px] text-[10px] font-bold" style={{ color: RED }}>경보</span>
                 </div>
                 <p className="text-[9.5px]" style={{ color: BODY }}>열화상 87°C · 14:02 감지</p>
-                <span className="h-1.5 rounded-[3px]" style={{ background: RED }} />
+                <span className="h-1.5 overflow-hidden rounded-[3px] bg-[#dde5e8]">
+                  <span className="block h-full w-[124px] max-w-full rounded-[3px]" style={{ background: RED }} />
+                </span>
                 <div className="flex items-center justify-between">
                   <span className="text-[9.5px]" style={{ color: BODY }}>설정 온도</span>
                   <span className="text-[11px] font-bold" style={{ color: TEAL }}>60°C</span>
@@ -645,14 +661,14 @@ function AppSlide() {
               </div>
             </AppPhone>
           </div>
-          <p className="mt-1 text-[10px]" style={{ color: MUTED }}>※ 예시 화면</p>
+          <p className="mt-1 text-[10px] lg:absolute lg:top-[404px] lg:mt-0" style={{ color: MUTED }}>※ 예시 화면</p>
         </div>
         <ol className="grid gap-x-2.5 gap-y-5 sm:grid-cols-2">
           {APP_FEATURES.map(([t, d], i) => (
-            <li key={t} className="flex flex-col justify-center gap-2 rounded-xl bg-[#f5f8f9] p-5 lg:min-h-[190px]">
+            <li key={t} className="flex flex-col justify-center gap-2 rounded-xl bg-[#f5f8f9] p-5 lg:h-[190px]">
               <div className="flex items-center gap-2">
                 <span className="grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-bold text-white" style={{ background: BLUE }}>{i + 1}</span>
-                <h4 className="text-base font-bold break-keep" style={{ color: INK }}>{t}</h4>
+                <h4 className="text-[16px] font-bold break-keep" style={{ color: INK }}>{t}</h4>
               </div>
               <p className="text-[12.5px] leading-[1.55] break-keep" style={{ color: BODY }}>{d}</p>
             </li>
@@ -676,7 +692,7 @@ const WEB_ROWS: [string, string, string, string, keyof typeof STATE][] = [
   ['1F 주방', '가스 #2', '정상', '13:40', '정상'],
   ['3F 계단', '방화문 #5', '열림', '13:31', '주의'],
 ];
-const WEB_COLS = 'grid grid-cols-[110fr_90fr_80fr_90fr_minmax(36px,auto)] items-center gap-2 px-2.5 py-[7px] text-[10px]';
+const WEB_COLS = 'grid grid-cols-[110fr_90fr_80fr_90fr_minmax(36px,auto)] lg:grid-cols-[110px_90px_80px_90px_auto] items-center gap-2 px-2.5 py-[7px] text-[10px]';
 const WEB_FEATURES: [string, string][] = [
   ['도면 위 감지기 위치', '층별 도면에서 경보 위치 즉시 확인'],
   ['실시간 상태 · 경보 이력', '정상 · 주의 · 경보 · 통신 끊김 상태 표시'],
@@ -686,19 +702,19 @@ const WEB_FEATURES: [string, string][] = [
 
 function WebSlide() {
   return (
-    <div>
+    <div className="lg:leading-[1.2]">
       <div className="grid items-start gap-6 lg:grid-cols-[690fr_428fr]">
         <Wide minWidth={600}>
-          <div className="overflow-hidden rounded-[10px] border border-[#dde5e8] bg-white leading-normal">
+          <div className="overflow-hidden rounded-[10px] border border-[#dde5e8] bg-white leading-[1.2] lg:flex lg:h-[400px] lg:flex-col">
             <div className="relative h-[29px] bg-[#f5f8f9]" aria-hidden="true">
               {['dot-red', 'dot-yellow', 'dot-green'].map((d, i) => (
                 <Image key={d} src={src(d)} alt="" width={9} height={9} className="absolute top-[9px]" style={{ left: 11 + i * 14 }} />
               ))}
               <span className="absolute top-[5px] left-[69px] rounded-full bg-white px-3 py-[3px] text-[9.5px]" style={{ color: MUTED }}>화재 감시 · admin</span>
             </div>
-            <div className="flex">
+            <div className="flex lg:flex-1">
               <div className="flex w-[132px] shrink-0 flex-col gap-1 bg-[#0e1519] px-2.5 py-3.5">
-                <p className="mb-2 text-[11px] font-bold text-white">FIRE WATCH</p>
+                <p className="mb-3 text-[11px] font-bold text-white">FIRE WATCH</p>
                 {WEB_MENU.map((m, i) => (
                   <p key={m} className={`rounded-md px-2.5 py-[7px] text-[10.5px] ${i === 0 ? 'font-bold text-white' : 'text-[#b8c4c9]'}`} style={i === 0 ? { background: TEAL } : undefined}>
                     {m}
@@ -707,7 +723,7 @@ function WebSlide() {
               </div>
               <div className="flex min-w-0 flex-1 flex-col gap-3 p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-bold" style={{ color: INK }}>대시보드</p>
+                  <p className="text-[14px] font-bold" style={{ color: INK }}>대시보드</p>
                   <p className="rounded-md px-2.5 py-[5px] text-[9.5px] font-bold text-white" style={{ background: TEAL }}>사이렌 정지 · 경보 해제</p>
                 </div>
                 <div className="flex gap-2">
@@ -744,11 +760,11 @@ function WebSlide() {
         </Wide>
         <ol className="space-y-2.5">
           {WEB_FEATURES.map(([t, d], i) => (
-            <li key={t} className="flex min-h-[92px] items-center gap-3.5 rounded-xl bg-[#f5f8f9] px-[18px] py-3.5">
-              <span className="grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold text-white" style={{ background: ORANGE }}>{i + 1}</span>
+            <li key={t} className="flex min-h-[92px] items-center gap-3.5 rounded-xl bg-[#f5f8f9] px-[18px] py-3.5 lg:h-[92px]">
+              <span className="grid size-7 shrink-0 place-items-center rounded-full text-[12px] font-bold text-white" style={{ background: ORANGE }}>{i + 1}</span>
               <span className="min-w-0 space-y-[3px]">
                 <h4 className="text-[15px] font-bold break-keep" style={{ color: INK }}>{t}</h4>
-                <span className="block text-xs break-keep" style={{ color: BODY }}>{d}</span>
+                <span className="block text-[12px] break-keep" style={{ color: BODY }}>{d}</span>
               </span>
             </li>
           ))}
@@ -785,13 +801,13 @@ const GANTT = 'grid grid-cols-[230fr_repeat(8,114fr)] items-center';
 
 function ScopeSlide() {
   return (
-    <div>
+    <div className="lg:leading-[1.2]">
       <ul className="grid gap-[14px] sm:grid-cols-2 lg:grid-cols-4">
         {SCOPE.map((s) => (
-          <li key={s.key} className="flex flex-col gap-1.5 rounded-xl bg-[#f5f8f9] px-[18px] py-3.5 lg:min-h-[150px]">
+          <li key={s.key} className="flex flex-col gap-1.5 rounded-xl bg-[#f5f8f9] px-[18px] py-3.5 lg:h-[150px]">
             <span className="h-[3px] w-7" style={{ background: s.color }} />
-            <h4 className="text-base font-bold" style={{ color: INK }}>{s.title}</h4>
-            <ul className="space-y-1.5 text-xs" style={{ color: BODY }}>
+            <h4 className="text-[16px] font-bold" style={{ color: INK }}>{s.title}</h4>
+            <ul className="space-y-1.5 text-[12px]" style={{ color: BODY }}>
               {s.items.map((t, i) => <li key={i}>·&nbsp;&nbsp;{t}</li>)}
             </ul>
           </li>
@@ -821,7 +837,7 @@ function ScopeSlide() {
           </p>
         </Wide>
       </div>
-      <Banner>설계 · 설치 · 연동 · 운영까지 지에스엘티 한 곳에서 원스톱으로</Banner>
+      <Banner className="mt-[22px] lg:mt-[40px]">설계 · 설치 · 연동 · 운영까지 지에스엘티 한 곳에서 원스톱으로</Banner>
     </div>
   );
 }

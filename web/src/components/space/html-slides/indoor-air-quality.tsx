@@ -11,7 +11,7 @@ import { BODY, INK, MUTED, Note, SwipeHint, TEAL, Txt, Wide, slideAssets } from 
 const { src, Pic } = slideAssets('indoor-air-quality/ui');
 
 const SectionChip = ({ children }: { children: ReactNode }) => (
-  <h4 className="inline-block rounded-full px-3 py-1 text-[13px] leading-4 font-bold break-keep text-white" style={{ background: TEAL }}>{children}</h4>
+  <h4 className="inline-block rounded-full px-3 py-1 align-top text-[13px] leading-4 font-bold break-keep text-white" style={{ background: TEAL }}>{children}</h4>
 );
 
 function Arrow({ size = 16, className = '' }: { size?: number; className?: string }) {
@@ -28,13 +28,13 @@ const SENSES = ['CO₂', 'PM2.5', 'PM10', 'PM1.0', '포름알데히드', '화학
 
 function SensorCard() {
   return (
-    <div className="flex flex-col items-center rounded-2xl bg-[#f2f6f7] px-3 pt-2.5 pb-4">
-      <span className="relative size-[114px] rounded-[14px] bg-white">
-        <Image src={src('sensor.webp')} alt="벽부형 공기질 측정기 사진" fill unoptimized className="object-contain p-2" />
+    <div className="flex flex-col items-center rounded-2xl bg-[#f2f6f7] px-3 pt-2.5 pb-4 lg:h-[240px] lg:px-[13px]">
+      <span className="relative size-[114px] shrink-0">
+        <Image src={src('sensor.webp')} alt="벽부형 공기질 측정기 사진" fill unoptimized className="object-contain p-2 mix-blend-multiply" />
       </span>
       <p className="mt-1.5 text-[15px] leading-[21px] font-bold" style={{ color: INK }}>벽부형 공기질 측정기</p>
       <p className="mt-px text-[10.5px] leading-[14px] text-[#7d8b93]">C068 · ZigBee · 86 규격 벽 매립</p>
-      <ul className="mt-1.5 flex flex-wrap items-center gap-1 self-stretch">
+      <ul className="mt-1.5 flex flex-wrap items-center gap-x-1 gap-y-0.5 self-stretch">
         {SENSES.map((s) => (
           <li key={s} className="rounded-full border border-[#dce5e8] bg-white px-[7px] py-[2.5px] text-[9.5px] leading-[13px] font-bold" style={{ color: INK }}>{s}</li>
         ))}
@@ -46,20 +46,21 @@ function SensorCard() {
 
 function Gateway() {
   return (
-    <div className="flex flex-col items-center gap-2 lg:flex-row lg:gap-0.5">
-      <Arrow className="rotate-90 lg:rotate-0" />
-      <div className="flex flex-col items-center">
+    <div className="flex flex-col items-center gap-2 lg:flex-row lg:gap-0">
+      <Arrow className="rotate-90 lg:ml-[3px] lg:rotate-0" />
+      {/* lg: Figma에서 동그라미·알약·설명 묶음은 화살표 줄보다 24px 아래, 가운데는 x 376 */}
+      <div className="flex flex-col items-center lg:mt-12 lg:-ml-1 lg:w-[112px]">
         <span className="relative size-[100px]">
           <Image src={src('gw-circle')} alt="" fill />
           <Image src={src('gateway.webp')} alt="게이트웨이 사진" width={64} height={58} unoptimized className="absolute top-5 left-[18px] h-[58px] w-16 object-contain" />
         </span>
         <p className="mt-2 inline-flex items-center gap-[5px] rounded-full border border-[#dce5e8] bg-white px-2.5 py-[5px] whitespace-nowrap">
           <Image src={src('siot')} alt="SIOT" width={51} height={13} className="h-[13px] w-auto" />
-          <span className="text-[13px] font-bold" style={{ color: INK }}>(시옷)</span>
+          <span className="text-[13px] leading-4 font-bold" style={{ color: INK }}>(시옷)</span>
         </p>
-        <p className="mt-2 text-center text-xs leading-[17px]" style={{ color: BODY }}>기준값 넘으면<br />자동 실행</p>
+        <p className="mt-2 text-center text-xs leading-[17px] lg:mt-1.5" style={{ color: BODY }}>기준값 넘으면<br />자동 실행</p>
       </div>
-      <Arrow className="rotate-90 lg:rotate-0" />
+      <Arrow className="rotate-90 lg:ml-0.5 lg:rotate-0" />
     </div>
   );
 }
@@ -73,22 +74,22 @@ const CELLS = [
 
 function Cell({ c }: { c: (typeof CELLS)[number] }) {
   return (
-    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 rounded-[14px] bg-[#f2f6f7] px-3.5 py-3">
-      <div className="min-w-0">
-        <p className="inline-block rounded-full border border-[#f7d39b] bg-[#fff1dc] px-[9px] py-[3px] text-[13px] leading-[17px] font-bold whitespace-nowrap text-[#b86200]">{c.when}</p>
-        <div className="mt-3 flex items-center gap-1.5">
-          <span className="relative h-[54px] w-[66px] shrink-0 rounded-lg bg-white">
-            <Image src={src(c.ctrl)} alt="" fill unoptimized className="object-contain p-[5px]" />
+    <li className="relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 rounded-[14px] bg-[#f2f6f7] px-3.5 py-3 lg:block lg:h-[114px] lg:p-0">
+      <div className="min-w-0 lg:absolute lg:top-3 lg:left-3.5 lg:w-[180px]">
+        <p className="inline-block rounded-full border border-[#f7d39b] align-top bg-[#fff1dc] px-[9px] py-[3px] text-[13px] leading-4 font-bold whitespace-nowrap text-[#b86200]">{c.when}</p>
+        <div className="mt-3 flex items-center gap-1.5 lg:mt-2.5 lg:gap-2">
+          <span className="relative h-[54px] w-[66px] shrink-0">
+            <Image src={src(c.ctrl)} alt="" fill unoptimized className="object-contain p-[5px] mix-blend-multiply" />
           </span>
           <span className="min-w-0 flex-1 text-[11px] leading-[15px] break-keep text-[#7d8b93]">{c.ctrlName}</span>
-          <Arrow size={14} />
+          <Arrow size={14} className="lg:mb-2" />
         </div>
       </div>
-      <div className="flex items-center gap-2.5">
-        <Image src={src(c.ill)} alt="" width={70} height={70} className="size-11 sm:size-14" />
-        <div className="shrink-0">
+      <div className="flex items-center gap-2.5 lg:absolute lg:top-[22px] lg:left-[204px]">
+        <Image src={src(c.ill)} alt="" width={70} height={70} className="size-11 sm:size-14 lg:size-[70px]" />
+        <div className="shrink-0 lg:mt-1">
           <p className="text-lg leading-[25px] font-bold" style={{ color: INK }}>{c.name}</p>
-          <p className="mt-[7px] inline-block rounded-full border border-[#bfe3e9] bg-[#e3f3f6] px-[9px] py-[3px] text-xs leading-4 font-bold whitespace-nowrap" style={{ color: TEAL }}>{c.act}</p>
+          <p className="mt-[7px] inline-block rounded-full border border-[#bfe3e9] bg-[#e3f3f6] px-[9px] py-[3px] text-xs leading-[14px] font-bold whitespace-nowrap" style={{ color: TEAL }}>{c.act}</p>
         </div>
       </div>
     </li>
@@ -137,7 +138,7 @@ export function OverviewSlide() {
           기준 아래로 내려오면 자동 OFF · 필요할 때만 가동
         </p>
       </div>
-      <div className="mt-4 grid grid-cols-1 items-center gap-x-0 gap-y-3 lg:grid-cols-[236fr_150fr_756fr]">
+      <div className="mt-4 grid grid-cols-1 items-center gap-x-0 gap-y-3 lg:mt-[7px] lg:grid-cols-[236fr_150fr_756fr]">
         <SensorCard />
         <Gateway />
         <ul className="grid gap-3 lg:grid-cols-2">
@@ -147,8 +148,8 @@ export function OverviewSlide() {
       <div className="mt-3.5 grid grid-cols-1 gap-x-[22px] gap-y-8 lg:grid-cols-[405fr_715fr]">
         <div>
           <SectionChip>② 구역마다 측정기, 장비 옆에 제어기</SectionChip>
-          <div className="mt-3 grid grid-cols-[257fr_126fr] gap-x-[22px]">
-            <div className="self-start rounded-[6.5px] shadow-[0_3.3px_4.9px_rgba(13,51,64,0.07)]">
+          <div className="mt-3 grid grid-cols-[257fr_126fr] gap-x-[22px] lg:mt-2.5">
+            <div className="self-start">
               <Image
                 src={src('plan-small.svg')}
                 alt="사무실 배치 예시 평면도: 회의실·라운지·오픈 오피스에 공기질 측정기, 그 옆에 환풍기·전열교환기·산소발생기·공기청정기, 입구 쪽에 게이트웨이"
@@ -166,7 +167,7 @@ export function OverviewSlide() {
                   </li>
                 ))}
               </ol>
-              <p className="mt-auto pt-2 text-[10.5px] leading-[14px]" style={{ color: MUTED }}>사무실 배치 예시</p>
+              <p className="mt-auto pt-2 text-[10.5px] leading-[14px] lg:mt-3.5 lg:pt-0" style={{ color: MUTED }}>사무실 배치 예시</p>
             </div>
           </div>
         </div>
@@ -179,14 +180,14 @@ export function OverviewSlide() {
               </div>
               <div className="px-4"><SwipeHint /></div>
             </div>
-            <ul className="space-y-2.5 px-4 lg:px-0 lg:pt-3 lg:pl-1.5">
+            <ul className="space-y-2.5 px-4 lg:space-y-1.5 lg:px-0 lg:pt-2.5 lg:pl-1.5">
               {NOTES.map((n) => (
                 <li key={n.k} className="flex gap-[9px]">
                   <span className="my-0.5 w-[3px] shrink-0 rounded-[1.5px]" style={{ background: n.c }} />
                   <span className="break-keep">
                     <span className="block text-[10.5px] leading-[14px] font-bold" style={{ color: n.c }}>{n.k}</span>
-                    <span className="block text-[12.5px] leading-[18px] font-bold" style={{ color: INK }}>{n.title}</span>
-                    <span className="block text-[10.5px] leading-[14px]" style={{ color: BODY }}>{n.desc}</span>
+                    <span className="block text-[12.5px] leading-[18px] font-bold lg:mt-px" style={{ color: INK }}>{n.title}</span>
+                    <span className="block text-[10.5px] leading-[14px] lg:mt-px" style={{ color: BODY }}>{n.desc}</span>
                   </span>
                 </li>
               ))}
@@ -194,7 +195,7 @@ export function OverviewSlide() {
           </div>
         </div>
       </div>
-      <Note className="mt-5">※ 기준값 · 연동 방식은 현장 장비에 맞춰 설정 (예시) · 배치는 실제 도면과 기존 공조 설비 확인 후 설계 · 가전 그림은 예시 이미지</Note>
+      <Note className="mt-5!">※ 기준값 · 연동 방식은 현장 장비에 맞춰 설정 (예시) · 배치는 실제 도면과 기존 공조 설비 확인 후 설계 · 가전 그림은 예시 이미지</Note>
     </div>
   );
 }
@@ -221,9 +222,9 @@ function Devices({ title, color, items, start }: { title: string; color: string;
         {items.map(([name, sub, thumb], i) => (
           <li key={name} className="flex items-center">
             <span className="grid size-[30px] shrink-0 place-items-center rounded-full text-[15px] font-bold text-white" style={{ background: color }}>{start + i}</span>
-            <span className="relative ml-1.5 h-[42px] w-[54px] shrink-0 overflow-hidden rounded-lg border border-[#e3e8eb] bg-white">
+            <span className="relative ml-1.5 h-[42px] w-[54px] shrink-0">
               {thumb.endsWith('.webp') ? (
-                <Image src={src(thumb)} alt="" fill unoptimized className="object-contain p-[2px]" />
+                <Image src={src(thumb)} alt="" width={48} height={36} unoptimized className="absolute top-0.5 left-0.5 h-9 w-12 object-contain mix-blend-multiply" />
               ) : (
                 <Image src={src(thumb)} alt="" width={38} height={38} className="absolute top-px left-[7px] size-[38px]" />
               )}
@@ -245,12 +246,12 @@ export function PlanSlide() {
   return (
     <div className="relative isolate">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute top-[-128%] left-[60.5%] h-[179%] w-[96.3%]" style={{ background: 'radial-gradient(closest-side, rgba(205,238,242,0.75), rgba(255,255,255,0))' }} />
+        <div className="absolute top-[-128%] left-[60.5%] h-[179%] w-[96.3%] lg:top-[-670px] lg:left-[691px] lg:h-[900px] lg:w-[1100px]" style={{ background: 'radial-gradient(closest-side, rgba(205,238,242,0.75), rgba(255,255,255,0))' }} />
       </div>
-      <div className="grid grid-cols-1 items-start gap-x-[29px] gap-y-8 lg:grid-cols-[627fr_485fr]">
-        <div>
+      <div className="grid grid-cols-1 items-start gap-x-[29px] gap-y-8 lg:grid-cols-[628px_485px]">
+        <div className="lg:pl-px">
           <Wide minWidth={560}>
-            <div className="rounded-2xl shadow-[0_8px_12px_rgba(13,51,64,0.07)]">
+            <div>
             <Image
               src={src('plan.svg')}
               alt="사무실 평면도 예시: 회의실에 1 환풍기, 오픈 오피스 가운데 2 전열교환기와 창가 3 산소발생기, 라운지에 4 공기청정기, 구역마다 벽에 5 공기질 측정기, 입구 쪽 벽에 6 게이트웨이"
@@ -266,7 +267,7 @@ export function PlanSlide() {
             <Devices title="제어" color={TEAL} items={CONTROL} start={1} />
             <div>
               <Devices title="측정 · 연결" color={INK} items={SENSE} start={5} />
-              <div className="mt-5 rounded-xl bg-[#f2f6f7] px-4 pt-3.5 pb-3.5">
+              <div className="mt-5 rounded-xl bg-[#f2f6f7] px-4 pt-3.5 pb-3.5 lg:mt-[26px] lg:h-[150px]">
                 <p className="text-[13px] font-bold" style={{ color: TEAL }}>자동화 예시</p>
                 <dl className="mt-[9px] grid grid-cols-[90px_22px_1fr] gap-y-1.5 text-[13px] leading-[19px] font-bold">
                   {RULES.map(([k, v, off]) => (
@@ -302,7 +303,7 @@ const ZONES2 = [
 function Zone({ name, bg, alert }: { name: string; bg: string; alert?: boolean }) {
   return (
     <li className="relative rounded-[3px] px-[7px] pt-[7px]" style={{ background: bg }}>
-      <span className="text-[11px] font-bold" style={{ color: alert ? '#d9534f' : INK }}>{name}</span>
+      <span className="block text-[11px] leading-4 font-bold" style={{ color: alert ? '#d9534f' : INK }}>{name}</span>
       {alert ? (
         <>
           <Image src={src('ring')} alt="" width={22} height={22} className="absolute top-[53.5%] left-[37.5%]" />
@@ -346,33 +347,33 @@ function TrendChart() {
 export function DashboardSlide() {
   return (
     <div>
-      <div className="overflow-hidden rounded-2xl border border-[#d5e3e5] bg-white">
-        <div className="flex h-11 items-center justify-between bg-[#0e1519] pr-4 pl-6 sm:pr-[41px]">
+      <div className="overflow-hidden rounded-2xl border border-[#d5e3e5] bg-white lg:h-[420px]">
+        <div className="flex h-11 items-center justify-between bg-[#0e1519] pr-4 pl-6 sm:pr-[41px] lg:pl-[23px]">
           <p className="flex items-center text-[13px] font-bold text-white">
             <Image src={src('siot-white')} alt="SIOT" width={42} height={11} className="h-[10.66px] w-auto" />
             (시옷) · 공기질 대시보드
           </p>
           <span className="rounded-[11px] bg-white/12 px-2.5 py-[3px] text-[10px] font-bold text-white">예시 화면</span>
         </div>
-        <div className="grid grid-cols-1 gap-x-[31px] gap-y-6 px-4 pt-4 pb-5 sm:px-6 lg:grid-cols-[406fr_664fr]">
+        <div className="grid grid-cols-1 gap-x-[31px] gap-y-6 px-4 pt-4 pb-5 sm:px-6 lg:grid-cols-[406px_664px] lg:pt-[15px] lg:pr-0 lg:pl-[23px]">
           <div>
             <h4 className="text-xs font-bold" style={{ color: INK }}>3F 평면 · 구역별 상태</h4>
-            <ul className="mt-3 grid aspect-[400/114] grid-cols-[144fr_244fr] gap-3">
+            <ul className="mt-3 grid aspect-[400/114] grid-cols-[144fr_244fr] gap-3 lg:mx-[3px] lg:mt-[13px]">
               {ZONES1.map((z) => <Zone key={z.name} {...z} />)}
             </ul>
-            <ul className="mt-3 grid aspect-[400/98] grid-cols-[194fr_94fr_88fr] gap-3">
+            <ul className="mt-3 grid aspect-[400/98] grid-cols-[194fr_94fr_88fr] gap-3 lg:mx-[3px]">
               {ZONES2.map((z) => <Zone key={z.name} {...z} />)}
             </ul>
-            <ul className="mt-4 flex gap-x-8 text-[10px] text-[#5a666b]">
+            <ul className="mt-4 flex gap-x-8 text-[10px] text-[#5a666b] lg:gap-x-0">
               {[['#cdebee', '좋음'], ['#7fcbd2', '보통'], ['rgba(217,83,79,0.6)', '나쁨']].map(([c, t]) => (
-                <li key={t} className="flex items-center gap-[5px]"><span className="size-3 rounded-[3px]" style={{ background: c }} />{t}</li>
+                <li key={t} className="flex items-center gap-[5px] lg:w-[70px]"><span className="size-3 rounded-[3px]" style={{ background: c }} />{t}</li>
               ))}
             </ul>
           </div>
-          <div>
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="lg:-mt-1">
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-[repeat(4,156px)]">
               {KPIS.map((m) => (
-                <li key={m.k} className="rounded-xl border border-[#d5e3e5] px-[13px] pt-[13px] pb-2.5">
+                <li key={m.k} className="rounded-xl border border-[#d5e3e5] px-[13px] pt-[13px] pb-2.5 lg:h-[92px]">
                   <span className="flex items-center gap-1.5 text-[11px] font-bold text-[#5a666b]">
                     <span className="h-4 w-1 rounded-[2px]" style={{ background: m.bar }} />
                     {m.k}
@@ -384,14 +385,14 @@ export function DashboardSlide() {
                 </li>
               ))}
             </ul>
-            <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-[420fr_228fr]">
+            <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-[420fr_228fr] lg:h-[240px] lg:grid-cols-[420px_228px]">
               <div className="overflow-hidden rounded-xl border border-[#d5e3e5]">
                 <p className="px-4 pt-[13px] text-[11px] font-bold" style={{ color: INK }}>회의실 A · CO₂ 추이</p>
                 <TrendChart />
               </div>
               <div className="rounded-xl border border-[#4f5bd5] bg-[#e6e8fb] px-4 pt-[15px] pb-5">
                 <p className="text-xs font-bold text-[#4f5bd5]">자동화 규칙</p>
-                <ul className="mt-[17px] space-y-[22px]">
+                <ul className="mt-[18px] space-y-[22px]">
                   {DASH_RULES.map((r) => (
                     <li key={r.tag} className="flex items-center gap-2.5 text-xs font-medium" style={{ color: INK }}>
                       <span className="grid h-6 w-[58px] shrink-0 place-items-center rounded-md text-[10px] font-bold text-white" style={{ background: r.bg }}>{r.tag}</span>
@@ -452,7 +453,7 @@ export function EffectSlide() {
             <div className="overflow-hidden rounded-2xl bg-[#f4f8f9]"><DayChart /></div>
           </Wide>
         </div>
-        <ul className="grid gap-[14px] lg:grid-rows-3">
+        <ul className="grid gap-[14px] lg:grid-rows-[repeat(3,128px)]">
           {EFFECTS.map((e) => (
             <li key={e.k} className="rounded-[14px] bg-white px-[21px] pt-[17px] pb-5" style={{ border: `${e.bw}px solid ${e.c}` }}>
               <p className="text-[11px] font-bold" style={{ color: e.label }}>{e.k}</p>

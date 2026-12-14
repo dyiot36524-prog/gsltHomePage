@@ -101,36 +101,39 @@ export function ChallengeSlide() {
             style={{ background: CARD }}
           >
             <span
-              className="text-[28px] leading-tight font-bold tabular-nums"
+              className="text-[28px] leading-[34px] font-bold tabular-nums"
               style={{ color: CYAN }}
             >
               {String(i + 1).padStart(2, "0")}
             </span>
             <h4
-              className="text-[17px] font-bold break-keep"
+              className="text-[17px] leading-[20px] font-bold break-keep"
               style={{ color: INK }}
             >
               {c.title}
             </h4>
             <p
-              className="text-[13px] leading-[1.55] break-keep"
+              className="text-[13px] leading-[1.55] break-keep lg:break-normal"
               style={{ color: BODY }}
             >
               {c.desc}
             </p>
             <span aria-hidden="true" className="flex-1" />
             <span aria-hidden="true" className="h-px bg-[#dde5e8]" />
-            <p className="text-xs font-bold" style={{ color: MUTED }}>
+            <p
+              className="text-xs leading-[14px] font-bold"
+              style={{ color: MUTED }}
+            >
               해결
             </p>
             <p
-              className="text-[14.5px] leading-[1.5] font-bold break-keep"
+              className="text-[14.5px] leading-[1.5] font-bold break-keep lg:break-normal"
               style={{ color: TEAL }}
             >
               {c.fix}
             </p>
             <span
-              className="self-start rounded-full border bg-white px-2.5 py-1 text-[11.5px] font-bold"
+              className="self-start rounded-full border bg-white px-2.5 py-1 text-[11.5px] leading-[14px] font-bold"
               style={{ color: TEAL, borderColor: TEAL }}
             >
               {c.chip}
@@ -282,12 +285,12 @@ function LineLabel({
   );
 }
 
-/** 구성도 — full이면 아래 단말 묶음까지(데스크톱), 아니면 버스 선까지(휴대폰은 단말을 HTML 목록으로) */
+/** 구성도 — full이면 아래 단말 묶음까지(데스크톱: 본문 x 29~1171을 1:1로, 양 끝 묶음은 장표처럼 본문 밖으로 28px 나감), 아니면 버스 선까지(휴대폰은 단말을 HTML 목록으로) */
 function SystemDiagram({ full }: { full?: boolean }) {
   return (
     <svg
-      viewBox={`-10 -58 1220 ${full ? 630 : 462}`}
-      className="block h-auto w-full"
+      viewBox={full ? "29 -58 1142 630" : "-10 -58 1220 462"}
+      className="block h-auto w-full overflow-visible"
       role="img"
       aria-label={SYSTEM_LABEL}
     >
@@ -301,23 +304,23 @@ function SystemDiagram({ full }: { full?: boolean }) {
         x={766.55}
         y={-51.7}
         width={157}
-        height={82.06}
+        height={85.4}
         fill="none"
         stroke="#b4d5da"
         strokeDasharray="4 3"
       />
-      <Txt x={778.05} cy={-36.05} s={12.3} c={INK}>
+      <Txt x={779.05} cy={-35.05} s={12.3} c={INK}>
         결제 · 알림 연동
       </Txt>
       {[
-        "PG 결제 · 카카오 알림톡 ·",
-        "보호자 회원정보를",
-        "시옷 플랫폼과 연동",
+        "PG 결제 · 카카오 알림톡 · 보",
+        "호자 회원정보를 시옷 플랫폼과",
+        "연동",
       ].map((t, i) => (
         <Txt
           key={t}
-          x={778.05}
-          cy={-17.1 + i * 14.79}
+          x={779.05}
+          cy={-15.4 + i * 14.79}
           s={10.2}
           c={BODY}
           w={400}
@@ -346,7 +349,7 @@ function SystemDiagram({ full }: { full?: boolean }) {
           CLOUD
         </Txt>
       </g>
-      <LineLabel cx={606} cy={161} w={56} s={9.5}>
+      <LineLabel cx={613.5} cy={160} w={65} s={9.5}>
         VPN · MQTT
       </LineLabel>
       {/* 보호자 앱 · 현장 태블릿 · 통합관제 */}
@@ -354,7 +357,17 @@ function SystemDiagram({ full }: { full?: boolean }) {
       <Txt x={166.18} cy={264.5} s={11.5} c={INK} a="middle">
         보호자 앱
       </Txt>
-      <Pic n="cap-tablet.webp" x={258.68} y={133.33} w={133.65} h={89.56} />
+      <Pic n="cap-tablet.webp" x={259.68} y={134.33} w={131.65} h={87.56} />
+      <rect
+        x={256.18}
+        y={130.83}
+        width={138.65}
+        height={94.56}
+        rx={6}
+        fill="none"
+        stroke="#000"
+        strokeWidth={7}
+      />
       <Txt x={325.5} cy={253.86} s={11.5} c={INK} a="middle">
         현장 태블릿
       </Txt>
@@ -370,17 +383,17 @@ function SystemDiagram({ full }: { full?: boolean }) {
       </Txt>
       {/* 매장 로컬 서버 · 게이트웨이 */}
       <Pic n="local-server" x={452} y={172} w={96} h={84} />
-      <Txt x={500} y={262} s={12.8} c={TEAL} a="middle">
+      <Txt x={500} cy={269.5} s={12.8} c={TEAL} a="middle">
         매장 로컬 서버
       </Txt>
-      <Txt x={500} y={286.5} s={9.5} c={BODY} w={400} a="middle">
+      <Txt x={500} cy={288.5} s={9.5} c={BODY} w={400} a="middle">
         출입 판정 · 회원 DB · 단말 연동
       </Txt>
-      <Pic n="gateway.webp" x={666.5} y={172} w={108} />
-      <Txt x={720.5} cy={292.4} s={12.8} c={TEAL} a="middle">
+      <Pic n="gateway.webp" x={666} y={172} w={108} />
+      <Txt x={720} cy={292.5} s={12.8} c={TEAL} a="middle">
         시옷 IoT 게이트웨이
       </Txt>
-      <Txt x={720.5} y={304.8} s={9.5} c={BODY} w={400} a="middle">
+      <Txt x={720} cy={310.5} s={9.5} c={BODY} w={400} a="middle">
         조명 · 냉난방 · 센서 연동
       </Txt>
       {/* 입장 현황판 */}
@@ -394,21 +407,21 @@ function SystemDiagram({ full }: { full?: boolean }) {
         stroke="#4a5459"
         strokeWidth={3}
       />
-      <Txt x={823} y={128} s={7} c="#7fd3da">
+      <Txt x={823} cy={132} s={7} c="#7fd3da">
         KIDS PASS · 입장 현황
       </Txt>
-      <Txt x={823} y={141.1} s={15} c="#fff">
+      <Txt x={823} cy={148} s={15} c="#fff">
         재실 38 / 60
       </Txt>
-      <Txt x={823} y={165.8} s={7.5} c="#b8c4c9" w={400}>
+      <Txt x={823} cy={164.5} s={7.5} c="#b8c4c9" w={400}>
         대기 3팀 · 종료 임박 5명
       </Txt>
-      <rect x={823} y={179.7} width={100} height={4} rx={2} fill="#2a353b" />
-      <rect x={823} y={179.7} width={63} height={4} rx={2} fill={CYAN} />
-      <Txt x={870} y={199} s={12.8} c={INK} a="middle">
+      <rect x={823} y={172} width={100} height={4} rx={2} fill="#2a353b" />
+      <rect x={823} y={172} width={63} height={4} rx={2} fill={CYAN} />
+      <Txt x={870} cy={206.5} s={12.8} c={INK} a="middle">
         입장 현황판
       </Txt>
-      <Txt x={870} y={223.5} s={9.5} c={BODY} w={400} a="middle">
+      <Txt x={870} cy={225.5} s={9.5} c={BODY} w={400} a="middle">
         재실 · 대기 · 종료 임박 표시
       </Txt>
       {/* 관리자 웹 */}
@@ -416,10 +429,10 @@ function SystemDiagram({ full }: { full?: boolean }) {
       <Txt x={1093.5} cy={302.5} s={11.5} c={INK} a="middle">
         관리자 웹 (PC)
       </Txt>
-      <LineLabel cx={319} cy={371} w={92} s={10.2}>
+      <LineLabel cx={318.5} cy={370} w={91} s={10.2}>
         LAN · PoE (유선)
       </LineLabel>
-      <LineLabel cx={900.5} cy={371} w={163} s={10.2}>
+      <LineLabel cx={900.5} cy={370} w={159} s={10.2}>
         시옷 무선통신 · Zigbee / RS-485
       </LineLabel>
       {full
@@ -429,25 +442,25 @@ function SystemDiagram({ full }: { full?: boolean }) {
               (g.w - (84 * g.items.length + 8 * (g.items.length - 1))) / 2;
             return (
               <g key={g.title}>
-                <rect x={g.x} y={402} width={g.w} height={35.8} fill={TEAL} />
-                <Txt x={g.x + g.w / 2} cy={419.9} s={12.3} c="#fff" a="middle">
+                <rect x={g.x} y={402} width={g.w} height={33} fill={TEAL} />
+                <Txt x={g.x + g.w / 2} cy={418.5} s={12.3} c="#fff" a="middle">
                   {g.title}
                 </Txt>
                 {g.items.map((d, i) => {
                   const x = start + i * 92;
-                  const top = 449.8 + 80 + (d.sub ? 3 : 6);
+                  const top = 447 + 80 + (d.sub ? 3 : 6);
                   return (
                     <g key={d.label}>
                       <Pic
                         n={d.n}
                         x={x + d.box[0]}
-                        y={449.8 + d.box[1]}
+                        y={447 + d.box[1]}
                         w={d.box[2]}
                         h={d.box[3]}
                       />
                       <Txt
                         x={x + 42}
-                        y={top}
+                        cy={top + 6}
                         s={10.2}
                         c={INK}
                         w={500}
@@ -458,7 +471,7 @@ function SystemDiagram({ full }: { full?: boolean }) {
                       {d.sub ? (
                         <Txt
                           x={x + 42}
-                          y={top + 17.8}
+                          cy={top + 20.5}
                           s={9}
                           c={BODY}
                           w={400}
@@ -664,9 +677,9 @@ export function DataFlowSlide() {
   return (
     <div>
       <div className="lg:flex lg:items-start">
-        <div className="lg:flex-[622_1_0%]">
-          <div className="rounded-2xl border-[1.2px] border-dashed border-[#93a1a7] p-3 lg:flex lg:pt-[11px] lg:pr-4 lg:pb-3 lg:pl-[13px]">
-            <div className="lg:flex-[250_1_0%]">
+        <div className="lg:-ml-[14px] lg:w-[622px] lg:shrink-0">
+          <div className="rounded-2xl border-[1.2px] border-dashed border-[#93a1a7] p-3 lg:flex lg:h-[398px] lg:pt-[10.8px] lg:pr-[15.8px] lg:pb-0 lg:pl-[12.8px]">
+            <div className="lg:w-[250px] lg:shrink-0">
               <p
                 className="flex h-[34px] items-center justify-center text-sm font-bold text-white"
                 style={{ background: TEAL }}
@@ -677,34 +690,34 @@ export function DataFlowSlide() {
                 {TERMINALS.map((t) => (
                   <li
                     key={t.name}
-                    className="flex h-[100px] items-center gap-2 pr-2"
+                    className="flex h-[100px] items-center gap-[3px] pr-2"
                     style={{ background: CARD }}
                   >
-                    <span className="flex w-[72px] shrink-0 justify-center">
+                    <span className="flex w-20 shrink-0 justify-center">
                       <Image
                         src={src(t.n)}
                         alt=""
                         width={Math.round(t.w * 2)}
                         height={180}
                         unoptimized
-                        className="h-[90px] w-auto"
+                        className="h-[90px] w-auto mix-blend-multiply"
                       />
                     </span>
-                    <span className="min-w-0 leading-snug">
+                    <span className="min-w-0 lg:mt-4 lg:self-start">
                       <span
-                        className="block text-sm font-bold break-keep"
+                        className="block text-sm leading-[17px] font-bold break-keep"
                         style={{ color: INK }}
                       >
                         {t.name}
                       </span>
                       <span
-                        className="mt-1 block text-[11.5px] font-bold"
+                        className="mt-[7px] block text-[11.5px] leading-[14px] font-bold"
                         style={{ color: TEAL }}
                       >
                         {t.role}
                       </span>
                       <span
-                        className="mt-0.5 block text-[11.5px] break-keep"
+                        className="mt-1.5 block text-[11.5px] leading-[14px] break-keep"
                         style={{ color: BODY }}
                       >
                         {t.how}
@@ -722,43 +735,49 @@ export function DataFlowSlide() {
                 <Seg key={y} x={0} y={y} w={26} />
               ))}
               <Seg x={25} y={83} h={218} />
-              <Seg x={26} y={123} w={37} />
-              <Head x={63} y={120} />
+              <Seg x={26} y={124} w={37} />
+              <Head x={63} y={121} />
               <span
-                className="absolute top-[107px] left-[33px] text-[9.5px] font-bold"
+                className="absolute top-[108px] left-[33px] text-[9.5px] leading-[11px] font-bold"
                 style={{ color: MUTED }}
               >
                 LAN
               </span>
             </div>
-            <div className="mt-4 lg:mt-0 lg:flex-[270_1_0%]">
+            <div className="mt-4 lg:mt-0 lg:w-[270px] lg:shrink-0">
               <section
                 className="relative flex min-h-[248px] flex-col gap-1.5 rounded-xl border-2 bg-white p-4"
                 style={{ borderColor: TEAL }}
               >
-                <h4 className="text-[15px] font-bold" style={{ color: TEAL }}>
+                <h4
+                  className="text-[15px] leading-[18px] font-bold"
+                  style={{ color: TEAL }}
+                >
                   ② 매장 로컬 서버
                 </h4>
-                <p className="text-[11px]" style={{ color: MUTED }}>
+                <p className="text-[11px] leading-[13px]" style={{ color: MUTED }}>
                   Edge Server · 매장 안에 설치
                 </p>
-                <span aria-hidden="true" className="my-0.5 h-px bg-[#dde5e8]" />
-                <Dots items={SERVER} className="space-y-1.5 text-[11.5px]" />
+                <span aria-hidden="true" className="h-px bg-[#dde5e8]" />
+                <Dots
+                  items={SERVER}
+                  className="space-y-1.5 text-[11.5px] leading-[14px]"
+                />
                 <Image
                   src={src("icon-server")}
                   alt=""
                   width={22}
                   height={22}
-                  className="absolute top-3.5 right-[18px]"
+                  className="absolute top-3.5 right-3.5"
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute top-[147px] left-full hidden lg:block"
+                  className="absolute top-[147px] left-[calc(100%+2px)] hidden lg:block"
                 >
                   <Seg x={0} y={0} w={52} />
                   <Head x={52} y={-3} />
                   <span
-                    className="absolute -top-4 left-2.5 text-[9.5px] font-bold"
+                    className="absolute -top-4 left-2.5 text-[9.5px] leading-[11px] font-bold"
                     style={{ color: MUTED }}
                   >
                     VPN
@@ -775,7 +794,7 @@ export function DataFlowSlide() {
                 style={{ borderColor: CYAN }}
               >
                 <h4
-                  className="flex items-center gap-[3px] text-sm font-bold whitespace-nowrap"
+                  className="flex items-center gap-[3px] text-sm leading-[17px] font-bold whitespace-nowrap"
                   style={{ color: TEAL }}
                 >
                   ③
@@ -788,17 +807,23 @@ export function DataFlowSlide() {
                   />
                   (시옷) 게이트웨이
                 </h4>
-                <p className="text-[11.5px] break-keep" style={{ color: BODY }}>
+                <p
+                  className="text-[11.5px] leading-[14px] break-keep"
+                  style={{ color: BODY }}
+                >
                   조명 · 냉난방 · 도어락 · CCTV 연동
                 </p>
-                <p className="text-[11.5px] break-keep" style={{ color: BODY }}>
+                <p
+                  className="text-[11.5px] leading-[14px] break-keep"
+                  style={{ color: BODY }}
+                >
                   Zigbee · RS-485 · Modbus · MQTT
                 </p>
               </section>
             </div>
           </div>
           <p
-            className="mt-1.5 text-[11.5px] font-bold lg:pl-3.5"
+            className="mt-1.5 text-[11.5px] leading-[14px] font-bold lg:pl-3.5"
             style={{ color: MUTED }}
           >
             키즈카페 매장: 현장 내부망
@@ -842,12 +867,12 @@ export function DataFlowSlide() {
             </p>
           </div>
           <div aria-hidden="true" className="hidden lg:block">
-            <Seg x={203} y={160} w={25} />
+            <Seg x={203} y={161} w={25} />
             <Seg x={227} y={73} h={246} />
             {OUTPUTS.map((o, i) => (
               <span key={o.title}>
-                <Seg x={228} y={72 + i * 122} w={17} color={o.color} />
-                <Head x={245} y={69 + i * 122} n={o.arrow} />
+                <Seg x={228} y={73 + i * 122} w={17} color={o.color} />
+                <Head x={245} y={70 + i * 122} n={o.arrow} />
               </span>
             ))}
           </div>
@@ -860,7 +885,7 @@ export function DataFlowSlide() {
               style={{ borderColor: o.color }}
             >
               <h4
-                className="text-sm font-bold break-keep"
+                className="text-sm leading-[17px] font-bold break-keep"
                 style={{ color: o.color }}
               >
                 {o.title}
@@ -868,7 +893,7 @@ export function DataFlowSlide() {
               {o.lines.map((l) => (
                 <p
                   key={l}
-                  className="text-[11.5px] break-keep"
+                  className="text-[11.5px] leading-[14px] break-keep"
                   style={{ color: BODY }}
                 >
                   {l}
@@ -878,7 +903,7 @@ export function DataFlowSlide() {
           ))}
         </ul>
       </div>
-      <Banner className="mt-[22px] lg:mt-[18px]">
+      <Banner className="mt-[22px] lg:mt-4">
         단말 → 로컬 서버 → 시옷: 인터넷이 끊겨도 매장 출입은 멈추지 않습니다
       </Banner>
     </div>
@@ -925,29 +950,29 @@ const SPEC = [
 export function LocalServerSlide() {
   return (
     <div>
-      <div className="grid gap-[14px] lg:grid-cols-[766fr_375fr]">
+      <div className="grid gap-[14px] lg:grid-cols-[766px_375px] lg:gap-x-px">
         <ol className="grid gap-[14px] sm:grid-cols-2">
           {REASONS.map((r, i) => (
             <li
               key={r.title}
-              className="flex gap-4 rounded-xl p-5 lg:min-h-[124px]"
+              className="flex gap-4 rounded-xl p-5 lg:h-[124px]"
               style={{ background: CARD }}
             >
               <span
-                className="text-2xl leading-tight font-bold tabular-nums"
+                className="text-2xl leading-[29px] font-bold tabular-nums"
                 style={{ color: CYAN }}
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="min-w-0 flex-1">
                 <h4
-                  className="text-base font-bold break-keep"
+                  className="text-base leading-[19px] font-bold break-keep"
                   style={{ color: INK }}
                 >
                   {r.title}
                 </h4>
                 <p
-                  className="mt-1.5 text-[12.5px] leading-[1.55] break-keep"
+                  className="mt-1.5 text-[12.5px] leading-[1.55] break-keep lg:break-normal"
                   style={{ color: BODY }}
                 >
                   {r.desc}
@@ -961,14 +986,14 @@ export function LocalServerSlide() {
           style={{ borderColor: CYAN }}
         >
           <h4
-            className="flex items-center gap-2.5 text-[17px] font-bold"
+            className="flex items-center gap-2.5 text-[17px] leading-[20px] font-bold"
             style={{ color: TEAL }}
           >
             <Image src={src("icon-server")} alt="" width={24} height={24} />
             로컬 서버 권장 구성 (안)
           </h4>
           <span aria-hidden="true" className="h-px bg-[#c3dfe2]" />
-          <dl className="space-y-3 text-[12.5px]">
+          <dl className="space-y-3 text-[12.5px] leading-[15px]">
             {SPEC.map(([k, v]) => (
               <div key={k} className="flex gap-3">
                 <dt className="w-14 shrink-0 font-bold" style={{ color: TEAL }}>
@@ -984,7 +1009,7 @@ export function LocalServerSlide() {
             ))}
           </dl>
           <p
-            className="mt-auto pt-3 text-[11px] break-keep"
+            className="mt-auto pt-3 text-[11px] leading-[13px] break-keep"
             style={{ color: MUTED }}
           >
             ※ 사양은 매장 규모 · 단말 수 · 영상 보관 기간에 따라 협의
@@ -1081,32 +1106,38 @@ export function RouteSlide() {
               className="relative flex flex-col gap-2.5 rounded-xl p-[18px] lg:min-h-[400px]"
               style={{ background: CARD }}
             >
-              <p className="text-xs font-bold" style={{ color: CYAN }}>
+              <p
+                className="text-xs leading-[14px] font-bold"
+                style={{ color: CYAN }}
+              >
                 STEP {i + 1}
               </p>
-              <h4 className="text-lg font-bold" style={{ color: INK }}>
+              <h4
+                className="text-lg leading-[22px] font-bold"
+                style={{ color: INK }}
+              >
                 {s.title}
               </h4>
               <span
-                className="self-start rounded-full border bg-white px-2.5 py-1 text-[11.5px] font-bold whitespace-nowrap"
+                className="self-start rounded-full border bg-white px-2.5 py-1 text-[11.5px] leading-[14px] font-bold whitespace-nowrap"
                 style={{ color: s.color, borderColor: s.color }}
               >
                 {s.chip}
               </span>
-              <span className="flex h-[120px] items-center justify-center overflow-hidden rounded-lg bg-white">
+              <span className="flex h-[120px] items-center justify-center">
                 <Image
                   src={src(n)}
                   alt={alt}
                   width={w}
                   height={h}
                   unoptimized={n.endsWith(".webp")}
-                  className="max-w-full object-contain"
+                  className="max-w-full object-contain mix-blend-multiply"
                   style={{ height: h }}
                 />
               </span>
               <Dots
                 items={s.items}
-                className="space-y-2.5 text-[12.5px] leading-[1.5]"
+                className="space-y-2.5 text-[12.5px] leading-[1.5] lg:[&>li]:break-normal"
               />
               {i < STEPS.length - 1 ? (
                 <span
@@ -1136,16 +1167,16 @@ function AppPhone({ label, children }: { label: string; children: ReactNode }) {
   return (
     <svg
       viewBox="-1.6 0 193.2 392"
-      className="block h-auto w-full max-w-[190px] justify-self-center"
+      className="block h-auto w-full max-w-[190px] justify-self-center lg:w-[193.2px] lg:max-w-none"
       role="img"
       aria-label={label}
     >
       <rect width={190} height={392} rx={30} fill={INK} />
       <rect x={7} y={7} width={176} height={378} rx={24} fill="#fff" />
-      <Txt x={21} y={23} s={9.5} c={INK}>
+      <Txt x={21} cy={28.5} s={9.5} c={INK}>
         9:41
       </Txt>
-      <Txt x={169} y={23} s={8.5} c={MUTED} a="end">
+      <Txt x={169} cy={28} s={8.5} c={MUTED} a="end">
         KIDS CAFE
       </Txt>
       {children}
@@ -1184,143 +1215,87 @@ export function AppSlide() {
       <div className="grid gap-x-8 gap-y-6 lg:grid-cols-[420fr_690fr]">
         <div className="min-w-0">
           <Wide minWidth={420}>
-            <div className="grid grid-cols-2 items-center gap-4 rounded-xl bg-[#eaf6f7] px-3 py-1 lg:h-[400px]">
+            <div className="grid grid-cols-2 items-center gap-4 px-3 py-1 lg:h-[400px] lg:grid-cols-[193.2px_193.2px] lg:gap-[12.8px] lg:px-[15.4px]">
               <AppPhone label="입장 QR 화면 예시: 민준 · 서윤 2시간권의 1회용 입장 QR(유효시간 04:59), A08 · S535 단말에 대 주세요, 얼굴로 입장하기(선택) 버튼">
-                <Txt x={21} y={46.8} s={15} c={INK}>
+                <Txt x={21} cy={53} s={15} c={INK}>
                   입장 QR
                 </Txt>
-                <Txt x={21} y={78.5} s={10} c={BODY} w={400}>
+                <Txt x={21} cy={78} s={10} c={BODY} w={400}>
                   민준 · 서윤 (자녀 2명) · 2시간권
                 </Txt>
-                <rect
-                  x={21}
-                  y={103}
-                  width={148}
-                  height={163.8}
-                  rx={12}
-                  fill={CARD}
-                />
-                <Pic n="qr" x={36} y={115} w={118} />
-                <Txt x={95} y={241} s={9.5} c={BODY} w={400} a="middle">
+                <rect x={21} y={94} width={148} height={161} rx={12} fill={CARD} />
+                <Pic n="qr" x={36} y={106} w={118} />
+                <Txt x={95} cy={237.5} s={9.5} c={BODY} w={400} a="middle">
                   A08 · S535 단말에 대 주세요
                 </Txt>
-                <Txt x={95} y={276.8} s={10} c={TEAL} a="middle">
+                <Txt x={95} cy={271} s={10} c={TEAL} a="middle">
                   유효시간 04:59 · 1회용 QR
                 </Txt>
                 <rect
                   x={21.6}
-                  y={301.9}
+                  y={287.6}
                   width={146.8}
-                  height={32}
+                  height={32.2}
                   rx={9.4}
                   fill="none"
                   stroke={TEAL}
                   strokeWidth={1.2}
                 />
-                <Txt x={95} cy={317.9} s={10.5} c={TEAL} a="middle">
+                <Txt x={95} cy={303.7} s={10.5} c={TEAL} a="middle">
                   얼굴로 입장하기 (선택)
                 </Txt>
               </AppPhone>
               <AppPhone label="이용 현황 화면 예시: 민준(6세) 이용 중, 입장 14:02, 남은 시간 1시간 12분, 30분 연장 결제 버튼, 입장 알림과 퇴장 안내">
-                <Txt x={21} y={46.8} s={15} c={INK}>
+                <Txt x={21} cy={53} s={15} c={INK}>
                   이용 현황
                 </Txt>
-                <rect
-                  x={21}
-                  y={78.5}
-                  width={148}
-                  height={98.2}
-                  rx={12}
-                  fill={CARD}
-                />
-                <Txt x={33} cy={100.75} s={12} c={INK}>
+                <rect x={21} y={72} width={148} height={90} rx={12} fill={CARD} />
+                <Txt x={33} cy={93} s={12} c={INK}>
                   민준 (6세)
                 </Txt>
-                <rect
-                  x={110}
-                  y={90.5}
-                  width={47}
-                  height={20.5}
-                  rx={10.25}
-                  fill="#cdebee"
-                />
-                <Txt x={133.5} cy={100.75} s={10} c={TEAL} a="middle">
+                <rect x={111} y={84} width={46} height={18} rx={9} fill="#cdebee" />
+                <Txt x={134} cy={93} s={10} c={TEAL} a="middle">
                   이용 중
                 </Txt>
-                <Txt x={33} y={117} s={9.5} c={BODY} w={400}>
+                <Txt x={33} cy={113.5} s={9.5} c={BODY} w={400}>
                   입장 14:02 · 입장 게이트(A08)
                 </Txt>
-                <rect
-                  x={33}
-                  y={136.8}
-                  width={124}
-                  height={6}
-                  rx={3}
-                  fill="#dde5e8"
-                />
-                <rect
-                  x={33}
-                  y={136.8}
-                  width={88}
-                  height={6}
-                  rx={3}
-                  fill={CYAN}
-                />
-                <Txt x={33} cy={156.75} s={9.5} c={BODY} w={400}>
+                <rect x={33} y={125} width={124} height={6} rx={3} fill="#dde5e8" />
+                <rect x={33} y={125} width={88} height={6} rx={3} fill={CYAN} />
+                <Txt x={33} cy={143.5} s={9.5} c={BODY} w={400}>
                   남은 시간
                 </Txt>
-                <Txt x={157} cy={156.75} s={11} c={TEAL} a="end">
+                <Txt x={157} cy={143.5} s={11} c={TEAL} a="end">
                   1시간 12분
                 </Txt>
-                <rect
-                  x={21}
-                  y={186.7}
-                  width={148}
-                  height={35.9}
-                  rx={10}
-                  fill={TEAL}
-                />
-                <Txt x={95} cy={204.65} s={11} c="#fff" a="middle">
+                <rect x={21} y={172} width={148} height={33} rx={10} fill={TEAL} />
+                <Txt x={95} cy={188.5} s={11} c="#fff" a="middle">
                   30분 연장 결제
                 </Txt>
-                <rect
-                  x={21}
-                  y={232.6}
-                  width={148}
-                  height={65}
-                  rx={10}
-                  fill="#eef0fb"
-                />
-                <Txt x={31} y={242.6} s={9} c={BLUE}>
+                <rect x={21} y={215} width={148} height={58} rx={10} fill="#eef0fb" />
+                <Txt x={31} cy={230.5} s={9} c={BLUE}>
                   알림 · 14:02
                 </Txt>
-                <Txt x={31} y={258.6} s={10} c={INK} w={400}>
-                  민준이가 키즈카페에
+                <Txt x={31} cy={245} s={10} c={INK} w={400}>
+                  민준이가 키즈카페에 입장했어
                 </Txt>
-                <Txt x={31} y={273.1} s={10} c={INK} w={400}>
-                  입장했어요.
+                <Txt x={31} cy={257} s={10} c={INK} w={400}>
+                  요.
                 </Txt>
-                <rect
-                  x={21}
-                  y={307.6}
-                  width={148}
-                  height={65}
-                  rx={10}
-                  fill={CARD}
-                />
-                <Txt x={31} y={317.6} s={9} c={RED}>
+                <rect x={21} y={283} width={148} height={58} rx={10} fill={CARD} />
+                <Txt x={31} cy={298.5} s={9} c={RED}>
                   퇴장 안내
                 </Txt>
-                <Txt x={31} y={333.6} s={10} c={INK} w={400}>
+                <Txt x={31} cy={313} s={10} c={INK} w={400}>
                   퇴장은 등록된 보호자 인증 후
                 </Txt>
-                <Txt x={31} y={348.1} s={10} c={INK} w={400}>
+                <Txt x={31} cy={325} s={10} c={INK} w={400}>
                   열립니다.
                 </Txt>
               </AppPhone>
             </div>
           </Wide>
-          <p className="mt-1 text-[10px]" style={{ color: MUTED }}>
+          <p className="mt-1 text-[10px] leading-[12px]" style={{ color: MUTED }}>
             ※ 예시 화면: 실제 화면은 요구사항 협의 후 설계
           </p>
         </div>
@@ -1353,7 +1328,7 @@ export function AppSlide() {
           ))}
         </ol>
       </div>
-      <Banner className="mt-[18px]">
+      <Banner className="mt-[18px] lg:mt-1.5">
         얼굴 등록은 선택: 동의하지 않은 보호자도 QR로 똑같이 이용합니다
       </Banner>
     </div>
@@ -1418,21 +1393,23 @@ function AdminMock() {
             alt=""
             width={9}
             height={9}
-            className="absolute top-2"
-            style={{ left: 10 + i * 14 }}
+            className="absolute top-[9px]"
+            style={{ left: 11 + i * 14 }}
           />
         ))}
         <span
-          className="absolute top-1 left-[68px] rounded-full bg-white px-3 py-[3px] text-[9.5px]"
+          className="absolute top-[5px] left-[69px] rounded-full bg-white px-3 py-[3px] text-[9.5px] leading-[11px]"
           style={{ color: MUTED }}
         >
           키즈카페 관리자 · admin
         </span>
       </div>
-      <div className="flex lg:h-[370px]">
+      <div className="flex lg:h-[369px]">
         <div className="w-[132px] shrink-0 bg-[#0e1519] px-2.5 py-3.5">
-          <p className="text-[11px] font-bold text-white">KIDS CAFE</p>
-          <ul className="mt-4 space-y-1 text-[10.5px]">
+          <p className="text-[11px] leading-[13px] font-bold text-white">
+            KIDS CAFE
+          </p>
+          <ul className="mt-4 space-y-1 text-[10.5px] leading-[13px]">
             {MENU.map((m, i) => (
               <li
                 key={m}
@@ -1446,11 +1423,11 @@ function AdminMock() {
         </div>
         <div className="min-w-0 flex-1 space-y-3 p-4">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-sm font-bold" style={{ color: INK }}>
+            <p className="text-sm leading-[17px] font-bold" style={{ color: INK }}>
               대시보드
             </p>
             <span
-              className="rounded-md px-2.5 py-[5px] text-[9.5px] font-bold text-white"
+              className="rounded-md px-2.5 py-[5px] text-[9.5px] leading-[11px] font-bold text-white"
               style={{ background: TEAL }}
             >
               S535 호출 · 원격 개방
@@ -1463,11 +1440,11 @@ function AdminMock() {
                 className="space-y-1 rounded-lg p-2.5"
                 style={{ background: CARD }}
               >
-                <dt className="text-[9.5px]" style={{ color: BODY }}>
+                <dt className="text-[9.5px] leading-[11px]" style={{ color: BODY }}>
                   {k}
                 </dt>
                 <dd
-                  className="text-[17px] font-bold whitespace-nowrap"
+                  className="text-[17px] leading-[20px] font-bold whitespace-nowrap"
                   style={{ color: c }}
                 >
                   {v}
@@ -1475,24 +1452,27 @@ function AdminMock() {
               </div>
             ))}
           </dl>
-          <p className="text-[11.5px] font-bold" style={{ color: INK }}>
+          <p
+            className="text-[11.5px] leading-[14px] font-bold"
+            style={{ color: INK }}
+          >
             실시간 입장 현황
           </p>
           <div className="overflow-hidden rounded-md border border-[#dde5e8]">
             <table
-              className="w-full table-fixed text-left text-[10px]"
+              className="w-full table-fixed text-left text-[10px] leading-[12px]"
               style={{ color: INK }}
             >
               <thead
                 className="font-bold"
                 style={{ background: CARD, color: BODY }}
               >
-                <tr>
+                <tr className="h-[26px]">
                   {["아이", "보호자", "입장", "남은 시간", "상태"].map(
                     (h, i) => (
                       <th
                         key={h}
-                        className={`py-[7px] font-bold ${i ? "" : "pl-2.5"} ${["w-[24%]", "w-[19%]", "w-[17%]", "w-[19%]", ""][i]}`}
+                        className={`font-bold ${i ? "" : "pl-2.5"} ${["w-[24.4%]", "w-[18.7%]", "w-[16.8%]", "w-[18.7%]", ""][i]}`}
                       >
                         {h}
                       </th>
@@ -1504,8 +1484,8 @@ function AdminMock() {
                 {KIDS.map(([kid, parent, at, left, st]) => {
                   const [label, bg, color] = PILL[st];
                   return (
-                    <tr key={kid}>
-                      <td className="py-[7px] pl-2.5">{kid}</td>
+                    <tr key={kid} className="h-8">
+                      <td className="pl-2.5">{kid}</td>
                       <td>{parent}</td>
                       <td className="tabular-nums">{at}</td>
                       <td className="tabular-nums">{left}</td>
@@ -1523,7 +1503,7 @@ function AdminMock() {
               </tbody>
             </table>
           </div>
-          <p className="text-[9px]" style={{ color: MUTED }}>
+          <p className="text-[9px] leading-[11px]" style={{ color: MUTED }}>
             ※ 예시 화면: 실제 화면은 요구사항 협의 후 설계
           </p>
         </div>
@@ -1554,13 +1534,13 @@ export function AdminSlide() {
               </span>
               <span className="min-w-0 flex-1">
                 <h4
-                  className="text-[15px] font-bold break-keep"
+                  className="text-[15px] leading-[18px] font-bold break-keep"
                   style={{ color: INK }}
                 >
                   {f.title}
                 </h4>
                 <p
-                  className="mt-[3px] text-xs break-keep"
+                  className="mt-[3px] text-xs leading-[14px] break-keep"
                   style={{ color: BODY }}
                 >
                   {f.desc}
@@ -1640,10 +1620,16 @@ export function ScopeSlide() {
               className="block h-[3px] w-7"
               style={{ background: s.color }}
             />
-            <h4 className="mt-1.5 text-base font-bold" style={{ color: INK }}>
+            <h4
+              className="mt-1.5 text-base leading-[19px] font-bold"
+              style={{ color: INK }}
+            >
               {s.title}
             </h4>
-            <Dots items={s.items} className="mt-1.5 space-y-1.5 text-xs" />
+            <Dots
+              items={s.items}
+              className="mt-1.5 space-y-1.5 text-xs leading-[14px]"
+            />
           </li>
         ))}
       </ul>
@@ -1701,14 +1687,17 @@ export function ScopeSlide() {
               ))}
             </div>
           </div>
-          <p className={`${GANTT} mt-1 text-[10px]`} style={{ color: MUTED }}>
+          <p
+            className={`${GANTT} mt-1 text-[10px] leading-[12px]`}
+            style={{ color: MUTED }}
+          >
             <span className="col-span-8 col-start-2">
               ※ 일정은 매장 규모 · 요구사항 확정 후 협의합니다
             </span>
           </p>
         </Wide>
       </div>
-      <Banner className="mt-[34px]">
+      <Banner className="mt-[34px] lg:mt-10">
         설계 · 설치 · 개발 · 운영까지 지에스엘티 한 곳에서 원스톱으로
       </Banner>
     </div>

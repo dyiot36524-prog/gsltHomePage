@@ -18,16 +18,16 @@ function NumTitle({ n, size = 21, children }: { n: number; size?: number; childr
   return (
     <div className="flex items-center gap-2.5">
       <span className="grid size-[30px] shrink-0 place-items-center rounded-full text-[15px] font-bold text-white" style={{ background: TEAL }}>{n}</span>
-      <h4 className="font-bold tracking-[-0.01em] break-keep" style={{ color: INK, fontSize: size }}>{children}</h4>
+      <h4 className="leading-[1.2] font-bold tracking-[-0.01em] break-keep" style={{ color: INK, fontSize: size }}>{children}</h4>
     </div>
   );
 }
 
-/** 옅은 청록 칩 */
+/** 옅은 청록 칩(27px) */
 function Chips({ items }: { items: string[] }) {
   return (
     <ul className="flex flex-wrap gap-2">
-      {items.map((t) => <li key={t} className="rounded-full bg-[#e3f3f6] px-[11px] py-1 text-base font-bold" style={{ color: TEAL }}>{t}</li>)}
+      {items.map((t) => <li key={t} className="rounded-full bg-[#e3f3f6] px-[11px] py-1 text-base leading-[19px] font-bold" style={{ color: TEAL }}>{t}</li>)}
     </ul>
   );
 }
@@ -57,7 +57,7 @@ function Situation({ icon, children }: { icon: string; children: ReactNode }) {
     <p className="flex min-h-9 flex-wrap items-center gap-y-1 rounded-[18px] bg-[#f2f6f7] px-[18px] py-1.5 text-[15px] break-keep" style={{ color: INK }}>
       <Image src={src(icon)} alt="" width={18} height={18} className="mr-2 shrink-0" />
       <b style={{ color: TEAL }}>상황</b>
-      <span aria-hidden="true" className="mx-[14px] h-4 w-px bg-[#c9d6da]" />
+      <span aria-hidden="true" className="mr-[13px] ml-[18px] h-4 w-px bg-[#c9d6da]" />
       <span className="min-w-0 flex-1">{children}</span>
     </p>
   );
@@ -66,10 +66,10 @@ function Situation({ icon, children }: { icon: string; children: ReactNode }) {
 /** 비교 장면 — 바닥 띠(아래 80px) 위에 결과 띠가 놓인다. gap은 그림과 결과 띠 사이(장표 기본 26px) */
 function Panel({ after, result, gap = 'mb-[26px]', children }: { after?: boolean; result: string; gap?: string; children: ReactNode }) {
   return (
-    <section className={`relative flex flex-col overflow-hidden rounded-2xl ${after ? 'bg-[#eaf5f7]' : 'bg-[#fbf2e2]'}`}>
+    <section className={`relative flex flex-col overflow-hidden rounded-2xl lg:h-[280px] ${after ? 'bg-[#eaf5f7]' : 'bg-[#fbf2e2]'}`}>
       <span aria-hidden="true" className={`absolute inset-x-0 bottom-0 h-20 border-t-[1.5px] ${after ? 'border-[#bfdce2] bg-[#d9ecef]' : 'border-[#dccbaa] bg-[#efe2c8]'}`} />
       <h4
-        className={`relative mx-[14px] mt-3 inline-flex w-fit items-center gap-[5px] rounded-full px-3 py-[5px] text-sm leading-[1.35] font-bold ${after ? 'text-white' : 'bg-[#f8edd6] text-[#9a6a12]'}`}
+        className={`relative mx-[14px] mt-3 inline-flex w-fit items-center gap-[5px] rounded-full px-3 py-[5px] text-sm leading-[17px] font-bold ${after ? 'text-white' : 'bg-[#f8edd6] text-[#9a6a12]'}`}
         style={after ? { background: TEAL } : undefined}
       >
         {after ? (
@@ -79,7 +79,7 @@ function Panel({ after, result, gap = 'mb-[26px]', children }: { after?: boolean
           </>
         ) : '자동화 없이'}
       </h4>
-      <div className={`relative mt-[7px] px-[14px] ${gap}`}>{children}</div>
+      <div className={`relative mt-[9px] px-[14px] ${gap}`}>{children}</div>
       <p
         className={`relative mx-[14px] mt-auto mb-[14px] flex min-h-10 items-center gap-2.5 rounded-[10px] px-[14px] py-2 text-[14.5px] leading-snug font-bold break-keep ${after ? 'text-white' : 'bg-[#f6e4da] text-[#b8441a]'}`}
         style={after ? { background: TEAL } : undefined}
@@ -114,18 +114,18 @@ function Steps({ steps }: { steps: Step[] }) {
         return (
           <li
             key={s.k}
-            className={`relative min-h-[66px] rounded-xl border px-[13px] pt-2.5 pb-3 ${last ? 'border-transparent' : 'border-[#e3eaec] bg-white'}`}
+            className={`relative min-h-[66px] rounded-xl border pt-[10.5px] pr-[13px] pb-3 pl-3 ${last ? 'border-transparent' : 'border-[#e3eaec] bg-white'}`}
             style={last ? { background: TEAL } : undefined}
           >
-            <div className="flex flex-wrap items-center justify-between gap-x-2 text-[11.5px]">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 text-[11.5px] leading-[14px]">
               <span className="flex items-center gap-1.5 font-bold" style={{ color: last ? '#ffffffe6' : TEAL }}>
                 <Image src={src(s.icon)} alt="" width={15} height={15} />
                 {s.k}
               </span>
               <span style={{ color: last ? '#ffffffd9' : BODY }}>{s.note}</span>
             </div>
-            <p className="mt-[3px] text-[15px] font-bold tracking-[-0.01em] break-keep" style={{ color: last ? '#fff' : INK }}>{s.title}</p>
-            {last ? null : <Image src={src('arrow-step')} alt="" width={18} height={18} className="absolute top-5 -right-[26px] hidden lg:block" />}
+            <p className="mt-[3.5px] text-[15px] leading-[18px] font-bold tracking-[-0.01em] break-keep" style={{ color: last ? '#fff' : INK }}>{s.title}</p>
+            {last ? null : <Image src={src('arrow-step')} alt="" width={18} height={18} className="absolute top-[20px] -right-[27px] hidden lg:block" />}
           </li>
         );
       })}
@@ -328,7 +328,7 @@ function PeakSlide() {
               width={630}
               height={384}
               unoptimized
-              className="block h-auto w-full rounded-md"
+              className="block h-auto w-full rounded-md object-cover lg:h-[152px]"
             />
             <Image src={src('icon-chev')} alt="" width={18} height={18} className="mt-16 hidden justify-self-center sm:block" />
             <LowUsageChart />
@@ -336,7 +336,7 @@ function PeakSlide() {
         </Panel>
       </div>
       <Steps steps={PEAK_STEPS} />
-      <Note>※ 냉방 설정온도 1°C 상향 시 전력 사용량 약 4.7% 절감 (서울신문, 2023) · 전력 그래프는 예시</Note>
+      <Note className="lg:mt-3">※ 냉방 설정온도 1°C 상향 시 전력 사용량 약 4.7% 절감 (서울신문, 2023) · 전력 그래프는 예시</Note>
     </div>
   );
 }
@@ -356,9 +356,9 @@ function ServiceCards({ items }: { items: [string, string, string][] }) {
           <span className="grid size-[49px] shrink-0 place-items-center rounded-full bg-[#e3f3f6]">
             <Image src={src(icon)} alt="" width={25} height={25} />
           </span>
-          <div className="min-w-0">
-            <h4 className="text-[21px] font-bold tracking-[-0.01em]" style={{ color: INK }}>{title}</h4>
-            <p className="text-[17px] break-keep" style={{ color: BODY }}>{desc}</p>
+          <div className="min-w-0 lg:-mt-[3px]">
+            <h4 className="text-[21px] leading-[25px] font-bold tracking-[-0.01em]" style={{ color: INK }}>{title}</h4>
+            <p className="mt-[6.5px] text-[17px] leading-[20px] break-keep" style={{ color: BODY }}>{desc}</p>
           </div>
         </li>
       ))}
@@ -389,15 +389,15 @@ function GuestServiceSlide() {
 
 const ACCESS = [
   {
-    img: 'access-tv.webp', title: '객실 TV QR', desc: 'TV 화면의 QR을 휴대폰으로 스캔', chips: ['이미 있는 TV 활용', '호텔측 연동 필수'],
+    img: 'access-tv-cut.webp', title: '객실 TV QR', desc: 'TV 화면의 QR을 휴대폰으로 스캔', chips: ['이미 있는 TV 활용', '호텔측 연동 필수'],
     alt: '객실 TV 화면 예시: 환영합니다 문구와 휴대폰 카메라로 스캔하는 QR 코드',
   },
   {
-    img: 'access-front.webp', title: '프런트 태블릿 + 문자', desc: '체크인 때 동의 받고 링크를 문자로', chips: ['QR 없이 링크 하나로'],
+    img: 'access-front-cut.webp', title: '프런트 태블릿 + 문자', desc: '체크인 때 동의 받고 링크를 문자로', chips: ['QR 없이 링크 하나로'],
     alt: '프런트 태블릿과 휴대폰 화면 예시: 체크인 때 개인정보 수집·이용 동의 후 접속 링크 문자를 보내면 휴대폰에 객실 서비스 열기 링크 도착',
   },
   {
-    img: 'access-tablet.webp', title: '객실 제어용 태블릿', desc: '객실에 태블릿 한 대 비치', chips: ['휴대폰 없이 누구나'],
+    img: 'access-tablet-cut.webp', title: '객실 제어용 태블릿', desc: '객실에 태블릿 한 대 비치', chips: ['휴대폰 없이 누구나'],
     alt: '객실 제어용 태블릿 화면 예시: 1207호 조명 · 냉난방 · TV 제어와 룸서비스 · 수건·생수 · 프런트 요청',
   },
 ];
@@ -408,25 +408,26 @@ function AccessSlide() {
       <ol className="grid gap-x-4 gap-y-8 md:grid-cols-3">
         {ACCESS.map((a, i) => (
           <li key={a.title}>
-            <Image src={src(a.img)} alt={a.alt} width={740} height={412} unoptimized className="block h-auto w-full rounded-2xl" />
+            {/* 장표의 회색 그림 칸은 뺀다 — 그림은 바탕을 지운 투명 webp */}
+            <Image src={src(a.img)} alt={a.alt} width={740} height={412} unoptimized className="block h-auto w-full" />
             <div className="mt-2.5">
               <NumTitle n={i + 1}>{a.title}</NumTitle>
             </div>
-            <p className="mt-2 text-[17px] break-keep" style={{ color: BODY }}>{a.desc}</p>
-            <div className="mt-2">
+            <p className="mt-[11px] text-[17px] leading-[20px] break-keep" style={{ color: BODY }}>{a.desc}</p>
+            <div className="mt-[11.5px]">
               <Chips items={a.chips} />
             </div>
           </li>
         ))}
       </ol>
-      <p className="mt-[26px] flex min-h-[74px] flex-wrap items-center gap-x-[19px] gap-y-2 rounded-2xl bg-[#0f1a1f] px-[30px] py-4 text-lg break-keep text-white">
+      <p className="mt-[28.5px] flex min-h-[74px] flex-wrap items-center gap-x-[19px] gap-y-2 rounded-2xl bg-[#0f1a1f] px-[30px] py-4 text-lg leading-[22px] break-keep text-white lg:py-0 lg:pr-[28px]">
         <Image src={src('icon-lock')} alt="" width={20} height={20} className="shrink-0" />
         <span className="min-w-0 flex-1">
           휴대폰 접속(1·2번)은 <b>하루 단위</b>로 관리해 이전 투숙객 접근 차단
         </span>
-        <span className="flex items-baseline gap-x-[14px] whitespace-nowrap">
-          <b className="text-[30px] tracking-[-0.01em] text-[#22b5c9]">매일 15:00</b>
-          <span className="text-[17px] text-[#ffffffcc]">세션 자동 초기화</span>
+        <span className="flex items-center gap-x-4 whitespace-nowrap">
+          <b className="text-[30px] leading-[36px] tracking-[-0.01em] text-[#22b5c9]">매일 15:00</b>
+          <span className="text-[17px] leading-[20px] text-[#ffffffcc]">세션 자동 초기화</span>
         </span>
       </p>
     </div>
@@ -458,17 +459,17 @@ function CleanFlowSlide() {
       screen="screen-housekeeping.webp"
       alt="하우스키핑 앱 화면 예시: 오늘의 청소 배정 — 507호 청소 중, 512 · 515 · 518호 대기, 503호 완료, 507호 청소 완료 버튼"
     />,
-    <p key="5min" className="flex size-[163px] flex-col items-center justify-center rounded-full border-4 border-[#1ba9b9] bg-white">
-      <b className="text-[58px] leading-none tracking-[-0.03em] text-[#0b5f68]">5분</b>
-      <b className="mt-2 text-base text-[#3f5a60]">뒤 자동 소등</b>
+    <p key="5min" className="flex size-[163px] flex-col items-center rounded-full border-4 border-[#1ba9b9] bg-white pt-[31px]">
+      <b className="-ml-1 text-[58px] leading-[70px] tracking-[-0.03em] text-[#0b5f68]">5분</b>
+      <b className="-mt-[2.5px] text-base leading-[19px] text-[#3f5a60]">뒤 자동 소등</b>
     </p>,
-    <ul key="done" className="w-full space-y-2.5 px-3">
+    <ul key="done" className="w-full space-y-2.5 px-3 lg:px-[19px]">
       {DONE.map(([t, when, fresh]) => (
-        <li key={t} className={`flex min-h-[75px] items-center gap-[13px] rounded-[10px] px-4 py-2 ${fresh ? 'bg-white shadow-[0_6px_8px_#0d334014]' : 'bg-[#f7f9fa]'}`}>
+        <li key={t} className={`flex min-h-[75px] items-center gap-[13px] rounded-[10px] px-[19px] py-2 ${fresh ? 'bg-white shadow-[0_6px_8px_#0d334014]' : 'bg-[#f7f9fa]'}`}>
           <Image src={src(fresh ? 'icon-ccheck' : 'icon-ccheck-dim')} alt="" width={20} height={20} className="shrink-0" />
           <span className="min-w-0">
-            <b className={`block text-base whitespace-nowrap ${fresh ? '' : 'text-[#6b7a80]'}`} style={fresh ? { color: INK } : undefined}>{t}</b>
-            <span className={`block text-[15px] ${fresh ? '' : 'text-[#66757e]'}`} style={fresh ? { color: BODY } : undefined}>{when}</span>
+            <b className={`block text-base leading-[19px] whitespace-nowrap ${fresh ? '' : 'text-[#6b7a80]'}`} style={fresh ? { color: INK } : undefined}>{t}</b>
+            <span className={`mt-[6.5px] block text-[15px] leading-[18px] ${fresh ? '' : 'text-[#66757e]'}`} style={fresh ? { color: BODY } : undefined}>{when}</span>
           </span>
         </li>
       ))}
@@ -476,22 +477,23 @@ function CleanFlowSlide() {
   ];
   return (
     <div>
-      <p className="inline-block rounded-full bg-[#e3f3f6] px-[14px] py-1.5 text-base font-bold break-keep" style={{ color: TEAL }}>
+      <p className="inline-block rounded-full bg-[#e3f3f6] px-[14px] py-1.5 text-base leading-[19px] font-bold break-keep" style={{ color: TEAL }}>
         방해 금지(DND) 스위치 → GSLT IoT 스위치로 교체
       </p>
-      <ol className="mt-4 grid gap-x-[54px] gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="mt-[21px] grid gap-x-[54px] gap-y-8 sm:grid-cols-2 lg:grid-cols-[repeat(4,240px)] lg:gap-x-[60.67px]">
         {CLEAN_FLOW.map((s, i) => (
           <li key={s.title}>
-            <div className="relative flex h-[274px] items-center justify-center rounded-2xl bg-[#f2f6f7]">
+            {/* 장표의 회색 그림 칸(240×274)은 빼고 자리만 둔다 */}
+            <div className="relative flex items-center justify-center py-2 lg:h-[274px] lg:py-0">
               {art[i]}
               {i < CLEAN_FLOW.length - 1 ? (
-                <Image src={src('arrow-flow')} alt="" width={34} height={16} className="absolute top-1/2 -right-[44px] hidden -translate-y-1/2 lg:block" />
+                <Image src={src('arrow-flow')} alt="" width={34} height={16} className="absolute top-1/2 -right-[47.5px] hidden -translate-y-1/2 lg:block" />
               ) : null}
             </div>
             <div className="mt-3.5">
               <NumTitle n={i + 1} size={19}>{s.title}</NumTitle>
             </div>
-            <p className="mt-2.5 text-[15px] leading-[1.65] break-keep" style={{ color: BODY }}>
+            <p className="mt-[11px] text-[15px] leading-[25px] break-keep" style={{ color: BODY }}>
               {s.lines[0]}
               <br />
               {s.lines[1]}
@@ -512,35 +514,36 @@ const RECORDS: [room: string, start: string, end: string, bar: number, took: str
   ['507호', '10:42', '11:10', 176, '28분'],
   ['509호', '11:14', '11:43', 182, '29분'],
 ];
-const REC_COLS = 'grid grid-cols-[minmax(48px,79fr)_minmax(44px,79fr)_minmax(44px,80fr)_288fr] items-center gap-x-1';
+const REC_COLS = 'grid grid-cols-[minmax(48px,79fr)_minmax(44px,79fr)_minmax(44px,80fr)_288fr] items-center gap-x-1 lg:grid-cols-[79px_79px_80px_288px] lg:gap-x-0';
 
 function CleanRecordSlide() {
   return (
     <div className="max-w-[604px]">
-      <div className="flex flex-wrap items-center gap-x-[18px] gap-y-2">
-        <h4 className="rounded-full px-4 py-[5px] text-base font-bold text-white" style={{ background: TEAL }}>청소 품질 향상</h4>
-        <p className="text-base break-keep" style={{ color: BODY }}>객실별 시작·완료 시각과 소요 시간 기록</p>
+      <div className="flex flex-wrap items-center gap-x-[10px] gap-y-2">
+        <h4 className="rounded-full px-4 py-[5px] text-base leading-[19px] font-bold text-white" style={{ background: TEAL }}>청소 품질 향상</h4>
+        <p className="text-base leading-[19px] break-keep" style={{ color: BODY }}>객실별 시작·완료 시각과 소요 시간 기록</p>
       </div>
-      <div className="mt-[13px] rounded-2xl bg-[#f5f8f9] px-2 pt-4 pb-3 sm:px-[13px]">
-        <div role="table" aria-label="객실별 청소 기록 예시 화면" className="overflow-hidden rounded-2xl border border-[#e6ecee] bg-white pb-[34px] shadow-[0_8px_22px_#0d334012]">
-          <div className="flex items-center justify-between gap-2 px-4 pt-[18px] sm:pr-[27px] sm:pl-[25px]">
-            <p className="text-lg font-bold" style={{ color: INK }}>객실별 청소 기록</p>
+      {/* 장표의 회색 판(604×329)은 빼고 자리만 둔다 — 예시 화면만 남김 */}
+      <div className="mt-[13px] pt-3 pb-1 lg:px-[13px] lg:pt-4 lg:pb-3">
+        <div role="table" aria-label="객실별 청소 기록 예시 화면" className="overflow-hidden rounded-2xl border border-[#e6ecee] bg-white pb-[34px] shadow-[0_8px_22px_#0d334012] lg:w-[578px]">
+          <div className="flex items-center justify-between gap-2 px-4 pt-[18px] sm:pr-[26px] sm:pl-[25px]">
+            <p className="text-lg leading-[22px] font-bold" style={{ color: INK }}>객실별 청소 기록</p>
             <span className="rounded-[9px] bg-[#eef2f4] px-1.5 text-[11px] leading-[18px] font-medium" style={{ color: BODY }}>예시 화면</span>
           </div>
-          <div role="row" className={`${REC_COLS} mx-4 mt-2 border-b border-[#e3eaec] pb-[7px] text-[11px] font-medium sm:mr-[27px] sm:ml-[25px]`} style={{ color: BODY }}>
+          <div role="row" className={`${REC_COLS} mx-4 mt-[10.5px] border-b border-[#e3eaec] pb-[7.5px] text-[11px] leading-[13px] font-medium sm:mr-[25px] sm:ml-[25px]`} style={{ color: BODY }}>
             {['객실', '시작', '완료', '소요 시간'].map((h) => <span key={h} role="columnheader">{h}</span>)}
           </div>
           {RECORDS.map(([room, start, end, bar, took, warn], i) => {
             const line = i < RECORDS.length - 1 && !warn && !RECORDS[i + 1][5];
             return (
-              <div key={room} role="row" className={`px-4 sm:pr-[27px] sm:pl-[25px] ${warn ? 'bg-[#fbeedb]' : ''}`}>
+              <div key={room} role="row" className={`px-4 sm:pr-[25px] sm:pl-[25px] ${warn ? 'bg-[#fbeedb]' : ''}`}>
                 <div className={`${REC_COLS} h-[39px] text-[15px] ${line ? 'border-b border-[#eef2f4]' : ''}`} style={{ color: INK }}>
                   <b role="cell">{room}</b>
                   <span role="cell" className="tabular-nums">{start}</span>
                   <span role="cell" className="tabular-nums">{end}</span>
                   <span role="cell" className="flex items-center gap-[9px]">
                     <span className={`h-3.5 shrink-0 rounded-[7px] ${warn ? 'bg-[#c9822a]' : 'bg-[#1bb3c6]'}`} style={{ width: `${(bar / 288) * 100}%` }} />
-                    <b className={`text-[13px] whitespace-nowrap ${warn ? 'text-[#a0661a]' : ''}`}>{took}</b>
+                    <b className={`text-[13px] leading-4 whitespace-nowrap ${warn ? 'text-[#a0661a]' : ''}`}>{took}</b>
                   </span>
                 </div>
               </div>
@@ -548,7 +551,7 @@ function CleanRecordSlide() {
           })}
         </div>
       </div>
-      <p className="mt-4 flex items-center gap-[9px] pl-[3px] text-lg font-bold break-keep text-[#9a6a12]">
+      <p className="mt-4 flex items-center gap-[9px] pl-[3px] text-lg leading-[22px] font-bold break-keep text-[#9a6a12]">
         <Image src={src('icon-search')} alt="" width={18} height={18} className="shrink-0" />
         지나치게 짧게 끝난 객실을 바로 확인
       </p>
@@ -565,36 +568,36 @@ const TASKS: [icon: string, task: string, before: string, after: string][] = [
   ['icon-warn', '설비 이상 대응', '고객 신고 뒤 현장 확인', '누수 · 창문 장시간 개방 먼저 알림'],
   ['icon-bars', '검침 · 사용량 확인', '계량기 현장 확인 · 기록', '원격검침, 객실별 사용량 조회'],
 ];
-/** 업무 칸은 장표 폭(250) 그대로, 나머지는 기존 390 : (시옷) 446 비율 */
-const TASK_COLS = 'lg:grid-cols-[250px_16px_390fr_40px_446fr]';
+/** 장표 칸 폭 그대로 — 업무 250 · 기존 390 · 화살표 칸 40 · (시옷) 446 */
+const TASK_COLS = 'lg:grid-cols-[250px_16px_390px_40px_446px]';
 
 function AdminWorkSlide() {
   return (
     <div>
       <div className={`flex flex-wrap items-center gap-2 lg:grid lg:gap-0 ${TASK_COLS}`}>
-        <p className="text-[15px] font-bold lg:pl-[3px]" style={{ color: BODY }}>관리 업무</p>
-        <p className="w-fit rounded-full bg-[#fbf2e2] px-3 py-[5px] text-sm font-bold text-[#9a6a12] lg:col-start-3">기존 · 사람이 직접 확인</p>
-        <p className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#e3f3f6] px-3 py-1.5 text-sm font-bold lg:col-start-5" style={{ color: TEAL }}>
+        <p className="text-[15px] leading-[18px] font-bold lg:pt-[3px] lg:pl-[3px]" style={{ color: BODY }}>관리 업무</p>
+        <p className="w-fit rounded-full bg-[#fbf2e2] px-3 py-[5px] text-sm leading-[17px] font-bold text-[#9a6a12] lg:col-start-3">기존 · 사람이 직접 확인</p>
+        <p className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#e3f3f6] px-3 py-1.5 text-sm leading-[17px] font-bold lg:col-start-5" style={{ color: TEAL }}>
           <Image src={src('siot')} alt="SIOT" width={55} height={14} className="h-3.5 w-auto" />
           (시옷) 이후 · 시스템이 먼저 처리
         </p>
       </div>
-      <ul className="mt-2.5 space-y-6 lg:space-y-2.5">
+      <ul className="mt-3 space-y-6 lg:space-y-2.5">
         {TASKS.map(([icon, task, before, after]) => (
           <li key={task} className={`grid gap-2 lg:gap-0 ${TASK_COLS}`}>
-            <div className="flex min-h-16 items-center gap-[14px] rounded-[14px] border border-[#e2e9eb] bg-white px-4 py-2.5 lg:min-h-20">
+            <div className="flex min-h-16 items-center gap-[14px] rounded-[14px] border border-[#e2e9eb] bg-white px-4 py-2.5 lg:min-h-20 lg:pr-2 lg:pl-[17px]">
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#e3f3f6]">
                 <Image src={src(icon)} alt="" width={22} height={22} />
               </span>
-              <h4 className="text-lg font-bold tracking-[-0.005em]" style={{ color: INK }}>{task}</h4>
+              <h4 className="text-lg leading-[22px] font-bold tracking-[-0.005em]" style={{ color: INK }}>{task}</h4>
             </div>
-            <p className="flex min-h-14 items-center rounded-[14px] bg-[#fbf2e2] px-6 py-3 text-[16.5px] font-medium break-keep text-[#9a6a12] lg:col-start-3 lg:min-h-20">{before}</p>
-            <Image src={src('arrow-row')} alt="" width={18} height={18} className="rotate-90 self-center justify-self-center lg:rotate-0" />
-            <p className="flex min-h-14 items-center rounded-[14px] bg-[#e3f3f6] px-6 py-3 text-[16.5px] font-bold break-keep lg:min-h-20" style={{ color: TEAL }}>{after}</p>
+            <p className="flex min-h-14 items-center rounded-[14px] bg-[#fbf2e2] px-6 py-3 text-[16.5px] leading-[20px] font-medium break-keep text-[#9a6a12] lg:col-start-3 lg:min-h-20">{before}</p>
+            <Image src={src('arrow-row')} alt="" width={18} height={18} className="rotate-90 self-center justify-self-center lg:ml-[13px] lg:rotate-0 lg:justify-self-start" />
+            <p className="flex min-h-14 items-center rounded-[14px] bg-[#e3f3f6] px-6 py-3 text-[16.5px] leading-[20px] font-bold break-keep lg:min-h-20" style={{ color: TEAL }}>{after}</p>
           </li>
         ))}
       </ul>
-      <Note>※ 관리자 웹 · 하우스키핑 앱 기준</Note>
+      <Note className="lg:text-[13px]">※ 관리자 웹 · 하우스키핑 앱 기준</Note>
     </div>
   );
 }
@@ -620,44 +623,45 @@ function PolicySlide() {
   return (
     <div>
       <div className="grid items-start gap-x-[31px] gap-y-8 lg:grid-cols-[712fr_399fr]">
-        <div className="rounded-2xl bg-[#f2f6f7] p-3 sm:px-6 sm:py-[22px]">
+        {/* 장표의 회색 그림 칸(712×478)은 빼고 자리만 둔다 — 관리자 웹 창만 남김 */}
+        <div className="lg:px-6 lg:py-[22px]">
           <div role="img" aria-label="관리자 웹 운영 정책 화면 예시" className="overflow-hidden rounded-[10px] border border-[#e8eaec] bg-white">
             <div className="flex h-[27px] items-center gap-[5px] bg-[#f2f4f5] pl-2.5">
               {[0, 1, 2].map((d) => <span key={d} className="size-2 rounded-full bg-[#d1d5db]" />)}
             </div>
             <div className="flex">
-              <div className="hidden w-[136px] shrink-0 bg-[#f7f8f9] px-[9px] pt-[15px] pb-4 sm:block">
+              <div className="hidden w-[136px] shrink-0 bg-[#f7f8f9] px-[9px] pt-4 pb-4 sm:block">
                 <Image src={src('siot')} alt="SIOT" width={51} height={13} className="ml-1.5 h-[13px] w-auto" />
-                <ul className="mt-4 space-y-1.5 text-[11px] font-medium">
+                <ul className="mt-[15px] space-y-1.5 text-[11px] leading-4 font-medium">
                   {MENU.map((m) => (
                     <li key={m} className={`rounded-md px-2.5 py-[5px] ${m === '운영 정책' ? 'bg-[#fff2e2] font-bold text-[#a35f00]' : 'text-[#6b7684]'}`}>{m}</li>
                   ))}
                 </ul>
               </div>
-              <div className="min-w-0 flex-1 px-3 pt-3.5 pb-3 sm:px-4">
-                <div className="flex items-center justify-between gap-2 border-b border-[#e8eaec] pb-3.5 pl-1">
+              <div className="min-w-0 flex-1 px-3 pt-3.5 pb-3 sm:px-4 lg:pb-0">
+                <div className="flex items-center justify-between gap-2 border-b border-[#e8eaec] pb-4 pl-1">
                   <p className="text-base font-bold text-[#191f28]">운영 정책</p>
-                  <span className="rounded-full bg-[#f2f4f5] px-[9px] py-1 text-[10px] font-medium whitespace-nowrap text-[#6b7684]">적용 대상 · 전 객실 ▾</span>
+                  <span className="rounded-full bg-[#f2f4f5] px-[9px] py-1 text-[10px] leading-3 font-medium whitespace-nowrap text-[#6b7684] sm:mr-1.5">적용 대상 · 전 객실 ▾</span>
                 </div>
                 <ul>
                   {POLICIES.map(([t, d, v]) => (
-                    <li key={t} className="flex min-h-[52px] items-center justify-between gap-3 border-b border-[#e8eaec] py-2 pl-1">
+                    <li key={t} className="flex min-h-[52px] items-start justify-between gap-3 border-b border-[#e8eaec] pt-[9px] pb-2 pl-1">
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-[#191f28]">{t}</p>
-                        <p className="mt-0.5 text-[9.5px] break-keep text-[#6b7684]">{d}</p>
+                        <p className="text-xs leading-[14px] font-bold text-[#191f28]">{t}</p>
+                        <p className="mt-[5px] text-[9.5px] leading-[11px] break-keep text-[#6b7684]">{d}</p>
                       </div>
                       {v ? (
-                        <span className="shrink-0 rounded-md bg-[#fff2e2] px-2.5 py-1 text-[11px] font-bold whitespace-nowrap text-[#a35f00]">{v}</span>
+                        <span className="mt-1 shrink-0 rounded-md bg-[#fff2e2] px-2.5 py-1 text-[11px] leading-[13px] font-bold whitespace-nowrap text-[#a35f00] sm:mr-[7px]">{v}</span>
                       ) : (
-                        <span className="relative h-5 w-9 shrink-0 rounded-full bg-[#ff9f19]">
+                        <span className="relative mt-1.5 h-5 w-9 shrink-0 rounded-full bg-[#ff9f19]">
                           <span className="absolute top-0.5 right-0.5 size-4 rounded-full bg-white" />
                         </span>
                       )}
                     </li>
                   ))}
                 </ul>
-                <div className="flex items-center justify-between gap-3 pt-4 pl-1">
-                  <p className="text-[9.5px] text-[#6b7684]">저장하면 전 객실에 바로 적용</p>
+                <div className="flex items-center justify-between gap-3 pt-[13px] pl-1">
+                  <p className="text-[9.5px] leading-[11px] text-[#6b7684]">저장하면 전 객실에 바로 적용</p>
                   <span className="grid h-[26px] w-20 shrink-0 place-items-center rounded-md bg-[#ff9f19] text-[11px] font-bold text-white">저장</span>
                 </div>
               </div>
@@ -666,14 +670,14 @@ function PolicySlide() {
         </div>
         <ol className="divide-y divide-[#e2e9eb] lg:pt-[22px]">
           {RULES.map(([t, d], i) => (
-            <li key={t} className="py-[34px] first:pt-0 last:pb-0">
+            <li key={t} className="pt-[33px] pb-[46px] first:pt-0 last:pb-0">
               <NumTitle n={i + 1}>{t}</NumTitle>
-              <p className="mt-3 text-[17px] break-keep" style={{ color: BODY }}>{d}</p>
+              <p className="mt-3 text-[17px] leading-[20px] break-keep" style={{ color: BODY }}>{d}</p>
             </li>
           ))}
         </ol>
       </div>
-      <Note>※ 화면 구성과 값은 예시</Note>
+      <Note className="lg:mt-[26px] lg:text-[13px]">※ 화면 구성과 값은 예시</Note>
     </div>
   );
 }
@@ -689,24 +693,24 @@ const FLOORS: [string, number][] = [['3F', 74.4], ['4F', 93.6], ['5F', 84], ['6F
 
 function Report() {
   return (
-    <div className="rounded-[10px] border border-[#e8eaec] bg-white px-[15px] pt-3 pb-1.5">
+    <div className="rounded-[10px] border border-[#e8eaec] bg-white px-[15px] pt-3 pb-[3px]">
       <div className="flex items-center gap-2.5">
         <Image src={src('siot')} alt="SIOT" width={47} height={12} className="h-3 w-auto" />
-        <p className="text-[13px] font-bold text-[#191f28]">월간 운영 리포트</p>
-        <span className="ml-auto rounded-full bg-[#fff2e2] px-2 py-0.5 text-[9px] font-bold text-[#a35f00]">예시</span>
+        <p className="text-[13px] leading-4 font-bold text-[#191f28]">월간 운영 리포트</p>
+        <span className="ml-auto rounded-full bg-[#fff2e2] px-2 py-0.5 text-[9px] leading-[11px] font-bold text-[#a35f00]">예시</span>
       </div>
-      <ul className="mt-[11px] grid gap-3 sm:grid-cols-3">
+      <ul className="mt-[15px] grid gap-3 sm:grid-cols-3">
         {KPIS.map(([label, value, sub]) => (
-          <li key={label} className="rounded-lg bg-[#f2f4f5] px-3 pt-2 pb-2.5">
-            <p className="text-[9px] text-[#6b7684]">{label}</p>
-            <p className="text-[15px] font-bold text-[#191f28]">{value}</p>
-            <p className="mt-0.5 text-[8px] text-[#6b7684]">{sub}</p>
+          <li key={label} className="rounded-lg bg-[#f2f4f5] px-3 pt-[9px] pb-2">
+            <p className="text-[9px] leading-[11px] text-[#6b7684]">{label}</p>
+            <p className="mt-1 text-[15px] leading-[18px] font-bold text-[#191f28]">{value}</p>
+            <p className="mt-1 text-[8px] leading-[10px] text-[#6b7684]">{sub}</p>
           </li>
         ))}
       </ul>
-      <p className="mt-3.5 text-[9.5px] font-bold text-[#191f28]">층별 전력 사용량</p>
+      <p className="mt-[14px] text-[9.5px] leading-[11px] font-bold text-[#191f28]">층별 전력 사용량</p>
       <div className="overflow-x-auto sm:overflow-visible">
-      <svg viewBox="15 140 600 155" className="block h-auto w-full min-w-[600px] sm:min-w-0" role="img" aria-label="층별 전력 사용량 막대그래프 예시: 3F~12F 층별 막대, 9F 강조">
+      <svg viewBox="15 132 600 163" className="block h-auto w-full min-w-[600px] sm:min-w-0" role="img" aria-label="층별 전력 사용량 막대그래프 예시: 3F~12F 층별 막대, 9F 강조">
         <rect x={15} y={279} width={600} height={1} fill="#e8eaec" />
         {FLOORS.map(([f, h], i) => (
           <g key={f}>
@@ -726,7 +730,8 @@ function AlertReportSlide() {
     <div>
       <div className="grid gap-x-[22px] gap-y-10 lg:grid-cols-[440fr_680fr]">
         <div>
-          <div className="flex h-[340px] justify-center overflow-hidden rounded-2xl bg-[#f2f6f7] pt-[14px]">
+          {/* 장표의 회색 그림 칸(440×340)은 빼고 자리만 둔다 */}
+          <div className="flex h-[340px] justify-center pt-[14px]">
             <Phone
               size={PHONE_ALERT}
               screen="screen-alerts.webp"
@@ -736,25 +741,25 @@ function AlertReportSlide() {
           <div className="mt-4">
             <NumTitle n={1}>앱 알림</NumTitle>
           </div>
-          <p className="mt-2 text-[17px] break-keep" style={{ color: BODY }}>이상 · 완료 · 피크를 담당자 휴대폰으로</p>
-          <div className="mt-2">
+          <p className="mt-2.5 text-[17px] leading-[20px] break-keep" style={{ color: BODY }}>이상 · 완료 · 피크를 담당자 휴대폰으로</p>
+          <div className="mt-3.5">
             <Chips items={['누수 · 창문 개방', '청소 완료', '전력 피크']} />
           </div>
         </div>
         <div className="min-w-0">
-          <div className="rounded-2xl bg-[#f2f6f7] p-3 sm:px-6 sm:py-5 lg:min-h-[340px]">
+          <div className="lg:h-[340px] lg:px-6 lg:py-5">
             <Report />
           </div>
           <div className="mt-4">
             <NumTitle n={2}>리포트</NumTitle>
           </div>
-          <p className="mt-2 text-[17px] break-keep" style={{ color: BODY }}>객실 · 층별 전력, 가스 · 수도 사용량을 한 화면에</p>
-          <div className="mt-2">
+          <p className="mt-2.5 text-[17px] leading-[20px] break-keep" style={{ color: BODY }}>객실 · 층별 전력, 가스 · 수도 사용량을 한 화면에</p>
+          <div className="mt-3.5">
             <Chips items={['원격검침 연동', '층 · 객실별 비교']} />
           </div>
         </div>
       </div>
-      <Note>※ 화면 구성과 수치는 예시</Note>
+      <Note className="lg:mt-[47px] lg:text-[13px]">※ 화면 구성과 수치는 예시</Note>
     </div>
   );
 }
@@ -770,37 +775,37 @@ const FLOW: { label: string; cells: [string, string, string]; back?: boolean }[]
   { label: '체크아웃', cells: ['카드키 빼고 퇴실', '소등·대기전력 차단\n공실 모드 전환', '객실별 사용량 분석\n누수 알림 확인'] },
 ];
 const FLOW_COLS = 'grid grid-cols-[125fr_308fr_47fr_308fr_46fr_308fr] items-center';
-const HEAD = 'flex min-h-[67px] flex-col items-center justify-center rounded-xl px-2 py-2 text-center';
+const HEAD = 'flex min-h-[67px] flex-col items-center justify-center rounded-xl px-2 py-2 text-center lg:h-[67px]';
 
 function UseFlowSlide() {
   return (
     <Wide minWidth={720}>
       <div className={FLOW_COLS}>
         <div className={`col-start-2 bg-[#f2f6f7] ${HEAD}`}>
-          <h4 className="text-[19px] font-bold" style={{ color: INK }}>고객</h4>
-          <p className="text-[15px]" style={{ color: BODY }}>휴대폰 · TV · 객실 태블릿</p>
+          <h4 className="text-[19px] leading-[23px] font-bold" style={{ color: INK }}>고객</h4>
+          <p className="mt-[6.5px] text-[15px] leading-[18px]" style={{ color: BODY }}>휴대폰 · TV · 객실 태블릿</p>
         </div>
         <div className={`col-start-4 text-white ${HEAD}`} style={{ background: TEAL }}>
-          <h4 className="inline-flex items-center gap-1.5 text-[19px] font-bold">
+          <h4 className="inline-flex items-center gap-1.5 text-[19px] leading-[23px] font-bold">
             <Image src={src('siot-white')} alt="SIOT" width={63} height={16} className="h-4 w-auto" />
             (시옷) 자동 처리
           </h4>
-          <p className="text-[15px] text-[#ffffffd9]">센서 · 자동화 · 관제</p>
+          <p className="mt-[6.5px] text-[15px] leading-[18px] text-[#ffffffd9]">센서 · 자동화 · 관제</p>
         </div>
         <div className={`col-start-6 bg-[#f2f6f7] ${HEAD}`}>
-          <h4 className="text-[19px] font-bold" style={{ color: INK }}>호텔 운영</h4>
-          <p className="text-[15px]" style={{ color: BODY }}>프런트 · 하우스키핑 · 관리자</p>
+          <h4 className="text-[19px] leading-[23px] font-bold" style={{ color: INK }}>호텔 운영</h4>
+          <p className="mt-[6.5px] text-[15px] leading-[18px]" style={{ color: BODY }}>프런트 · 하우스키핑 · 관리자</p>
         </div>
       </div>
       <div className="mt-1.5 space-y-[6.5px]">
         {FLOW.map((r) => (
           <div key={r.label} className={FLOW_COLS}>
-            <h4 className="pr-2 text-[19px] font-bold tracking-[-0.01em] break-keep" style={{ color: TEAL }}>{r.label}</h4>
+            <h4 className="pr-2 text-[19px] leading-[23px] font-bold tracking-[-0.01em] break-keep" style={{ color: TEAL }}>{r.label}</h4>
             {r.cells.map((c, i) => (
               <Fragment key={c}>
-                {i > 0 ? <Image src={src(r.back ? 'arrow-left' : 'arrow-right')} alt="" width={26} height={12} className="justify-self-center" /> : null}
+                {i > 0 ? <Image src={src(r.back ? 'arrow-left' : 'arrow-right')} alt="" width={26} height={12} className="justify-self-center lg:ml-[4.5px] lg:justify-self-start" /> : null}
                 <p
-                  className={`flex min-h-14 items-center justify-center rounded-[10px] border px-2 py-[5px] text-center text-base leading-[1.4] whitespace-pre-line ${i === 1 ? 'border-[#bfe3e8] bg-[#e3f3f6]' : 'border-[#e6ecee] bg-white'}`}
+                  className={`flex min-h-14 items-center justify-center rounded-[10px] border px-2 py-[5px] text-center text-base leading-[22px] whitespace-pre-line ${i === 1 ? 'border-[#bfe3e8] bg-[#e3f3f6]' : 'border-[#e6ecee] bg-white'}`}
                   style={{ color: INK }}
                 >
                   {c}

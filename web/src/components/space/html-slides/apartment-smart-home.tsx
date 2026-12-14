@@ -112,10 +112,10 @@ function HubSlide() {
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:mt-0 lg:block">
           {HUB.map((h) => (
-            <section key={h.title} className={`relative rounded-[14px] border bg-white pt-[19px] pr-3 pb-3.5 pl-[19px] lg:absolute lg:w-[20.14%] ${h.pos}`} style={{ borderColor: LINE }}>
+            <section key={h.title} className={`relative rounded-[14px] border bg-white pt-[19px] pr-3 pb-3.5 pl-[17px] lg:absolute lg:h-[130px] lg:w-[20.14%] ${h.pos}`} style={{ borderColor: LINE }}>
               <span aria-hidden="true" className="absolute -inset-x-px -top-px h-1.5 rounded-[3px]" style={{ background: h.color }} />
               <h4 className="text-[15px] font-bold" style={{ color: INK }}>{h.title}</h4>
-              <ul className="mt-2 space-y-[7px]">
+              <ul className="mt-2 space-y-[7px] pl-0.5">
                 {h.items.map((t) => (
                   <li key={t} className="flex items-center gap-[7px] text-xs leading-[17px]" style={{ color: GRAY }}>
                     <span aria-hidden="true" className="size-[7px] shrink-0 rounded-full" style={{ background: h.color }} />
@@ -214,14 +214,14 @@ function Panel({ after }: { after?: boolean }) {
     <section
       className={`relative rounded-2xl p-4 sm:p-5 lg:aspect-[540/420] lg:p-0 ${after ? 'border-[1.5px] border-[#008c99] bg-[#cdebee]' : 'border border-[#d5e3e5] bg-[#f4f8f9]'}`}
     >
-      <div className="lg:absolute lg:top-[4.29%] lg:left-[3.7%]">
-        <span className="inline-flex h-[22px] items-center rounded-full px-2.5 text-[10px] font-bold text-white" style={{ background: after ? '#008c99' : '#9aa6ab' }}>
+      <div className={`lg:absolute ${after ? 'lg:top-[16.5px] lg:left-[18.5px]' : 'lg:top-[17px] lg:left-[19px]'}`}>
+        <span className="flex h-[22px] w-fit items-center rounded-full px-2.5 text-[10px] font-bold text-white" style={{ background: after ? '#008c99' : '#9aa6ab' }}>
           {after ? '도입 후' : '도입 전'}
         </span>
         <h4 className="mt-3 text-[15px] font-bold" style={{ color: INK }}>{after ? '앱 하나로 모이는 단지 생활' : '입주민이 찾아가야 하는 창구 5곳'}</h4>
       </div>
       <div
-        className={`-mx-4 mt-4 sm:-mx-5 lg:absolute lg:mx-0 lg:mt-0 ${after ? 'lg:top-[24.29%] lg:left-[17.96%] lg:w-[65.56%]' : 'lg:top-[21.9%] lg:left-[4.63%] lg:w-[79.81%]'}`}
+        className={`-mx-4 mt-4 sm:-mx-5 lg:absolute lg:mx-0 lg:mt-0 ${after ? 'lg:top-[100.5px] lg:left-[95.5px] lg:w-[354px]' : 'lg:top-[91px] lg:left-[24px] lg:w-[431px]'}`}
       >
         {after ? <After /> : <Before />}
       </div>
@@ -256,7 +256,7 @@ function PackageSlide() {
         {PKGS.map((p) => (
           <li
             key={p.name}
-            className={`flex flex-col rounded-2xl bg-white p-2.5 lg:min-h-[440px] ${p.level === 3 ? 'border-[1.5px] border-[#c97a12]' : 'border border-[#d5e3e5]'}`}
+            className={`flex flex-col rounded-2xl bg-white p-2.5 lg:h-[440px] lg:p-[9px] ${p.level === 3 ? 'border-[1.5px] border-[#c97a12]' : 'border border-[#d5e3e5]'}`}
           >
             <div className="relative aspect-[350/236]">
               <Image src={src(p.img)} alt={`${p.name} 패키지 예시: 115㎡(33평) 세대 평면에 기기 위치를 번호로 표시`} fill unoptimized className="rounded-xl object-contain" />
@@ -264,7 +264,7 @@ function PackageSlide() {
             <div className="flex flex-1 flex-col px-2.5 pb-2.5">
               <span className="mt-3.5 inline-flex h-[22px] w-fit items-center rounded-full px-2.5 text-[10px] font-bold text-white" style={{ background: p.c }}>{p.badge}</span>
               <h4 className="mt-2 text-xl font-bold" style={{ color: INK }}>{p.name} 패키지</h4>
-              <p className="mt-2 text-[12.5px] break-keep" style={{ color: GRAY }}>{p.desc}</p>
+              <p className="mt-2 text-[12.5px] break-keep lg:break-normal" style={{ color: GRAY }}>{p.desc}</p>
               <span aria-hidden="true" className="mt-auto flex gap-1 pt-6">
                 {[1, 2, 3].map((n) => <span key={n} className="size-2.5 rounded-[3px]" style={{ background: n <= p.level ? p.c : LINE }} />)}
               </span>
@@ -310,11 +310,11 @@ function PlanSlide() {
         </Wide>
         <ul className="space-y-2.5">
           {KINDS.map((k) => (
-            <li key={k.t} className="flex min-h-[74px] items-center gap-3.5 rounded-xl border bg-white px-4 py-3" style={{ borderColor: LINE }}>
+            <li key={k.t} className="flex min-h-[74px] items-center gap-3.5 rounded-xl border bg-white px-4 py-3 lg:px-[15px]" style={{ borderColor: LINE }}>
               <span aria-hidden="true" className="size-[26px] shrink-0 rounded-full" style={{ background: k.c }} />
-              <span>
+              <span className="lg:self-start lg:pt-px">
                 <span className="block text-sm font-bold" style={{ color: INK }}>{k.t}</span>
-                <span className="mt-1 block text-[11.5px]" style={{ color: GRAY }}>{k.d}</span>
+                <span className="mt-1 block text-[11.5px] lg:mt-[5.5px]" style={{ color: GRAY }}>{k.d}</span>
               </span>
             </li>
           ))}

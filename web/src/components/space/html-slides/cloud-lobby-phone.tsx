@@ -41,8 +41,8 @@ const LINKS: [string, number, number][] = [
 export function CallFlowSlide() {
   return (
     <div className="lg:flex lg:h-[250px]">
-      <div className="flex flex-col items-center rounded-2xl bg-[#f2f6f7] px-4 pt-3 pb-5 lg:flex-[236_1_0%]">
-        <span className="relative block h-[170px] w-24 shrink-0 rounded-xl bg-white">
+      <div className="flex flex-col items-center rounded-2xl bg-[#f2f6f7] px-4 pt-3 pb-5 lg:w-[236px] lg:shrink-0">
+        <span className="relative block h-[170px] w-24 shrink-0">
           <Image
             src={src("lobby-phone.webp")}
             alt="공동현관 로비폰 사진"
@@ -59,7 +59,7 @@ export function CallFlowSlide() {
           공동현관 로비폰
         </h4>
         <p
-          className="mt-1 text-center text-xs break-keep"
+          className="mt-1 text-center text-xs leading-[17px] break-keep"
           style={{ color: BODY }}
         >
           방문자 호출 · 비밀번호 · 카드
@@ -123,14 +123,14 @@ export function CallFlowSlide() {
           />
         ))}
       </div>
-      <ul className="grid gap-[11px] lg:flex-[639_1_0%]">
+      <ul className="grid gap-[11px] lg:flex-1">
         {RECEIVERS.map((r) => (
           <li
             key={r.title}
             className="grid gap-2 sm:grid-cols-[330fr_293fr] sm:gap-4"
           >
             <div
-              className="rounded-xl border-[1.5px] bg-white px-[18px] pt-4 pb-3 lg:h-[76px]"
+              className="rounded-xl border-[1.5px] bg-white px-[16.5px] pt-[14.5px] pb-3 lg:h-[76px]"
               style={{ borderColor: r.color }}
             >
               <h4

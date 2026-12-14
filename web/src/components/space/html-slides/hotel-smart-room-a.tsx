@@ -48,20 +48,20 @@ const SENSE = [
 
 function SenseSlide() {
   return (
-    <div className="grid items-center gap-3 rounded-2xl bg-[linear-gradient(36.87deg,#0a6873_14.286%,#108f9c_85.714%)] px-4 py-8 sm:px-[27px] lg:grid-cols-[329fr_78fr_329fr_78fr_329fr] lg:gap-0 lg:py-[112px]">
+    <div className="grid items-center gap-3 rounded-2xl bg-[linear-gradient(36.87deg,#0a6873_14.286%,#108f9c_85.714%)] px-4 py-8 sm:px-[27px] lg:-mx-[29px] lg:grid-cols-[329px_78px_329px_77px_329px] lg:gap-0 lg:px-[29px] lg:pt-[125px] lg:pb-[133px]">
       {SENSE.map((c, i) => (
         <Fragment key={c.title}>
           {i > 0 ? (
-            <span aria-hidden="true" className="flex rotate-90 justify-center lg:rotate-0">
+            <span aria-hidden="true" className="flex rotate-90 justify-center lg:mt-[99.5px] lg:rotate-0 lg:self-start">
               <Ico n="arrow-white" s={40} h={18} />
             </span>
           ) : null}
-          <div className="flex flex-col items-center rounded-2xl border border-white/8 bg-[#065b64b8] px-3 pt-8 pb-[34px] text-center">
+          <div className="flex flex-col items-center rounded-2xl border border-white/8 bg-[#065b64b8] px-3 pt-8 pb-[37px] text-center">
             <span className="grid size-[88px] place-items-center rounded-full bg-white">
               <Ico n={c.icon} s={34} />
             </span>
-            <h4 className="mt-3 text-[40px] leading-[1.45] font-bold tracking-[-0.8px] text-white">{c.title}</h4>
-            <p className="mt-1.5 flex flex-wrap items-center justify-center gap-1.5 text-[17px] leading-[1.45] break-keep text-white/92">
+            <h4 className="mt-3 text-[40px] leading-[48px] font-bold tracking-[-0.8px] text-white">{c.title}</h4>
+            <p className="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-[17px] leading-[20px] break-keep text-white/92">
               {c.siot ? <Image src={src('siot-white')} alt="SIOT" width={59} height={15} /> : null}
               {c.sub}
             </p>
@@ -83,11 +83,11 @@ const GUEST = [
 function ScreensSlide() {
   return (
     <div className="grid gap-[23px] lg:grid-cols-[592fr_527fr]">
-      <section className="rounded-[20px] bg-[#f2f6f7] p-[22px] pt-[21px]">
-        <ul className="flex flex-wrap gap-2 text-base font-bold">
-          <li className="rounded-full px-[14px] py-[6px] text-white" style={{ background: TEAL }}>HOTEL · 호텔</li>
-          {['통합 관제', '에너지 절감', '관리 편의'].map((t) => (
-            <li key={t} className="rounded-full border border-[#dce5e8] bg-white px-[14px] py-[5px]" style={{ color: INK }}>{t}</li>
+      <section className="rounded-2xl bg-[#f2f6f7] p-[22px] pt-[21px]">
+        <ul className="flex flex-wrap gap-2 text-base leading-[19px] font-bold whitespace-nowrap">
+          <li className="rounded-full px-[14px] py-[6px] text-center text-white lg:w-[128px]" style={{ background: TEAL }}>HOTEL · 호텔</li>
+          {[['통합 관제', 'lg:w-[93px]'], ['에너지 절감', 'lg:w-[108px]'], ['관리 편의', 'lg:w-[93px]']].map(([t, w]) => (
+            <li key={t} className={`rounded-full border border-[#dce5e8] bg-white px-[14px] py-[6px] text-center ${w}`} style={{ color: INK }}>{t}</li>
           ))}
         </ul>
         <Image
@@ -96,11 +96,11 @@ function ScreensSlide() {
           width={1098}
           height={672}
           unoptimized
-          className="mt-[15px] block h-auto w-full"
+          className="mt-[13px] block h-auto w-full"
         />
       </section>
-      <section className="rounded-[20px] bg-[#e3f3f6] p-[22px] pt-[21px]">
-        <p className="inline-block rounded-full border border-[#dce5e8] bg-white px-[14px] py-[5px] text-base font-bold" style={{ color: TEAL }}>GUEST · 투숙객</p>
+      <section className="rounded-2xl bg-[#e3f3f6] p-[22px] pt-[21px]">
+        <p className="inline-block rounded-full border border-[#dce5e8] bg-white px-[14px] py-[6px] text-center text-base leading-[19px] font-bold whitespace-nowrap lg:w-[144px]" style={{ color: TEAL }}>GUEST · 투숙객</p>
         <div className="mt-3 grid items-center gap-x-4 gap-y-6 sm:grid-cols-[174fr_293fr]">
           <Image
             src={src('guest-app.webp')}
@@ -110,10 +110,10 @@ function ScreensSlide() {
             unoptimized
             className="mx-auto h-auto w-[55%] max-w-[174px] sm:-ml-0.5 sm:w-full"
           />
-          <ul className="space-y-[23px]">
+          <ul className="space-y-[23px] lg:-ml-[2.6px] lg:mt-[73px] lg:self-start">
             {GUEST.map((g) => (
               <li key={g.c} className="flex items-center gap-[14px]">
-                <span className="grid size-[38px] shrink-0 place-items-center rounded-[9px] bg-white shadow-[0_3px_8px_#0d33400f]">
+                <span className="grid size-[38px] shrink-0 place-items-center">
                   <Ico n={g.icon} s={20} />
                 </span>
                 <p className="text-lg leading-[1.35] tracking-[-0.18px]" style={{ color: INK }}>
@@ -157,11 +157,15 @@ function MeterArt({ className }: { className: string }) {
   );
 }
 
-/** 기기 번호 n의 사진(7 카드키 · 11 원격검침은 그림) */
+/** 기기 번호 n의 사진(7 카드키 · 11 원격검침은 그림) — className은 그림 자리(absolute 위치·크기) */
 function DevPic({ n, className }: { n: number; className: string }) {
   if (n === 7) return <CardKeyArt className={className} />;
   if (n === 11) return <MeterArt className={className} />;
-  return <Image src={src(`dev-${String(n).padStart(2, '0')}.webp`)} alt="" fill unoptimized className={`object-contain ${className}`} />;
+  return (
+    <span className={className}>
+      <Image src={src(`dev-${String(n).padStart(2, '0')}.webp`)} alt="" fill unoptimized className="object-contain" />
+    </span>
+  );
 }
 
 const TILE_V = Array.from({ length: 12 }, (_, i) => 48.77 + i * 14.4975);
@@ -185,7 +189,7 @@ function RoomPlan() {
   return (
     <svg
       viewBox="0 0 627 425"
-      className="absolute -top-px -left-px block h-[calc(100%+2px)] w-[calc(100%+2px)]"
+      className="absolute inset-0 block size-full"
       role="img"
       aria-label="객실 평면도 예시: 1 통합 제어 패널은 침대 옆 벽, 2 냉난방기와 9 문열림센서는 창가, 3 전열교환기는 천장, 4 IoT 스위치와 7 카드키는 입구, 5 스마트 플러그와 6 스팟은 TV 데스크, 8 레이더 재실센서는 침대 위, 10 환경센서는 벽, 11 원격검침과 12 누수 감지는 욕실"
     >
@@ -258,17 +262,15 @@ const DEV_SENSE: [number, string][] = [[8, '레이더 재실센서'], [9, '문�
 function DevList({ title, color, dot, items }: { title: string; color: string; dot: string; items: [number, string][] }) {
   return (
     <div>
-      <h4 className="border-b-2 pb-[3px] text-[19px] font-bold" style={{ color, borderColor: color }}>{title}</h4>
+      <h4 className="border-b-2 pb-2 text-[19px] leading-[23px] font-bold" style={{ color, borderColor: color }}>{title}</h4>
       <ol className="mt-[9px] space-y-2">
         {items.map(([n, name]) => (
           <li key={n} className="flex items-center">
-            <span className="grid size-[30px] shrink-0 place-items-center rounded-full text-[15px] font-bold text-white" style={{ background: dot }}>{n}</span>
-            <span className="relative ml-1.5 h-[42px] w-[54px] shrink-0 overflow-hidden rounded-lg border border-[#e3e8eb] bg-white">
-              <span className="absolute inset-px">
-                <DevPic n={n} className="absolute -top-px left-[-1.73px] h-[42px] w-[53.455px]" />
-              </span>
+            <span className={`grid size-[30px] shrink-0 place-items-center rounded-full font-bold text-white ${n > 9 ? 'text-[13px]' : 'text-[15px]'}`} style={{ background: dot }}>{n}</span>
+            <span className="relative ml-1.5 h-[42px] w-[54px] shrink-0">
+              <DevPic n={n} className={n === 7 || n === 11 ? 'absolute top-0 left-[0.27px] h-[42px] w-[53.455px]' : 'absolute top-[3px] left-[3px] h-[36px] w-[48px]'} />
             </span>
-            <span className="ml-2.5 min-w-0 text-[17px] leading-tight break-keep xl:whitespace-nowrap" style={{ color: INK }}>{name}</span>
+            <span className="ml-2.5 min-w-0 text-lg leading-[22px] break-keep lg:whitespace-nowrap" style={{ color: INK }}>{name}</span>
           </li>
         ))}
       </ol>
@@ -278,18 +280,18 @@ function DevList({ title, color, dot, items }: { title: string; color: string; d
 
 function PlanSlide() {
   return (
-    <div className="grid grid-cols-1 items-start gap-x-[29px] gap-y-8 lg:grid-cols-[580fr_532fr]">
+    <div className="grid grid-cols-1 items-start gap-x-[29px] gap-y-8 lg:grid-cols-[627px_485px] lg:pl-px">
       <Wide minWidth={560}>
-        <div className="relative aspect-[627/425] overflow-hidden rounded-2xl border border-[#e6ecee] bg-white shadow-[0_8px_12px_rgba(13,51,64,0.07)]">
+        <div className="relative aspect-[627/425]">
           <RoomPlan />
         </div>
       </Wide>
-      <div>
-        <div className="grid gap-x-[18px] gap-y-8 sm:grid-cols-2">
+      <div className="lg:flex lg:h-[425px] lg:flex-col">
+        <div className="grid gap-x-[18px] gap-y-8 sm:grid-cols-2 lg:grid-cols-[234px_233px]">
           <DevList title="제어" color={TEAL} dot={TEAL} items={DEV_CONTROL} />
           <DevList title="감지 · 계측" color={INK} dot={DARK} items={DEV_SENSE} />
         </div>
-        <p className="mt-[21px] text-sm break-keep" style={{ color: BODY }}>※ 배치는 예시, 실제 객실 도면에 맞춘 설계</p>
+        <p className="mt-[21px] text-sm leading-[17px] break-keep lg:mt-auto lg:mb-[4px]" style={{ color: BODY }}>※ 배치는 예시, 실제 객실 도면에 맞춘 설계</p>
       </div>
     </div>
   );
@@ -348,7 +350,7 @@ function SystemTop() {
       {CLIENTS.map((c) => (
         <g key={c.label}>
           <Txt x={c.cx} y={363} s={11.5} c={INK} a="middle">{c.label}</Txt>
-          <Txt x={c.cx} y={380.5} s={9.5} c={BODY} w={400} a="middle">{c.sub}</Txt>
+          <Txt x={c.cx} y={378.5} s={9.5} c={BODY} w={400} a="middle">{c.sub}</Txt>
         </g>
       ))}
       <rect x={414} y={250} width={2} height={74} fill={TEAL} />
@@ -358,8 +360,8 @@ function SystemTop() {
       <Txt x={640} cy={268.6} s={10.2} c={MUTED} a="middle">CLOUD</Txt>
       <rect x={619.5} y={282} width={41} height={12} fill="#fff" />
       <Txt x={640} cy={288} s={10.2} c={TEAL} a="middle">MQTT</Txt>
-      <Txt x={640} y={375.5} s={12.3} c={TEAL} a="middle">시옷 IoT 게이트웨이</Txt>
-      <Txt x={640} y={392.5} s={9.5} c={BODY} w={400} a="middle">객실 디바이스 연동</Txt>
+      <Txt x={640} y={373.5} s={12.3} c={TEAL} a="middle">시옷 IoT 게이트웨이</Txt>
+      <Txt x={640} y={390.5} s={9.5} c={BODY} w={400} a="middle">객실 디바이스 연동</Txt>
       <rect x={815} y={414} width={180} height={12} fill="#fff" />
       <Txt x={821} cy={420} s={10.2} c={TEAL}>{BUS}</Txt>
     </svg>
@@ -465,13 +467,13 @@ function RadarSlide() {
         <Txt x={219.93} y={196.11} s={16} c="#2f9baa">z</Txt>
         <Txt x={228.93} y={201.11} s={12} c="#2f9baa">z</Txt>
       </svg>
-      <ul className="divide-y divide-[#e3eaec]">
+      <ul className="divide-y divide-[#e3eaec] lg:mt-5 lg:self-start">
         {RADAR_POINTS.map(([a, b]) => (
-          <li key={a} className="flex items-center gap-4 py-[30px]">
+          <li key={a} className="flex items-center gap-4 py-[27px]">
             <span className="grid size-[50px] shrink-0 place-items-center rounded-full" style={{ background: TEAL }}>
               <Ico n="icon-check" s={18} />
             </span>
-            <p className="text-[19px] leading-[1.52] font-bold tracking-[-0.21px] break-keep sm:text-[21px]">
+            <p className="text-[19px] leading-[32px] font-bold tracking-[-0.21px] break-keep sm:text-[21px]">
               <span style={{ color: INK }}>{a}</span>
               <br />
               <span style={{ color: TEAL }}>{b}</span>
@@ -485,11 +487,11 @@ function RadarSlide() {
 
 /* ══ 07 카드키 기준 vs 레이더 기준 ═══════════════════ */
 
-/** 장표 위 '같은 상황 · 상황' 띠 */
-function SituationBar({ icon, label, children }: { icon: string; label: string; children: ReactNode }) {
+/** 장표 위 '같은 상황 · 상황' 띠 — lw는 데스크톱에서 아이콘+이름 칸 폭(Figma 구분선 x − 31) */
+function SituationBar({ icon, label, lw, children }: { icon: string; label: string; lw: string; children: ReactNode }) {
   return (
-    <p className="flex min-h-9 flex-wrap items-center gap-x-[13px] gap-y-1 rounded-[18px] bg-[#f2f6f7] px-[18px] py-[7px] text-[15px] break-keep">
-      <span className="flex items-center gap-2 font-bold" style={{ color: TEAL }}>
+    <p className="flex min-h-9 flex-wrap items-center gap-x-[13px] gap-y-1 rounded-[18px] bg-[#f2f6f7] px-[18px] py-[9px] text-[15px] leading-[18px] break-keep">
+      <span className={`flex items-center gap-2 font-bold ${lw}`} style={{ color: TEAL }}>
         <Ico n={icon} s={18} />
         {label}
       </span>
@@ -535,9 +537,9 @@ function KeycardScene({ radar }: { radar?: boolean }) {
       <rect x={103} y={88} width={10} height={24} rx={2} fill={radar ? '#22b5c9' : '#d9892b'} />
       <rect x={107.5} y={47} width={1} height={41} fill={radar ? '#8ccfd8' : '#d9b77a'} />
       {radar ? (
-        <Tag x={56} y={26} w={103} fill="#fff" stroke="#bfe3e8" color={TEAL}>카드키 꽂힘 그대로</Tag>
+        <Tag x={56} y={26} w={104} h={21} fill="#fff" stroke="#bfe3e8" color={TEAL}>카드키 꽂힘 그대로</Tag>
       ) : (
-        <Tag x={72} y={26} w={71} fill="#fff" stroke="#e7d3ae" color="#9a6a12">카드키 꽂힘</Tag>
+        <Tag x={72} y={26} w={72} h={21} fill="#fff" stroke="#e7d3ae" color="#9a6a12">카드키 꽂힘</Tag>
       )}
       <rect x={167} y={17} width={148} height={34} rx={7} fill="#fff" stroke="#4d5a60" strokeWidth={2} />
       <rect x={178} y={40} width={70} height={2} fill="#c9d3d6" />
@@ -583,10 +585,10 @@ function KeycardScene({ radar }: { radar?: boolean }) {
         <>
           <rect x={428} y={8} width={40} height={12} rx={4} fill={TEAL} />
           <circle cx={448} cy={14} r={3} fill="#a8e3ea" />
-          <Tag x={315} y={5} w={97} fill={TEAL} color="#fff" icon="icon-radar-white">사람 없음 감지</Tag>
+          <Tag x={315} y={5} w={99} h={19} fill={TEAL} color="#fff" icon="icon-radar-white">사람 없음 감지</Tag>
         </>
       ) : (
-        <Tag x={412} y={94} w={67} fill="#fff" stroke="#cdbfa4" color="#8a7f6a" icon="icon-userx-sm" dash>빈 객실</Tag>
+        <Tag x={412} y={94} w={68} h={21} fill="#fff" stroke="#cdbfa4" color="#8a7f6a" icon="icon-userx-sm" dash>빈 객실</Tag>
       )}
     </svg>
   );
@@ -615,15 +617,15 @@ const RADAR = {
 function KeycardPanel({ radar }: { radar?: boolean }) {
   const p = radar ? RADAR : KEYCARD;
   return (
-    <section className={`rounded-2xl border p-[18px] pt-3 ${p.box}`}>
+    <section className={`rounded-2xl border p-[19px] pt-[13px] pb-[15px] ${p.box}`}>
       <h4
-        className={`inline-flex items-center gap-[5px] rounded-full px-[14px] py-[5px] text-[15px] font-bold ${radar ? 'text-white' : 'bg-[#f8edd6]'}`}
+        className={`inline-flex items-center gap-[5px] rounded-full px-[14px] py-[5px] text-[15px] leading-[18px] font-bold ${radar ? 'text-white' : 'bg-[#f8edd6]'}`}
         style={radar ? { background: TEAL } : { color: p.ink }}
       >
         {radar ? <Image src={src('siot-white')} alt="SIOT" width={47} height={12} /> : null}
         {p.pill}
       </h4>
-      <div className="mt-2.5">
+      <div className="mt-[14px]">
         <Wide minWidth={460}>
           <KeycardScene radar={radar} />
         </Wide>
@@ -637,22 +639,22 @@ function KeycardPanel({ radar }: { radar?: boolean }) {
               </li>
             ) : null}
             <li
-              className={`min-h-16 rounded-[10px] border px-[11px] pt-[9px] pb-2 ${s.hl ? (radar ? 'border-[#bfe3e8] bg-[#e3f3f6]' : 'border-[#f2bba6] bg-[#fce7df]') : 'border-[#e3eaec] bg-white'}`}
+              className={`min-h-16 rounded-[10px] border px-[10px] pt-2 pb-[5px] ${s.hl ? (radar ? 'border-[#bfe3e8] bg-[#e3f3f6]' : 'border-[#f2bba6] bg-[#fce7df]') : 'border-[#e3eaec] bg-white'}`}
             >
-              <p className="flex items-center gap-[5px] text-[11px] font-bold" style={{ color: s.hl ? p.warn : p.ink }}>
+              <p className="flex items-center gap-[5px] text-[11px] leading-[14px] font-bold" style={{ color: s.hl ? p.warn : p.ink }}>
                 <Ico n={s.icon} s={14} />
                 {s.label}
               </p>
-              <p className={`font-bold leading-snug break-keep ${s.sub ? 'mt-0.5 text-[13.5px]' : 'mt-[7px] text-[14.5px]'}`} style={{ color: s.hl ? p.warn : INK }}>
+              <p className={`font-bold break-keep ${s.sub ? 'mt-1 text-[13.5px] leading-4' : 'mt-[10.5px] text-[14.5px] leading-[17px]'}`} style={{ color: s.hl ? p.warn : INK }}>
                 {s.title}
               </p>
-              {s.sub ? <p className="text-xs font-medium" style={{ color: BODY }}>{s.sub}</p> : null}
+              {s.sub ? <p className="mt-px text-xs leading-[14px] font-medium" style={{ color: BODY }}>{s.sub}</p> : null}
             </li>
           </Fragment>
         ))}
       </ol>
       <p
-        className={`mt-[14px] flex min-h-[42px] items-center gap-2.5 rounded-[10px] px-4 py-2 text-[15px] font-bold break-keep ${radar ? 'text-white' : 'bg-[#f6e4da]'}`}
+        className={`mt-[14px] flex min-h-[42px] items-center gap-2.5 rounded-[10px] px-4 py-2 text-[15px] leading-[18px] font-bold break-keep ${radar ? 'text-white' : 'bg-[#f6e4da]'}`}
         style={radar ? { background: TEAL } : { color: p.warn }}
       >
         <Ico n={p.result.icon} s={18} />
@@ -665,10 +667,10 @@ function KeycardPanel({ radar }: { radar?: boolean }) {
 function KeycardSlide() {
   return (
     <div>
-      <SituationBar icon="icon-logout" label="같은 상황">투숙객은 외출, 카드키는 꽂아 둔 채</SituationBar>
+      <SituationBar icon="icon-logout" label="같은 상황" lw="lg:w-[93px]">투숙객은 외출, 카드키는 꽂아 둔 채</SituationBar>
       <div className="mt-2.5 grid grid-cols-1 gap-3 lg:grid-cols-[552fr_38fr_552fr] lg:gap-0">
         <KeycardPanel />
-        <CompareArrow className="lg:mt-[130px] lg:self-start" />
+        <CompareArrow className="lg:mt-[151px] lg:self-start" />
         <KeycardPanel radar />
       </div>
     </div>
@@ -714,9 +716,9 @@ function StepChart() {
       ))}
       {TICKS.map(([x]) => <line key={x} x1={x} y1={64} x2={x} y2={214} stroke="#b9c6cb" strokeDasharray="3 3" />)}
       <Pic n="step-line" x={0} y={0} w={1142} h={272} />
-      <Tag x={442.5} y={108.5} w={56} h={23} s={10.5} fill="#fff" stroke="#bfe3e8" color={TEAL}>↓ 1단계</Tag>
-      <Tag x={682.5} y={160.5} w={56} h={23} s={10.5} fill="#fff" stroke="#bfe3e8" color={TEAL}>↓ 2단계</Tag>
-      <Tag x={895} y={134.5} w={69} h={23} s={10.5} fill={TEAL} color="#fff">↑ 즉시 복귀</Tag>
+      <Tag x={442.5} y={108.5} w={57} h={21} s={10.5} fill="#fff" stroke="#bfe3e8" color={TEAL}>↓ 1단계</Tag>
+      <Tag x={682.5} y={160.5} w={57} h={21} s={10.5} fill="#fff" stroke="#bfe3e8" color={TEAL}>↓ 2단계</Tag>
+      <Tag x={895} y={134.5} w={70} h={19} s={10.5} fill={TEAL} color="#fff">↑ 즉시 복귀</Tag>
       <rect x={170} y={214} width={952} height={1.5} fill="#9aa7ad" />
       {TICKS.map(([x, label, solid]) => (
         <g key={label}>
@@ -729,12 +731,15 @@ function StepChart() {
   );
 }
 
-const STAGES: { k: string; title: string; sub: string; icon?: string; on?: boolean; warn?: boolean; size: string }[] = [
-  { k: '평소', title: '투숙객 설정대로', sub: '온도 · 조명 그대로', size: 'text-[13.5px]' },
-  { k: '외출 직후', title: '카드키 꽂고 외출', sub: 'but, 레이더로 공실 확인', icon: 'icon-radar-16', warn: true, size: 'text-lg' },
-  { k: '+1시간 · 1단계', title: '냉방 25°C · 난방 20°C', sub: '조명 · TV 끄기', icon: 'icon-thermo', on: true, size: 'text-[15px]' },
-  { k: '+3시간 · 2단계', title: '송풍 · 정지', sub: '빈 객실 냉난방 최소화', icon: 'icon-wind', on: true, size: 'text-[15px]' },
-  { k: '귀가', title: '즉시 설정 온도 복귀', sub: '앱으로 미리 가동 가능', icon: 'icon-phone', size: 'text-[15px]' },
+/** size = 제목 글자·줄 높이·위 여백, sub = 설명 위 여백·글자(장표 카드 안 y 37~38 · 63) */
+const T15 = 'mt-2.5 text-[15px] leading-[18px] tracking-[-0.15px]';
+const S15 = 'mt-2 text-[12.5px] leading-[15px]';
+const STAGES: { k: string; title: string; sub: string; icon?: string; on?: boolean; warn?: boolean; size: string; subSize: string }[] = [
+  { k: '평소', title: '투숙객 설정대로', sub: '온도 · 조명 그대로', size: 'mt-[11px] text-[13.5px] leading-4 tracking-[-0.135px]', subSize: 'mt-[9px] text-xs leading-[14px]' },
+  { k: '외출 직후', title: '카드키 꽂고 외출', sub: 'but, 레이더로 공실 확인', icon: 'icon-radar-16', warn: true, size: 'mt-2.5 text-lg leading-[22px] tracking-[-0.18px]', subSize: 'mt-1 text-[12.5px] leading-[15px]' },
+  { k: '+1시간 · 1단계', title: '냉방 25°C · 난방 20°C', sub: '조명 · TV 끄기', icon: 'icon-thermo', on: true, size: T15, subSize: S15 },
+  { k: '+3시간 · 2단계', title: '송풍 · 정지', sub: '빈 객실 냉난방 최소화', icon: 'icon-wind', on: true, size: T15, subSize: S15 },
+  { k: '귀가', title: '즉시 설정 온도 복귀', sub: '앱으로 미리 가동 가능', icon: 'icon-phone', size: T15, subSize: S15 },
 ];
 
 function StagedSlide() {
@@ -743,21 +748,21 @@ function StagedSlide() {
       <Wide minWidth={720}>
         <StepChart />
       </Wide>
-      <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-[auto_114fr_152fr_219fr_200fr_173fr]">
-        <p className="col-span-full self-center lg:col-span-1 lg:text-right">
-          <span className="block text-[12.5px] font-bold" style={{ color: INK }}>자동 동작</span>
-          <span className="block text-[10px]" style={{ color: BODY }}>단계별 처리</span>
+      <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-[165px_120px_160px_230px_210px_182px]">
+        <p className="col-span-full self-center lg:col-span-1 lg:mt-[40.5px] lg:self-start lg:pr-[9px] lg:text-right">
+          <span className="block text-[12.5px] leading-[15px] font-bold" style={{ color: INK }}>자동 동작</span>
+          <span className="mt-[2.5px] block text-[10px] leading-3" style={{ color: BODY }}>단계별 처리</span>
         </p>
         {STAGES.map((s) => (
-          <section key={s.k} className={`relative min-h-[118px] rounded-xl border px-[13px] pt-[13px] pb-3 ${s.on ? 'border-[#bfe3e8] bg-[#e3f3f6]' : 'border-[#e3eaec] bg-white'}`}>
-            <h4 className="pr-5 text-[11.5px] font-bold" style={{ color: s.k === '외출 직후' ? MUTED : TEAL }}>{s.k}</h4>
-            {s.icon ? <Ico n={s.icon} s={16} className="absolute top-[11px] right-[14px]" /> : null}
-            <p className={`mt-2.5 font-bold leading-snug break-keep ${s.size}`} style={{ color: s.warn ? '#e34c48' : INK }}>{s.title}</p>
-            <p className="mt-1.5 text-[12.5px] break-keep" style={{ color: BODY }}>{s.sub}</p>
+          <section key={s.k} className={`relative min-h-[118px] rounded-xl border px-3 pt-3 pb-3 ${s.on ? 'border-[#bfe3e8] bg-[#e3f3f6]' : 'border-[#e3eaec] bg-white'}`}>
+            <h4 className="pr-5 text-[11.5px] leading-[14px] font-bold" style={{ color: s.k === '외출 직후' ? MUTED : TEAL }}>{s.k}</h4>
+            {s.icon ? <Ico n={s.icon} s={16} className="absolute top-2.5 right-[14px]" /> : null}
+            <p className={`font-bold break-keep ${s.size}`} style={{ color: s.warn ? '#e34c48' : INK }}>{s.title}</p>
+            <p className={`break-keep ${s.subSize}`} style={{ color: BODY }}>{s.sub}</p>
           </section>
         ))}
       </div>
-      <p className="mt-[22px] flex items-center gap-2 text-sm break-keep" style={{ color: BODY }}>
+      <p className="mt-[21.5px] flex items-center gap-2 text-sm leading-[17px] break-keep" style={{ color: BODY }}>
         <Ico n="icon-gear-16" s={16} />
         시간 · 온도 기준은 모두 호텔 운영 기준에 맞춰 변경 가능
       </p>
@@ -773,26 +778,26 @@ function TempSlide() {
   return (
     <div>
       <div className="grid grid-cols-1 gap-[22px] lg:grid-cols-[412fr_708fr]">
-        <section className="rounded-2xl px-6 pt-[31px] pb-[33px] text-white sm:px-[33px]" style={{ background: TEAL }}>
-          <h4 className="text-[17px] leading-[1.45] font-bold text-white/88">냉방 설정온도</h4>
-          <p className="mt-5 flex items-center gap-4 text-[64px] leading-none font-bold tracking-[-1.28px]">
+        <section className="rounded-2xl px-6 pt-[31px] pb-[33px] text-white sm:px-[33px] lg:h-[314px]" style={{ background: TEAL }}>
+          <h4 className="text-[17px] leading-5 font-bold text-white/88">냉방 설정온도</h4>
+          <p className="mt-[10.5px] -ml-0.5 flex items-start gap-3 text-[64px] leading-[77px] font-bold tracking-[-1.28px]">
             1°C
-            <Ico n="icon-up" s={52} />
+            <Ico n="icon-up" s={52} className="mt-[10.5px]" />
           </p>
-          <hr className="mt-1.5 border-white/25" />
-          <h4 className="mt-3 text-[17px] leading-[1.45] font-bold text-white/88">전력 사용량</h4>
-          <p className="mt-4 flex items-center gap-3 text-[50px] leading-none font-bold tracking-[-1px]">
+          <hr className="mt-[7.5px] border-white/25" />
+          <h4 className="mt-[11px] text-[17px] leading-5 font-bold text-white/88">전력 사용량</h4>
+          <p className="mt-2.5 -ml-0.5 flex items-center gap-3 text-[50px] leading-[60px] font-bold tracking-[-1px]">
             약 4.7%
             <Ico n="icon-down" s={40} />
           </p>
-          <p className="mt-2.5 text-[15px] text-white/80">출처: 서울신문, 2023</p>
+          <p className="mt-[11px] text-[15px] leading-[18px] text-white/80">출처: 서울신문, 2023</p>
         </section>
-        <section className="rounded-2xl bg-[#f2f6f7] px-4 pt-[32px] pb-4 sm:px-[34px]">
-          <h4 className="flex flex-wrap items-center gap-1.5 text-[19px] font-bold" style={{ color: INK }}>
+        <section className="rounded-2xl bg-[#f2f6f7] px-4 pt-[32.5px] pb-4 sm:px-[34px] lg:h-[314px]">
+          <h4 className="flex flex-wrap items-center gap-1.5 text-[19px] leading-[23px] font-bold" style={{ color: INK }}>
             <Image src={src('siot')} alt="SIOT" width={67} height={17} />
             (시옷)이 지키는 온도 기준
           </h4>
-          <div className="mt-2">
+          <div className="mt-[20.5px]">
             <Wide minWidth={480}>
               <svg viewBox="34 76 640 200" className="block h-auto w-full" role="img" aria-label="온도 눈금: 과냉방 설정 예 18°C, 자동 롤백 하한 23°C, 외출 시 기본 25°C — 외출 중에는 18°C에서 25°C로 +7°C 자동 상향">
                 <defs>
@@ -825,11 +830,11 @@ function TempSlide() {
           ['icon-bars', '원격검침', '객실별 가스·수도 사용량 분석'],
           ['icon-warn', '누수 감지', '계량기 이상 값으로 조기 알림'],
         ].map(([icon, b, t]) => (
-          <li key={b} className="flex min-h-[75px] items-center gap-[14px] rounded-xl border border-[#e3eaec] bg-white px-[22px] py-3">
-            <span className="grid size-[38px] shrink-0 place-items-center rounded-lg bg-[#e3f3f6]">
+          <li key={b} className="flex min-h-[75px] items-center gap-[14px] rounded-xl border border-[#e3eaec] bg-white px-[21px] pt-3 pb-[15px]">
+            <span className="grid size-[38px] shrink-0 place-items-center">
               <Ico n={icon} s={20} />
             </span>
-            <p className="text-[17px] break-keep sm:text-lg" style={{ color: INK }}>
+            <p className="text-[17px] leading-[22px] break-keep sm:text-lg" style={{ color: INK }}>
               <b>{b}</b> · {t}
             </p>
           </li>
@@ -855,14 +860,14 @@ const ACTIONS: { icon: string; when: string; then: ReactNode; scenario?: number 
 function ActionSlide() {
   return (
     <div>
-      <p className="grid grid-cols-[66px_1fr] border-b-2 pb-1.5 text-base font-bold lg:grid-cols-[469fr_673fr]" style={{ color: TEAL, borderColor: TEAL }}>
+      <p className="grid grid-cols-[66px_1fr] border-b-2 pb-1.5 text-base font-bold lg:grid-cols-[469fr_673fr] lg:pb-[13px] lg:leading-[19px]" style={{ color: TEAL, borderColor: TEAL }}>
         <span className="col-span-2 lg:col-span-1">상황</span>
         <span className="hidden pl-[14px] lg:block">자동 동작</span>
       </p>
       <ul>
         {ACTIONS.map((r) => (
-          <li key={r.when} className="grid grid-cols-[44px_1fr] items-center gap-x-[22px] gap-y-1 border-b border-[#e6ecee] py-[15px] lg:grid-cols-[44px_403fr_53fr_620fr] lg:gap-x-0">
-            <span className="row-span-2 grid size-11 place-items-center rounded-[10px] bg-[#e3f3f6] lg:row-span-1">
+          <li key={r.when} className="grid grid-cols-[44px_1fr] items-center gap-x-[22px] gap-y-1 border-b border-[#e6ecee] py-[15px] lg:grid-cols-[44px_425px_53px_620px] lg:gap-x-0">
+            <span className="row-span-2 grid size-11 place-items-center lg:row-span-1">
               <Ico n={r.icon} s={20} />
             </span>
             <p className="text-lg font-bold tracking-[-0.2px] break-keep lg:pl-[22px] lg:text-xl" style={{ color: INK }}>{r.when}</p>
@@ -873,7 +878,7 @@ function ActionSlide() {
                 {r.then}
               </p>
               {r.scenario ? (
-                <span className="rounded-full bg-[#e3f3f6] px-2.5 py-1 text-[11.5px] font-bold whitespace-nowrap" style={{ color: TEAL }}>시나리오 {r.scenario} ›</span>
+                <span className="rounded-full bg-[#e3f3f6] px-2.5 py-1 text-[11.5px] leading-[14px] font-bold whitespace-nowrap" style={{ color: TEAL }}>시나리오 {r.scenario} ›</span>
               ) : null}
             </div>
           </li>
@@ -928,7 +933,7 @@ function WindowScene({ auto }: { auto?: boolean }) {
         <>
           <Pic n="gentle-air" x={180} y={92} w={60} h={24} />
           <Pic n="sensor-ring" x={408} y={113} w={25} h={28} />
-          <Tag x={334} y={164} w={80} fill={TEAL} color="#fff">창문 열림 감지</Tag>
+          <Tag x={334} y={164} w={82} h={19} fill={TEAL} color="#fff">창문 열림 감지</Tag>
           <g filter="url(#hs-alert-shadow)">
             <rect x={110} y={128} width={196} height={48} rx={10} fill="#fff" />
           </g>
@@ -940,8 +945,8 @@ function WindowScene({ auto }: { auto?: boolean }) {
       ) : (
         <>
           <Pic n="cold-air-out" x={0} y={0} w={552} h={280} />
-          <Tag x={430} y={170} w={70} fill="#f6e4da" color="#b8441a">찬 공기 유출</Tag>
-          <Tag x={150} y={98} w={59} fill="#fff" stroke="#e7d3ae" color="#9a6a12">냉방 계속</Tag>
+          <Tag x={430} y={170} w={72} h={19} fill="#f6e4da" color="#b8441a">찬 공기 유출</Tag>
+          <Tag x={150} y={98} w={61} h={21} fill="#fff" stroke="#e7d3ae" color="#9a6a12">냉방 계속</Tag>
         </>
       )}
     </svg>
@@ -953,7 +958,7 @@ function WindowPanel({ auto }: { auto?: boolean }) {
     <section className={`relative overflow-hidden rounded-2xl ${auto ? 'bg-[#eaf5f7]' : 'bg-[#fbf2e2]'}`}>
       <div className="p-[14px] pb-0 lg:absolute lg:top-3 lg:left-[14px] lg:p-0">
         <h4
-          className={`inline-flex items-center gap-[5px] rounded-full px-3 py-[5px] text-sm font-bold ${auto ? 'text-white' : 'bg-[#f8edd6]'}`}
+          className={`inline-flex items-center gap-[5px] rounded-full px-3 py-[5px] text-sm leading-[17px] font-bold ${auto ? 'text-white' : 'bg-[#f8edd6]'}`}
           style={auto ? { background: TEAL } : { color: '#9a6a12' }}
         >
           {auto ? <Image src={src('siot-white')} alt="SIOT" width={47} height={12} /> : null}
@@ -966,7 +971,7 @@ function WindowPanel({ auto }: { auto?: boolean }) {
         </Wide>
       </div>
       <p
-        className={`m-[14px] mt-0 flex min-h-10 items-center gap-2.5 rounded-[10px] px-[14px] py-2 text-[14.5px] font-bold break-keep lg:absolute lg:inset-x-[14px] lg:bottom-[14px] lg:m-0 ${auto ? 'text-white' : 'bg-[#f6e4da]'}`}
+        className={`m-[14px] mt-0 flex min-h-10 items-center gap-2.5 rounded-[10px] px-[14px] py-2 text-[14.5px] leading-[17px] font-bold break-keep lg:absolute lg:inset-x-[14px] lg:bottom-[14px] lg:m-0 ${auto ? 'text-white' : 'bg-[#f6e4da]'}`}
         style={auto ? { background: TEAL } : { color: '#b8441a' }}
       >
         <Ico n={auto ? 'icon-leaf-white' : 'icon-x'} s={18} />
@@ -986,7 +991,7 @@ const WINDOW_STEPS = [
 function WindowSlide() {
   return (
     <div>
-      <SituationBar icon="icon-win" label="상황">냉방 중인 객실에서 투숙객이 창문을 엶</SituationBar>
+      <SituationBar icon="icon-win" label="상황" lw="lg:w-[59px]">냉방 중인 객실에서 투숙객이 창문을 엶</SituationBar>
       <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-[552fr_38fr_552fr] lg:gap-0">
         <WindowPanel />
         <CompareArrow className="self-center" />
@@ -996,19 +1001,19 @@ function WindowSlide() {
         {WINDOW_STEPS.map((s, i) => (
           <Fragment key={s.k}>
             {i > 0 ? (
-              <li aria-hidden="true">
+              <li aria-hidden="true" className="lg:mb-1.5">
                 <StepArrow n="arrow-teal" />
               </li>
             ) : null}
-            <li className={`min-h-[66px] rounded-xl px-[13px] pt-[11px] pb-2.5 ${s.on ? '' : 'border border-[#e3eaec] bg-white'}`} style={s.on ? { background: TEAL } : undefined}>
-              <p className="flex items-center justify-between gap-2 text-[11.5px]">
+            <li className={`min-h-[66px] rounded-xl pb-2.5 ${s.on ? 'px-[14px] pt-3' : 'border border-[#e3eaec] bg-white pt-2.5 pr-[14px] pl-3'}`} style={s.on ? { background: TEAL } : undefined}>
+              <p className="flex items-center justify-between gap-2 text-[11.5px] leading-[14px]">
                 <span className={`flex items-center gap-1.5 font-bold ${s.on ? 'text-white/90' : ''}`} style={s.on ? undefined : { color: TEAL }}>
                   <Ico n={s.icon} s={15} />
                   {s.k}
                 </span>
                 <span className={s.on ? 'text-white/85' : ''} style={s.on ? undefined : { color: BODY }}>{s.sub}</span>
               </p>
-              <p className={`mt-1 text-[15px] font-bold tracking-[-0.15px] ${s.on ? 'text-white' : ''}`} style={s.on ? undefined : { color: INK }}>{s.title}</p>
+              <p className={`mt-1 text-[15px] leading-[18px] font-bold tracking-[-0.15px] ${s.on ? 'text-white' : ''}`} style={s.on ? undefined : { color: INK }}>{s.title}</p>
             </li>
           </Fragment>
         ))}

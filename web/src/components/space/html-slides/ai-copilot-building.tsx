@@ -50,7 +50,7 @@ const rainbowBorder = (w: number): CSSProperties => ({ border: `${w}px solid tra
 /** 말한 내용 말풍선(STT) */
 function Said({ children, tag, size = 12.5 }: { children: ReactNode; tag?: boolean; size?: number }) {
   return (
-    <span className="inline-flex max-w-full items-center gap-[7px] rounded-[14px] py-[7px] pr-[13px] pl-[11px] font-medium text-white" style={{ background: BLUE, fontSize: size }}>
+    <span className={`inline-flex max-w-full items-center gap-[7px] rounded-[14px] font-medium text-white ${tag ? 'py-[9px] pr-3.5 pl-3' : 'py-[7px] pr-[13px] pl-[11px]'}`} style={{ background: BLUE, fontSize: size }}>
       <Icon n="mic" s={13} />
       <span className="min-w-0 break-keep">{children}</span>
       {tag ? <span className="shrink-0 rounded-md bg-white/20 px-[5px] py-px text-[9px] font-bold">STT</span> : null}
@@ -61,7 +61,7 @@ function Said({ children, tag, size = 12.5 }: { children: ReactNode; tag?: boole
 /** 회색 꼬리표(조회 · 제어 · 이슈 감지 등) — 색 글자 + 10% 바탕 + 45% 테두리 */
 function Tag({ c, children, size = 11 }: { c: string; children: ReactNode; size?: number }) {
   return (
-    <span className="inline-block shrink-0 rounded-[10px] border px-[9px] py-[2px] font-bold whitespace-nowrap" style={{ color: c, background: `${c}1a`, borderColor: `${c}73`, fontSize: size }}>
+    <span className={`inline-block shrink-0 border font-bold whitespace-nowrap ${size < 11 ? 'rounded-[9px] px-2 py-[2px]' : 'rounded-[10px] px-[9px] py-[3px]'}`} style={{ color: c, background: `${c}1a`, borderColor: `${c}73`, fontSize: size }}>
       {children}
     </span>
   );
@@ -74,19 +74,19 @@ const DevTag = () => <Tag c={BLUE} size={10.5}>개발 중</Tag>;
 
 function LaptopSlide({ n, alt, items, caption }: { n: string; alt: string; items: [string, string][]; caption: ReactNode }) {
   return (
-    <div>
-      <div className="grid items-start gap-x-14 gap-y-8 lg:grid-cols-[728fr_375fr]">
+    <div className="lg:leading-[1.2]">
+      <div className="grid items-start gap-x-10 gap-y-8 lg:grid-cols-[727px_375px]">
         <figure>
-          <Image src={src(n)} alt={alt} width={1300} height={896} unoptimized className="block h-auto w-full" />
-          <figcaption className="mt-1 flex flex-wrap items-center gap-2 text-xs" style={{ color: MUTED }}>{caption}</figcaption>
+          <Image src={src(n)} alt={alt} width={1300} height={896} unoptimized className="block h-auto w-full lg:-ml-[23.4px] lg:w-[727.6px] lg:max-w-none" />
+          <figcaption className="mt-1 flex flex-wrap items-center gap-2 text-xs font-medium lg:mt-[13px] lg:text-[10px] lg:[&>span]:-my-[3px]" style={{ color: MUTED }}>{caption}</figcaption>
         </figure>
         <ol className="space-y-[26px] lg:pt-9">
           {items.map(([t, d], i) => (
             <li key={t} className="flex gap-3.5">
-              <span className="grid size-[26px] shrink-0 place-items-center rounded-full text-xs font-bold text-white" style={{ background: BLUE }}>{i + 1}</span>
+              <span className="grid size-[26px] shrink-0 place-items-center rounded-full text-[12px] font-bold text-white" style={{ background: BLUE }}>{i + 1}</span>
               <span className="min-w-0 pt-0.5">
                 <h4 className="text-[17px] font-bold" style={{ color: INK }}>{t}</h4>
-                <p className="mt-[5px] text-[13.5px] leading-[1.5] break-keep" style={{ color: GRAY }}>{d}</p>
+                <p className="mt-[5px] text-[13.5px] leading-[1.5] break-keep lg:break-normal lg:[word-spacing:-0.04em]" style={{ color: GRAY }}>{d}</p>
               </span>
             </li>
           ))}
@@ -138,14 +138,14 @@ const WAVE: [number, string][] = [
 /** 시옷 인텔리전스 답변 카드 */
 function Answer({ children, actions }: { children: ReactNode; actions?: [string, boolean][] }) {
   return (
-    <div className="w-full rounded-[14px] border border-[#d5e3e5] bg-white px-3.5 pt-2.5 pb-[11px] sm:w-[84.6%]">
+    <div className="w-full rounded-[14px] border border-[#d5e3e5] bg-white px-3.5 pt-2.5 pb-[11px] sm:w-[84.6%] lg:w-[440px]">
       <p className="flex items-center gap-1.5">
         <Orb s={14} />
         <span className="text-[10.5px] font-bold" style={{ color: INK }}>시옷 인텔리전스</span>
         <Icon n="speaker" s={11} />
         <span className="text-[9px] font-bold" style={{ color: TEAL }}>TTS</span>
       </p>
-      <p className="mt-1.5 text-xs leading-[1.5] font-medium break-keep" style={{ color: INK }}>{children}</p>
+      <p className="mt-1.5 text-[12px] leading-[1.5] font-medium break-keep" style={{ color: INK }}>{children}</p>
       {actions ? (
         <ul className="mt-1.5 flex flex-wrap gap-1.5">
           {actions.map(([t, done]) => (
@@ -226,14 +226,14 @@ function Pipeline() {
 
 function VoiceSlide() {
   return (
-    <div>
-      <div className="grid gap-x-10 gap-y-8 lg:grid-cols-[560fr_562fr]">
-        <section className="rounded-2xl border border-[#d5e3e5] bg-[#f4f8f9] px-4 pt-4 pb-3 sm:px-5" aria-label="음성 대화 예시">
+    <div className="lg:[word-spacing:-0.04em]">
+      <div className="grid gap-x-[41px] gap-y-8 lg:grid-cols-[560px_541px] lg:leading-[1.2]">
+        <section className="rounded-2xl border border-[#d5e3e5] bg-[#f4f8f9] px-4 pt-4 pb-3 sm:px-5 lg:h-[418px] lg:px-[19px] lg:pt-[13px]" aria-label="음성 대화 예시">
           <div className="flex items-center justify-between gap-3">
             <h4 className="text-[13px] font-bold" style={{ color: INK }}>
               <Siot tone="dark" h={10.66} />(시옷) 인텔리전스
             </h4>
-            <span className="rounded-full px-2.5 py-[3px] text-[10px] font-bold text-white" style={{ background: TEAL }}>음성 대화</span>
+            <span className="flex h-[22px] shrink-0 items-center rounded-full px-2.5 text-[10px] font-bold text-white lg:w-[70px]" style={{ background: TEAL }}>음성 대화</span>
           </div>
           <div className="mt-3.5 flex flex-col gap-2.5">
             <p className="flex justify-end"><Said size={12} tag>“3층 공조기, 이번 주에 이상 있었어?”</Said></p>
@@ -245,7 +245,7 @@ function VoiceSlide() {
           </div>
           <div className="mt-3.5 flex h-10 items-center gap-2.5 rounded-[20px] pr-3.5 pl-3 shadow-[0_4px_14px_rgba(79,91,213,0.18)]" style={rainbowBorder(2)}>
             <Orb s={22} />
-            <span className="min-w-0 flex-1 truncate text-xs font-medium" style={{ color: BODY }}>듣고 있어요. 말씀하세요</span>
+            <span className="min-w-0 flex-1 truncate text-[12px] font-medium" style={{ color: BODY }}>듣고 있어요. 말씀하세요</span>
             <span aria-hidden="true" className="hidden items-center gap-[2.5px] sm:flex">
               {WAVE.map(([h, g], i) => <span key={i} className="w-[2.5px] rounded-[1.25px]" style={{ height: h, background: `linear-gradient(90deg, ${g})` }} />)}
             </span>
@@ -253,13 +253,13 @@ function VoiceSlide() {
           <p className="mt-2.5 text-[10px] font-medium" style={{ color: MUTED }}>답변 예시 (개념 화면)</p>
         </section>
         <div className="flex min-w-0 flex-col">
-          <h4 className="text-[13px] font-bold" style={{ color: INK }}>음성 한 마디가 처리되는 구조</h4>
-          <div className="mt-6">
+          <h4 className="text-[13px] font-bold lg:mt-2" style={{ color: INK }}>음성 한 마디가 처리되는 구조</h4>
+          <div className="mt-6 lg:mt-[26px] lg:w-[562px]">
             <Wide minWidth={560}>
               <Pipeline />
             </Wide>
           </div>
-          <p className="mt-6 text-[11px] font-medium break-keep lg:mt-auto lg:pb-11" style={{ color: GRAY }}>
+          <p className="mt-6 text-[11px] font-medium break-keep lg:mt-auto lg:pb-[37px]" style={{ color: GRAY }}>
             예지보전(18)과 같은 <Siot tone="gray" h={9.02} />(시옷) 데이터 위에서 동작
           </p>
         </div>
@@ -375,10 +375,10 @@ const USES: { tag: [string, string]; said: string; reply: string; body: ReactNod
 
 function CommandSlide() {
   return (
-    <div>
+    <div className="lg:[word-spacing:-0.04em] lg:leading-[1.2]">
       <ul className="grid gap-4 md:grid-cols-2">
-        {USES.map((u) => (
-          <li key={u.said} className="flex flex-col justify-between gap-3 rounded-2xl border border-[#d5e3e5] bg-white px-[18px] pt-4 pb-3.5 shadow-[0_3px_10px_rgba(13,26,31,0.06)] lg:min-h-[246px]">
+        {USES.map((u, i) => (
+          <li key={u.said} className={`flex flex-col justify-between gap-3 rounded-2xl border border-[#d5e3e5] bg-white px-[18px] pt-4 pb-3.5 shadow-[0_3px_10px_rgba(13,26,31,0.06)] ${i < 2 ? 'lg:h-[246px]' : 'lg:h-[243px]'}`}>
             <h4 className="flex flex-wrap items-center gap-2.5">
               <Tag c={u.tag[1]}>{u.tag[0]}</Tag>
               <Said>{u.said}</Said>
@@ -392,7 +392,7 @@ function CommandSlide() {
           </li>
         ))}
       </ul>
-      <Note className="mt-3!">관리자 웹 화면 예시 (개념 화면) · 수치는 예시</Note>
+      <Note className="mt-3! font-medium lg:text-[10px]">관리자 웹 화면 예시 (개념 화면) · 수치는 예시</Note>
     </div>
   );
 }
@@ -415,10 +415,10 @@ const FEED: { tag: [string, string]; where: string; time: string; text: string; 
 
 function LoopSlide() {
   return (
-    <div>
-      <div className="grid gap-x-6 gap-y-8 lg:grid-cols-[430fr_688fr]">
-        <section className="rounded-2xl border border-[#d5e3e5] bg-[#f4f8f9] px-5 py-5 sm:px-6">
-          <h4 className="flex items-center gap-2 pb-3.5 text-sm font-bold" style={{ color: INK }}>
+    <div className="lg:[word-spacing:-0.04em] lg:leading-[1.2]">
+      <div className="grid gap-x-6 gap-y-8 lg:grid-cols-[430px_688px]">
+        <section className="rounded-2xl border border-[#d5e3e5] bg-[#f4f8f9] px-5 py-5 sm:px-6 lg:h-[418px]">
+          <h4 className="flex items-center gap-2 pb-3.5 text-[14px] font-bold" style={{ color: INK }}>
             <Orb s={20} />
             살아 숨쉬는 루프
           </h4>
@@ -426,7 +426,7 @@ function LoopSlide() {
             {LOOP.map((s, i) => (
               <li key={s.t} className="flex gap-3.5">
                 <span className="flex flex-col items-center">
-                  <span className="grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold text-white" style={{ background: s.c }}>{i + 1}</span>
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full text-[12px] font-bold text-white" style={{ background: s.c }}>{i + 1}</span>
                   {i < LOOP.length - 1 ? <span aria-hidden="true" className="h-[38px] w-0.5 bg-[#d5e3e5]" /> : null}
                 </span>
                 <span className="min-w-0 flex-1 pt-[3px]">
@@ -436,11 +436,11 @@ function LoopSlide() {
               </li>
             ))}
           </ol>
-          <p className="pt-4 text-xs font-bold" style={{ color: TEAL }}>↻&nbsp; 실행 결과가 다음 판단의 기준이 됩니다</p>
+          <p className="pt-4 text-[12px] font-bold" style={{ color: TEAL }}>↻&nbsp; 실행 결과가 다음 판단의 기준이 됩니다</p>
         </section>
         <section className="flex flex-col gap-4 lg:justify-between">
           <div className="flex flex-wrap items-center gap-2">
-            <h4 className="min-w-[200px] flex-1 text-sm font-bold break-keep" style={{ color: INK }}>관리자 웹과 앱에 먼저 도착한 제안</h4>
+            <h4 className="min-w-[200px] flex-1 text-[14px] font-bold break-keep" style={{ color: INK }}>관리자 웹과 앱에 먼저 도착한 제안</h4>
             <DevTag />
             <span className="text-[10px] font-medium" style={{ color: MUTED }}>제안 예시 (개념 화면)</span>
           </div>

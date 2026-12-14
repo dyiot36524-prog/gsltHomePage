@@ -33,26 +33,17 @@ function Siot({ h, c = 'currentColor', x, y, className = 'inline-block shrink-0 
   );
 }
 
-/** 장표 밑 청록 띠 */
+/** 장표 밑 청록 띠 — lg에서 글 위끝은 장표처럼 띠 위에서 20px */
 function Banner({ children, className = 'mt-[22px]' }: { children: ReactNode; className?: string }) {
   return (
-    <p className={`flex min-h-[64px] items-center rounded-[8px] px-5 py-4 text-[16px] font-bold break-keep text-white sm:px-7 ${className}`} style={{ background: TEAL }}>
+    <p className={`flex min-h-[64px] items-center rounded-[8px] px-5 py-4 text-[16px] font-bold break-keep text-white sm:px-7 lg:items-start lg:py-5 ${className}`} style={{ background: TEAL }}>
       <span>{children}</span>
     </p>
   );
 }
 
 function Example({ className = '' }: { className?: string }) {
-  return <p className={`mt-1 text-xs ${className}`} style={{ color: MUTED }}>※ 예시 화면</p>;
-}
-
-/** ①②③ — 글꼴에 따라 작게 나와 원을 그려 쓴다 */
-function Circled({ n }: { n: number }) {
-  return (
-    <span className="inline-grid size-[1.1em] shrink-0 place-items-center rounded-full border-[1.5px] border-current">
-      <span className="text-[0.68em] leading-none">{n}</span>
-    </span>
-  );
+  return <p className={`mt-1 text-[10px] ${className}`} style={{ color: MUTED }}>※ 예시 화면</p>;
 }
 
 /** 흰 바탕 테두리 칩 */
@@ -83,11 +74,11 @@ function Features({ items }: { items: readonly (readonly [string, string])[] }) 
   return (
     <ol className="flex flex-col gap-2.5">
       {items.map(([t, d], i) => (
-        <li key={t} className={`flex items-center gap-3.5 rounded-[12px] ${CARD} px-[18px] py-3.5 lg:flex-1`}>
-          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#c97a12] text-xs font-bold text-white">{i + 1}</span>
+        <li key={t} className={`flex items-center gap-3.5 rounded-[12px] ${CARD} px-[18px] py-3.5 lg:h-[92px]`}>
+          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#c97a12] text-[12px] font-bold text-white">{i + 1}</span>
           <div className="min-w-0">
             <h4 className="text-[15px] font-bold" style={{ color: INK }}>{t}</h4>
-            <p className="mt-[3px] text-xs break-keep" style={{ color: BODY }}>{d}</p>
+            <p className="mt-[3px] text-[12px] break-keep" style={{ color: BODY }}>{d}</p>
           </div>
         </li>
       ))}
@@ -107,15 +98,15 @@ const ISSUES = [
 
 function IssueSlide() {
   return (
-    <div>
+    <div className="lg:leading-[1.2]">
       <ol className="grid gap-[14px] sm:grid-cols-2 lg:grid-cols-5">
         {ISSUES.map(([n, title, desc, fix, chip]) => (
-          <li key={n} className={`flex flex-col gap-3 rounded-[12px] ${CARD} p-5 lg:min-h-[400px] lg:px-4`}>
+          <li key={n} className={`flex flex-col gap-3 rounded-[12px] ${CARD} p-5 lg:h-[400px]`}>
             <span className="text-[28px] font-bold" style={{ color: MINT }}>{n}</span>
             <h4 className="text-[17px] font-bold" style={{ color: INK }}>{title}</h4>
             <p className="text-[13px] leading-[1.55] break-keep" style={{ color: BODY }}>{desc}</p>
             <div className="mt-3 flex flex-col items-start gap-3 border-t border-[#dde5e8] pt-3 lg:mt-auto">
-              <p className="text-xs font-bold" style={{ color: MUTED }}>해결</p>
+              <p className="text-[12px] font-bold" style={{ color: MUTED }}>해결</p>
               <p className="text-[14.5px] leading-[1.5] font-bold break-keep" style={{ color: TEAL }}>
                 {fix[0]}
                 <br />
@@ -146,7 +137,7 @@ function SystemTop() {
   return (
     <svg
       viewBox="130 -58 980 385"
-      className="block h-auto w-full sm:ml-[10.833%] sm:w-[81.667%]"
+      className="block h-auto w-full sm:ml-[10.833%] sm:w-[81.667%] lg:ml-[101px] lg:w-[980px]"
       role="img"
       aria-label="구성도 윗부분: SIOT 공간운영 플랫폼에 이용자 앱·재실 현황판·관리자 대시보드(PC)가 연결되고, AWS 클라우드와 MQTT로 SIOT(시옷) IoT 게이트웨이가 연결됨"
     >
@@ -190,24 +181,25 @@ function SystemTop() {
 
 function SystemSlide() {
   return (
-    <div>
+    <div className="lg:leading-[1.2]">
       <Wide minWidth={720}>
         <SystemTop />
       </Wide>
+      {/* 아래쪽은 장표 안쪽 좌표 X−29 = 본문 x (lg 1px = 장표 1px) */}
       <div className="relative mt-4 sm:mt-2 lg:mt-0">
-        <svg viewBox="0 327 1200 75" className="hidden h-auto w-full lg:block" aria-hidden="true">
+        <svg viewBox="29 327 1142 75" className="hidden h-auto w-full lg:block" aria-hidden="true">
           <g fill={TEAL}>
             <rect x={720} y={327} width={1} height={43} />
             <rect x={142} y={370} width={917} height={1} />
             {[142, 448, 753, 1059].map((x) => <rect key={x} x={x} y={370} width={1} height={32} />)}
           </g>
         </svg>
-        <p className="flex items-center justify-center text-xs font-bold lg:absolute lg:top-[57.33%] lg:left-[69.75%] lg:-translate-y-1/2 lg:bg-white lg:px-1.5 lg:text-[10.2px]" style={{ color: TEAL }}>
+        <p className="flex items-center justify-center text-xs font-bold lg:absolute lg:top-[37px] lg:left-[808px] lg:bg-white lg:px-1.5 lg:text-[10.2px]" style={{ color: TEAL }}>
           <Siot h={8.364} />
           (시옷) 무선 · Zigbee
         </p>
       </div>
-      <ul className="mt-4 grid gap-x-[2.083%] gap-y-6 sm:grid-cols-2 lg:mt-0 lg:grid-cols-4">
+      <ul className="mt-4 grid gap-x-[2.083%] gap-y-6 sm:grid-cols-2 lg:-mx-[28px] lg:mt-0 lg:grid-cols-4 lg:gap-x-[24.67px]">
         {GROUPS.map((g) => (
           <li key={g.title}>
             <h4 className="py-[9px] text-center text-[12.3px] font-bold text-white" style={{ background: TEAL }}>{g.title}</h4>
@@ -246,88 +238,86 @@ const OUTPUTS: { title: ReactNode; desc: string; c: string; arrow: string }[] = 
 
 function JudgeSlide() {
   return (
-    <div>
-      <div className="grid gap-6 lg:grid-cols-[543fr_224fr_255fr] lg:gap-0">
+    <div className="lg:leading-[1.2]">
+      {/* lg: 본문 좌표(장표 x−69, y−168) 그대로 — 점선 상자 위끝이 본문 맨 위 */}
+      <div className="flex flex-col gap-6 lg:relative lg:block lg:h-[398px]">
+        <span aria-hidden="true" className="absolute top-0 -left-[14px] hidden h-[398px] w-[622px] rounded-[16px] border-[1.2px] border-dashed border-[#93a1a7] lg:block" />
+        <svg viewBox="0 0 1142 398" className="absolute inset-0 hidden h-full w-full lg:block" aria-hidden="true">
+          <g fill={MINT}>
+            {[95, 203, 311].map((y) => <rect key={y} x={250} y={y} width={26} height={2} />)}
+            <rect x={275} y={95} width={2} height={218} />
+            <rect x={276} y={136} width={37} height={2} />
+            <rect x={591} y={161} width={52} height={2} />
+            <rect x={811} y={161} width={25} height={2} />
+            <rect x={835} y={73} width={2} height={246} />
+          </g>
+          <Pic n="arrow-teal" x={313} y={133} w={8} />
+          <Pic n="arrow-teal" x={643} y={158} w={8} />
+          {OUTPUTS.map((o, i) => (
+            <g key={o.arrow}>
+              <rect x={836} y={73 + i * 122} width={17} height={2} fill={o.c} />
+              <Pic n={o.arrow} x={853} y={70 + i * 122} w={8} />
+            </g>
+          ))}
+          <Txt x={283} cy={125.5} s={9.5} c={MUTED}>이벤트</Txt>
+          <Txt x={601} cy={150.5} s={9.5} c={MUTED}>MQTT</Txt>
+        </svg>
         {/* 현장(점선 안): 센서 → 게이트웨이 */}
-        <div className="rounded-[16px] border-[1.2px] border-dashed border-[#93a1a7] p-3 sm:p-4 lg:flex lg:items-start lg:pt-[11px] lg:pr-[17px] lg:pb-[35px] lg:pl-[13px]">
-          <div className="lg:min-w-0 lg:flex-[215]">
-            <p className="flex items-center justify-center gap-1 py-1.5 text-[14px] font-bold text-white lg:h-[34px]" style={{ background: TEAL }}><Circled n={1} />자리별 감지</p>
+        <div className="rounded-[16px] border-[1.2px] border-dashed border-[#93a1a7] p-3 sm:p-4 lg:contents">
+          <div className="lg:absolute lg:top-[12px] lg:left-0 lg:w-[250px]">
+            <p className="flex items-center justify-center gap-1 py-1.5 text-[14px] font-bold text-white lg:h-[34px] lg:py-0" style={{ background: TEAL }}>① 자리별 감지</p>
             <ul className="space-y-2">
               {SENSORS.map(([name, desc, file]) => (
-                <li key={name} className={`flex items-center gap-3 ${CARD} px-[9px] py-3 lg:h-[100px] lg:py-0`}>
+                <li key={name} className={`flex items-center gap-3 ${CARD} px-[9px] py-3 lg:h-[100px] lg:items-start lg:pt-[19px] lg:pb-0`}>
                   <span className="relative size-[62px] shrink-0">
-                    <Image src={src(`${file}.webp`)} alt="" fill unoptimized className="object-contain" />
+                    <Image src={src(`${file}.webp`)} alt="" fill unoptimized className="object-contain mix-blend-multiply" />
                   </span>
-                  <span className="min-w-0">
+                  <span className="min-w-0 lg:pt-[7px]">
                     <span className="block text-[14px] font-bold" style={{ color: INK }}>{name}</span>
-                    <span className="mt-1 block text-[11.5px] font-bold break-keep" style={{ color: TEAL }}>{desc}</span>
+                    <span className="mt-[7px] block text-[11.5px] font-bold break-keep" style={{ color: TEAL }}>{desc}</span>
                   </span>
                 </li>
               ))}
             </ul>
           </div>
-          <svg width={50} height={350} viewBox="0 0 50 350" overflow="visible" className="hidden shrink-0 lg:block" aria-hidden="true">
-            <g fill={MINT}>
-              {[83, 191, 299].map((y) => <rect key={y} y={y} width={25} height={2} />)}
-              <rect x={24} y={83} width={2} height={218} />
-              <rect x={25} y={124} width={17} height={2} />
-            </g>
-            <Pic n="arrow-teal" x={42} y={121} w={8} />
-            <Txt x={33} y={106} s={9.5} c={MUTED} a="middle">이벤트</Txt>
-          </svg>
-          <section className="relative mt-4 rounded-[12px] border-2 bg-white p-4 lg:mt-[75.5px] lg:min-w-0 lg:flex-[250]" style={{ borderColor: TEAL }}>
+          <section className="relative mt-4 rounded-[12px] border-2 bg-white p-4 lg:absolute lg:top-[87.5px] lg:left-[321px] lg:mt-0 lg:w-[270px]" style={{ borderColor: TEAL }}>
             <h4 className="flex items-center gap-[3.75px] pr-7 text-[15px] font-bold" style={{ color: TEAL }}>
-              <Circled n={2} />
+              ②
               <span>
                 <Siot h={12.3} />
                 (시옷) 게이트웨이
               </span>
             </h4>
-            <Image src={src('icon-server')} alt="" width={22} height={22} className="absolute top-[14px] right-4" />
+            <Image src={src('icon-server')} alt="" width={22} height={22} className="absolute top-[14px] right-[14px]" />
             <div className="my-1.5 h-px bg-[#dde5e8]" />
             <Dots items={['레이더 · 전력 · 문열림으로 재실 판단', '이용 시간 타이머 · 종료 전 알림', '빈 방 조명 · 공조 · 전원 자동 OFF']} className="space-y-1.5 text-[11.5px]" />
           </section>
         </div>
         {/* 클라우드 */}
-        <div className="flex justify-center lg:justify-start lg:pt-[82px]">
-          <span aria-hidden="true" className="relative hidden h-[160px] min-w-6 flex-1 lg:block">
-            <span className="absolute top-[79px] right-2 -left-[17px] h-[2px]" style={{ background: MINT }} />
-            <Image src={src('arrow-teal')} alt="" width={8} height={8} className="absolute top-[76px] right-0" />
-            <span className="absolute top-[60px] -left-[7px] text-[9.5px] font-bold" style={{ color: MUTED }}>MQTT</span>
-          </span>
+        <div className="flex justify-center lg:absolute lg:top-[82px] lg:left-[651px]">
           <div className="relative grid size-[160px] shrink-0 place-items-center rounded-full bg-[#cdebee]">
             <span className="absolute inset-6 rounded-full bg-[#008c99]/18" />
-            <div className="relative flex flex-col items-center gap-1 pt-1">
+            <div className="relative flex flex-col items-center gap-[9px] pt-[2px]">
               <h4 className="flex items-center gap-[3px] text-[14px] font-bold whitespace-nowrap" style={{ color: MINT }}>
-                <Circled n={3} />
-                <span>
-                  <Siot h={11} c={INK} />
-                  (시옷) 클라우드
-                </span>
+                ③
+                <Siot h={11} c={INK} />
+                (시옷) 클라우드
               </h4>
               <p className="text-[10px]" style={{ color: BODY }}>예약 · 이력 · 자동화</p>
             </div>
           </div>
-          <span aria-hidden="true" className="hidden h-[160px] w-[25px] shrink-0 lg:block">
-            <span className="mt-[79px] block h-[2px]" style={{ background: MINT }} />
-          </span>
         </div>
         {/* 결과 */}
-        <div className="relative lg:pt-[36px] lg:pl-[26px]">
-          <span aria-hidden="true" className="absolute top-[73px] left-0 hidden h-[246px] w-[2px] lg:block" style={{ background: MINT }} />
-          <ul className="space-y-3 lg:space-y-[47px]">
-            {OUTPUTS.map((o) => (
-              <li key={o.desc} className="relative flex flex-col justify-center gap-1.5 rounded-[12px] border-[1.5px] bg-white p-4 lg:h-[75px]" style={{ borderColor: o.c }}>
-                <span aria-hidden="true" className="absolute top-1/2 -left-[26.5px] hidden h-[2px] w-[17px] -translate-y-1/2 lg:block" style={{ background: o.c }} />
-                <Image src={src(o.arrow)} alt="" width={8} height={8} className="absolute top-1/2 -left-[9.5px] hidden -translate-y-1/2 lg:block" />
-                <h4 className="text-[14px] font-bold" style={{ color: o.c }}>{o.title}</h4>
-                <p className="text-[11.5px] break-keep" style={{ color: BODY }}>{o.desc}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="space-y-3 lg:absolute lg:top-[38px] lg:left-[861px] lg:w-[281px] lg:space-y-[50px]">
+          {OUTPUTS.map((o) => (
+            <li key={o.desc} className="flex flex-col gap-1.5 rounded-[12px] border-[1.5px] bg-white p-4 lg:h-[72px]" style={{ borderColor: o.c }}>
+              <h4 className="text-[14px] font-bold" style={{ color: o.c }}>{o.title}</h4>
+              <p className="text-[11.5px] break-keep" style={{ color: BODY }}>{o.desc}</p>
+            </li>
+          ))}
+        </ul>
       </div>
-      <Banner>
+      <Banner className="mt-[22px] lg:mt-[36px]">
         <Siot h={13.12} />
         (시옷) 하나로 빈자리 · 이용 시간 · 빈 방 에너지까지 자동 관리
       </Banner>
@@ -355,8 +345,8 @@ const BASIC: [string, ReactNode][] = [
 
 function PlaceSlide() {
   return (
-    <div>
-      <div className="grid gap-[14px] lg:grid-cols-[766fr_375fr]">
+    <div className="lg:leading-[1.2]">
+      <div className="grid gap-[14px] lg:grid-cols-[766px_375px] lg:gap-x-px">
         <ol className="grid gap-[14px] sm:grid-cols-2">
           {PLACES.map(([n, title, desc]) => (
             <li key={n} className={`flex gap-4 rounded-[12px] ${CARD} p-5 lg:h-[124px]`}>
@@ -395,31 +385,32 @@ const STEPS: { title: string; chip: ReactNode; c: string; icon?: string; photo?:
   { title: '빈자리 확인', chip: '이용자 앱 · 현황판', c: TEAL, icon: 'icon-phone', lines: ['자리별 빈자리 실시간 확인', '원하는 자리 바로 예약'] },
   { title: '입실 확인', chip: '문열림 · 재실 감지', c: '#c97a12', photo: 'dev-door', lines: ['예약 자리 착석 시 자동 입실', '미입실 시 예약 자동 반납'] },
   { title: '이용 중', chip: '재실 감지 센서', c: '#d9534f', photo: 'dev-occupancy', lines: ['자는 동안에도 재실 유지', '종료 10분 전 앱 알림'] },
-  { title: '자동 종료', chip: <span><Siot h={9.43} className="inline-block shrink-0 align-[-0.08em] lg:h-[8.6px] lg:w-auto" />(시옷) · 스마트 플러그</span>, c: '#4f5bd5', photo: 'dev-plug', lines: ['종료 시 안마의자 전원 OFF', '연장은 앱에서 바로'] },
+  { title: '자동 종료', chip: <span><Siot h={9.43} />(시옷) · 스마트 플러그</span>, c: '#4f5bd5', photo: 'dev-plug', lines: ['종료 시 안마의자 전원 OFF', '연장은 앱에서 바로'] },
   { title: '퇴실 · 정리', chip: '관리자 웹', c: MINT, icon: 'icon-monitor', lines: ['빈 방 조명 · 공조 자동 OFF', '이용 기록 자동 저장'] },
 ];
 
 function ScenarioSlide() {
   return (
-    <div>
-      <ol className="@container grid gap-[14px] sm:grid-cols-2 lg:grid-cols-5 lg:gap-x-[2.2cqw]">
+    <div className="lg:leading-[1.2]">
+      <ol className="grid gap-[14px] sm:grid-cols-2 lg:grid-cols-[repeat(5,200px)] lg:gap-x-[35.5px]">
         {STEPS.map((s, i) => (
-          <li key={s.title} className={`relative flex flex-col items-start gap-2.5 rounded-[12px] ${CARD} p-[18px] lg:h-[400px] lg:p-[14px]`}>
-            <p className="text-xs font-bold" style={{ color: MINT }}>STEP {i + 1}</p>
+          <li key={s.title} className={`relative flex flex-col items-start gap-2.5 rounded-[12px] ${CARD} p-[18px] lg:h-[400px]`}>
+            <p className="text-[12px] font-bold" style={{ color: MINT }}>STEP {i + 1}</p>
             <h4 className="text-[18px] font-bold" style={{ color: INK }}>{s.title}</h4>
-            <Pill c={s.c} className="px-2.5 text-[11.5px] lg:px-2 lg:text-[10.5px]">{s.chip}</Pill>
-            <span className="relative block h-[120px] w-full rounded-[8px] bg-white">
+            <Pill c={s.c} className="px-2.5 text-[11.5px] lg:max-w-none lg:whitespace-nowrap">{s.chip}</Pill>
+            {/* 그림 자리(164×120) — 흰 네모 칸 없이 카드 위에 바로 */}
+            <span className="relative block h-[120px] w-full">
               {s.icon ? (
                 <Image src={src(s.icon)} alt="" width={56} height={56} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
               ) : (
                 <span className="absolute inset-2">
-                  <Image src={src(`${s.photo}.webp`)} alt="" fill unoptimized className="object-contain" />
+                  <Image src={src(`${s.photo}.webp`)} alt="" fill unoptimized className="object-contain mix-blend-multiply" />
                 </span>
               )}
             </span>
             <Dots items={s.lines} className="space-y-2.5 text-[12.5px] leading-[1.5]" />
             {i < STEPS.length - 1 ? (
-              <span aria-hidden="true" className="absolute top-[196px] left-full hidden w-[calc(2.2cqw-2px)] items-center pl-[2px] lg:flex">
+              <span aria-hidden="true" className="absolute top-[196px] left-full hidden w-[34px] items-center pl-[2px] lg:flex">
                 <span className="h-[2px] flex-1" style={{ background: MINT }} />
                 <Image src={src('arrow-teal')} alt="" width={8} height={8} />
               </span>
@@ -461,9 +452,9 @@ const APP_FEATURES = [
 
 function AppSlide() {
   return (
-    <div>
+    <div className="lg:leading-[1.2]">
       <div className="grid gap-x-8 gap-y-6 lg:grid-cols-[420px_1fr]">
-        <div>
+        <div className="relative">
           <div className="flex flex-wrap justify-center gap-4 rounded-[12px] bg-[#eaf6f7] p-4 lg:h-[400px] lg:flex-nowrap lg:justify-start lg:px-[17px] lg:py-1">
             <Phone label="앱 화면 예시: 빈자리 현황">
               <p className="text-[15px] font-bold" style={{ color: INK }}>빈자리 현황</p>
@@ -481,12 +472,12 @@ function AppSlide() {
               <p className="text-[15px] font-bold" style={{ color: INK }}>이용 중</p>
               <div className="flex flex-col gap-1.5 rounded-[12px] bg-[#f5f8f9] p-3">
                 <p className="flex items-center justify-between">
-                  <span className="text-xs font-bold" style={{ color: INK }}>수면 베드 B3</span>
+                  <span className="text-[12px] font-bold" style={{ color: INK }}>수면 베드 B3</span>
                   <span className="rounded-full bg-[#e3f1f3] px-2 py-[3px] text-[10px] font-bold" style={{ color: TEAL }}>이용 중</span>
                 </p>
                 <p className="text-[9.5px]" style={{ color: BODY }}>14:00 입실 · 30분 이용</p>
                 <span aria-hidden="true" className="h-1.5 rounded-[3px] bg-[#dde5e8]">
-                  <span className="block h-full w-[48.7%] rounded-[3px]" style={{ background: TEAL }} />
+                  <span className="block h-full w-[59.7%] rounded-[3px]" style={{ background: TEAL }} />
                 </span>
                 <p className="flex items-center justify-between">
                   <span className="text-[9.5px]" style={{ color: BODY }}>남은 시간</span>
@@ -504,7 +495,7 @@ function AppSlide() {
               </div>
             </Phone>
           </div>
-          <Example />
+          <Example className="lg:absolute lg:top-full" />
         </div>
         <ol className="grid gap-x-2.5 gap-y-5 sm:grid-cols-2">
           {APP_FEATURES.map(([t, d], i) => (
@@ -518,7 +509,7 @@ function AppSlide() {
           ))}
         </ol>
       </div>
-      <Banner className="mt-4">문을 열어 보지 않아도: 빈자리는 앱에서, 남은 시간은 알림으로</Banner>
+      <Banner>문을 열어 보지 않아도: 빈자리는 앱에서, 남은 시간은 알림으로</Banner>
     </div>
   );
 }
@@ -534,15 +525,15 @@ const DASH = [
 
 function DashboardSlide() {
   return (
-    <div>
+    <div className="lg:leading-[1.2]">
       <div className="grid gap-6 lg:grid-cols-[690fr_428fr]">
         <div className="relative">
           <div className="overflow-hidden rounded-[10px] border border-[#dde5e8] bg-white">
             <div aria-hidden="true" className="relative h-[29px] bg-[#f5f8f9]">
               {['#d9534f', '#c97a12', '#3fae6b'].map((c, i) => (
-                <span key={c} className="absolute top-2 size-[9px] rounded-full" style={{ background: c, left: 10 + i * 14 }} />
+                <span key={c} className="absolute top-[9px] size-[9px] rounded-full" style={{ background: c, left: 11 + i * 14 }} />
               ))}
-              <span className="absolute top-1 left-[68px] rounded-full bg-white px-3 py-[3px] text-[9.5px]" style={{ color: MUTED }}>재실 현황 · admin</span>
+              <span className="absolute top-[5px] left-[69px] rounded-full bg-white px-3 py-[3px] text-[9.5px]" style={{ color: MUTED }}>재실 현황 · admin</span>
             </div>
             <Image
               src={src('dashboard.webp')}
@@ -576,7 +567,7 @@ const BOARD = [
 
 function BoardSlide() {
   return (
-    <div>
+    <div className="lg:leading-[1.2]">
       <div className="grid gap-6 lg:grid-cols-[712fr_406fr]">
         <div className="relative">
           <div className="rounded-[12px] bg-[#0e1519] p-1">
@@ -589,9 +580,12 @@ function BoardSlide() {
               className="block h-auto w-full rounded-[8px]"
             />
           </div>
-          <Example className="lg:absolute lg:top-full" />
+          <Example className="lg:absolute lg:top-full lg:mt-1.5" />
         </div>
-        <Features items={BOARD} />
+        {/* 장표에서 TV 화면이 기능 목록보다 4px 위로 나와 있다 */}
+        <div className="lg:pt-1">
+          <Features items={BOARD} />
+        </div>
       </div>
       <Banner>
         현황판 + <Siot h={13.12} />
@@ -611,18 +605,19 @@ const ALERTS = [
 
 function AlertSlide() {
   return (
-    <div>
+    <div className="lg:leading-[1.2]">
       <ol className="grid gap-4 md:grid-cols-3">
         {ALERTS.map((a, i) => (
           <li key={a.title} className={`flex flex-col gap-3 rounded-[12px] ${CARD} px-4 pt-4 pb-[18px] lg:h-[400px]`}>
-            <span className="relative block aspect-[338/196] overflow-hidden rounded-[8px] bg-[#f6f8fa]">
-              <Image src={src(`${a.img}.webp`)} alt={a.alt} fill unoptimized className="object-contain" />
+            {/* 현황판 화면 조각 — 둘레 회색 칸 없이, 흰 바탕은 multiply로 카드 색에 녹인다 */}
+            <span className="relative block aspect-[338/196]">
+              <Image src={src(`${a.img}.webp`)} alt={a.alt} fill unoptimized className="object-contain mix-blend-multiply" />
             </span>
-            <h4 className="flex items-center gap-2.5 pt-1 text-[15px] font-bold" style={{ color: INK }}>
-              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#c97a12] text-xs text-white">{i + 1}</span>
+            <h4 className="flex items-center gap-2.5 pt-1 text-[15px] font-bold lg:items-start" style={{ color: INK }}>
+              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#c97a12] text-[12px] text-white">{i + 1}</span>
               {a.title}
             </h4>
-            <Dots items={a.lines} className="space-y-3 text-xs" />
+            <Dots items={a.lines} className="space-y-3 text-[12px]" />
           </li>
         ))}
       </ol>

@@ -12,9 +12,9 @@ const { src, Pic } = slideAssets('guard-phone-parking/ui');
 const CYAN = '#008c99';
 const GRAY = '#5a666b';
 
-function Banner({ children }: { children: ReactNode }) {
+function Banner({ children, className = 'mt-3.5' }: { children: ReactNode; className?: string }) {
   return (
-    <p className="mt-3.5 flex min-h-16 items-center rounded-lg px-7 py-4 text-base font-bold break-keep text-white" style={{ background: TEAL }}>
+    <p className={`flex min-h-16 items-center rounded-lg px-7 py-4 text-base font-bold break-keep text-white ${className}`} style={{ background: TEAL }}>
       {children}
     </p>
   );
@@ -47,15 +47,15 @@ const FOOT = '평균 연봉 2,500만원 × 2인 = 연 5,000만원 기준 · 통�
 
 function Bars({ big }: { big?: boolean }) {
   const k = big
-    ? { h: [90, 180, 270], fill: ['#cdebee', '#cdebee', CYAN], ink: [GRAY, GRAY, CYAN], area: 'mt-8 h-[298px] border-b-[1.5px] border-[#d5e3e5]', side: 'mr-[5.18%] ml-[7.32%] grid-cols-[150fr_150fr_150fr_40fr]', v: 'text-[15px] leading-[1.45]', gap: 'mt-1.5', y: 'mt-2.5 text-xs font-medium' }
-    : { h: [30, 60, 90], fill: ['#008c9940', '#008c9980', CYAN], ink: [BODY, BODY, TEAL], area: '-mt-3 h-[110px] border-b border-[#cfd8dc]', side: 'mr-[8.15%] ml-[10.4%] grid-cols-3', v: 'text-[13px] leading-[18px]', gap: 'mt-0.5', y: 'mt-[3px] text-[11px] leading-[15px]' };
+    ? { h: [90, 180, 270], fill: ['#cdebee', '#cdebee', CYAN], ink: [GRAY, GRAY, CYAN], area: 'mt-[33.3px] h-[298px] border-b-[1.5px] border-[#d5e3e5]', side: 'mr-[5.18%] ml-[7.32%] grid-cols-[150fr_150fr_150fr_40fr]', v: 'text-[15px] leading-[1.45]', gap: 'mt-1.5', y: 'mt-2.5 text-xs font-medium' }
+    : { h: [30, 60, 90], fill: ['#008c9940', '#008c9980', CYAN], ink: [BODY, BODY, TEAL], area: '-mt-3 h-[111px] border-b border-[#cfd8dc]', side: 'mr-[8.15%] ml-[10.4%] px-[1.02%] grid-cols-3', v: 'text-[13px] leading-[18px]', gap: 'mt-0.5', y: 'mt-[3px] text-[11px] leading-[15px]' };
   return (
     <div aria-hidden="true">
       <div className={`grid items-end ${k.side} ${k.area}`}>
         {BARS.map((b, i) => (
           <div key={b.y} className="flex flex-col items-center">
             <span className={`font-bold whitespace-nowrap ${k.v}`} style={{ color: k.ink[i] }}>{b.v}</span>
-            <span className={`w-[60%] ${big ? 'rounded-md' : 'rounded'} ${k.gap}`} style={{ height: k.h[i], background: k.fill[i] }} />
+            <span className={`${big ? 'w-[60%] rounded-md' : 'w-[61.5%] rounded'} ${k.gap}`} style={{ height: k.h[i], background: k.fill[i] }} />
           </div>
         ))}
       </div>
@@ -72,7 +72,7 @@ const BARS_SR = '경비 인력 2명 절감 시 누적 인건비: 1년 5,000만�
 /* ══ 01 한눈에 보기 ═════════════════════════════ */
 
 function Chip({ children }: { children: ReactNode }) {
-  return <h4 className="inline-flex rounded-full px-3 py-1 text-[13px] leading-4 font-bold text-white" style={{ background: TEAL }}>{children}</h4>;
+  return <h4 className="flex w-fit rounded-full px-3 py-1 text-[13px] leading-4 font-bold text-white" style={{ background: TEAL }}>{children}</h4>;
 }
 
 const OPS: [string, string, string, boolean?][] = [
@@ -90,7 +90,7 @@ function OverviewSlide() {
           <div className="mt-2 grid gap-3.5 rounded-[14px] bg-[#f2f6f7] p-3 sm:grid-cols-[150fr_382fr] lg:pr-[13px]">
             <Image src={src('gate.webp')} alt="기존 아파트 차량 출입구와 초소 사진" width={550} height={412} unoptimized className="aspect-[150/88] h-auto w-full rounded-lg object-cover" />
             <div className="lg:-mt-0.5">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5">
                 <span className="rounded-full bg-[#9aa6ab] px-2 py-1 text-[10.5px] leading-4 font-bold text-white">기존</span>
                 <p className="text-[13px] leading-[18px] font-bold" style={{ color: INK }}>게이트마다 초소 · 24시간 상주</p>
               </div>
@@ -111,12 +111,12 @@ function OverviewSlide() {
             </div>
           </div>
           <Image src={src('icon-arrow')} alt="" width={16} height={16} className="mx-auto mb-0.5 block" />
-          <div className="rounded-[14px] border-[1.5px] border-[#008c99] bg-[#dff1f3] px-[14.5px] pt-[8.5px] pb-3 lg:h-[120px] lg:pb-0">
-            <div className="flex items-center gap-2">
+          <div className="rounded-[14px] border-[1.5px] border-[#008c99] bg-[#dff1f3] px-[12.5px] pt-[8.5px] pb-3 lg:h-[120px] lg:pb-0">
+            <div className="flex items-center gap-2.5">
               <span className="rounded-full px-2 py-1 text-[10.5px] leading-4 font-bold text-white" style={{ background: TEAL }}>시옷</span>
               <p className="text-[13px] leading-[18px] font-bold break-keep" style={{ color: INK }}>관리실 1곳 + 스마트폰으로 통합 응대</p>
             </div>
-            <div className="mt-1 grid grid-cols-[1fr_auto] items-start gap-3 lg:grid-cols-[112fr_103fr_220fr_120fr] lg:gap-0">
+            <div className="mt-1 grid grid-cols-[1fr_auto] items-start gap-3 lg:ml-0.5 lg:grid-cols-[112px_103px_220px_auto] lg:gap-0">
               <ul className="col-span-2 flex flex-wrap gap-1 lg:col-span-1 lg:flex-col">
                 {GATES.map((g) => (
                   <li key={g} className="flex h-[22px] items-center justify-center rounded-md border border-[#b8dadd] bg-white px-2.5 text-[11px] font-medium" style={{ color: INK }}>{g} 도어폰</li>
@@ -131,18 +131,18 @@ function OverviewSlide() {
                 <p className="text-[13.5px] leading-[19px] font-bold" style={{ color: INK }}>관리실 경비폰</p>
                 <p className="mt-1 text-[11px] leading-[15px]" style={{ color: BODY }}>+ 순찰 중엔 스마트폰으로</p>
               </div>
-              <Image src={src('doorphone.webp')} alt="" width={160} height={218} unoptimized className="h-[58px] w-auto lg:-mt-[18px] lg:ml-[28px] lg:h-[93px]" />
+              <Image src={src('doorphone.webp')} alt="" width={160} height={218} unoptimized className="h-[58px] w-auto lg:-mt-[18.3px] lg:ml-[28px] lg:h-[92.6px]" />
             </div>
           </div>
         </section>
         <section>
           <Chip>② 주간엔 모든 경비실, 야간엔 한 곳</Chip>
-          <div className="mt-2 grid gap-4 rounded-[14px] border border-[#d5e3e5] bg-white p-[7px] pt-px sm:grid-cols-[367fr_165fr] sm:gap-[15px] lg:h-[250px]">
+          <div className="mt-2 grid gap-4 rounded-[14px] border border-[#d5e3e5] bg-white p-[7px] pt-px sm:grid-cols-[367fr_165fr] sm:gap-[15px] lg:h-[250px] lg:grid-cols-[367px_1fr]">
             <div>
-              <Image src={src('diagram-system.webp')} alt={DIAGRAM_ALT.system} width={680} height={378} unoptimized className="h-auto w-full sm:ml-[8.6%] sm:w-[74.1%]" />
-              <Image src={src('diagram-daynight.webp')} alt={DIAGRAM_ALT.daynight} width={517} height={227} unoptimized className="mt-2 h-auto w-full sm:mt-1 sm:ml-[22.8%] sm:w-[54.3%]" />
+              <Image src={src('diagram-system.webp')} alt={DIAGRAM_ALT.system} width={680} height={378} unoptimized className="h-auto w-full sm:ml-[8.6%] sm:w-[74.1%] lg:-mt-2" />
+              <Image src={src('diagram-daynight.webp')} alt={DIAGRAM_ALT.daynight} width={517} height={227} unoptimized className="mt-2 h-auto w-full sm:mt-1 sm:ml-[22.8%] sm:w-[54.3%] lg:mt-3" />
             </div>
-            <dl className="space-y-4 sm:space-y-[23px] sm:pt-[13px]">
+            <dl className="space-y-4 sm:space-y-[23px] sm:pt-3">
               {OPS.map(([t, a, b, teal]) => (
                 <div key={t}>
                   <dt className="text-[12.5px] leading-[18px] font-bold" style={{ color: teal ? TEAL : INK }}>{t}</dt>
@@ -187,7 +187,7 @@ function OverviewSlide() {
           </ul>
         </section>
       </div>
-      <Note>※ 절감액은 위 가정에 따른 산출 예시이며 단지 조건에 따라 달라집니다</Note>
+      <Note className="lg:mt-5">※ 절감액은 위 가정에 따른 산출 예시이며 단지 조건에 따라 달라집니다</Note>
     </div>
   );
 }
@@ -208,12 +208,11 @@ function StructureSlide() {
               {GATES.map((g) => (
                 <li key={g} className="flex h-28 flex-col items-center rounded-xl border border-[#d5e3e5] bg-white pt-[17px] text-center">
                   <svg viewBox="0 0 50 36" width={50} height={36} aria-hidden="true">
-                    <rect width={50} height={36} rx={6} fill="#d5e3e5" />
                     <circle cx={25} cy={15} r={9} fill={GRAY} />
                     <rect x={12} y={26} width={26} height={10} rx={5} fill={GRAY} />
                   </svg>
                   <span className="mt-3.5 text-xs font-bold whitespace-nowrap" style={{ color: GRAY }}>{g} 초소</span>
-                  <span className="mt-0.5 text-[10px] whitespace-nowrap" style={{ color: MUTED }}>경비원 상주</span>
+                  <span className="mt-1 text-[10px] whitespace-nowrap" style={{ color: MUTED }}>경비원 상주</span>
                 </li>
               ))}
             </ul>
@@ -273,7 +272,7 @@ function EffectSlide() {
           <p className="px-6 text-sm font-bold" style={{ color: INK }}>경비 인력 2명 절감 시 누적 인건비</p>
           <p className="sr-only">{BARS_SR}</p>
           <Bars big />
-          <p className="mt-2 px-6 text-[10px] break-keep" style={{ color: MUTED }}>{FOOT}: 이전 서비스소개서 산출</p>
+          <p className="mt-2.5 px-6 text-[10px] break-keep" style={{ color: MUTED }}>{FOOT}: 이전 서비스소개서 산출</p>
         </div>
         <div>
           <div className="relative">
@@ -282,16 +281,16 @@ function EffectSlide() {
           </div>
           <ul className="mt-3 space-y-2.5">
             {EFFECT_ROWS.map((e) => (
-              <li key={e.title} className="relative rounded-xl border border-[#d5e3e5] bg-white py-[11px] pr-4 pl-6 lg:min-h-[70px]">
+              <li key={e.title} className="relative rounded-xl border border-[#d5e3e5] bg-white py-[11px] pr-4 pl-[23px] lg:min-h-[70px]">
                 <span aria-hidden="true" className="absolute -inset-y-px -left-px w-1.5 rounded-[3px]" style={{ background: e.c }} />
                 <p className="text-sm font-bold" style={{ color: e.c }}>{e.title}</p>
-                <p className="mt-1 text-xs break-keep" style={{ color: GRAY }}>{e.desc}</p>
+                <p className="mt-1.5 text-xs break-keep" style={{ color: GRAY }}>{e.desc}</p>
               </li>
             ))}
           </ul>
         </div>
       </div>
-      <Banner>인력 운영은 효율적으로, 단지 보안과 브랜드 가치는 더 높게.</Banner>
+      <Banner className="mt-3.5 lg:mt-3">인력 운영은 효율적으로, 단지 보안과 브랜드 가치는 더 높게.</Banner>
     </div>
   );
 }
