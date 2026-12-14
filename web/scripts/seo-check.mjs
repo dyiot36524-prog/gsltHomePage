@@ -99,6 +99,11 @@ for (const route of ROUTES) {
   if (!canonical) notes.push('canonical 없음');
   if (title && !title.includes(BRAND_QUERY)) notes.push(`제목에 '${BRAND_QUERY}' 없음`);
   if (route === '/' && title && !title.startsWith(BRAND_QUERY)) notes.push(`홈 제목이 '${BRAND_QUERY}'로 시작하지 않음`);
+  // 큰 제목은 한 페이지에 하나, 그림에는 설명 글(꾸밈 그림은 alt="") — SEO 점검 보고서의 페이지 기본 요소·이미지 항목
+  const h1 = (body.match(/<h1[\s>]/g) || []).length;
+  if (h1 !== 1) notes.push(`h1 ${h1}개`);
+  const noAlt = [...body.matchAll(/<img\b[^>]*>/g)].filter((m) => !/\salt=/.test(m[0])).length;
+  if (noAlt) notes.push(`alt 없는 그림 ${noAlt}개`);
 
   // 설명이 페이지마다 같으면 검색엔진이 어느 쪽을 보여줄지 정하지 못한다.
   if (desc) {

@@ -1,6 +1,8 @@
 import { SITE, COMPANY, FURNITURE, KAKAO, SOLUTIONS } from '@/lib/site';
 import { FIELDS } from '@/lib/fields';
 import { SCENES } from '@/lib/scenes';
+import { SPACE_SOLUTIONS } from '@/lib/space-solutions';
+import { SPACE_NAMES, SPACE_LABEL } from '@/lib/space-names';
 import { getAllPosts, getMenuVisibility, isPress, postTime } from '@/lib/posts';
 
 /**
@@ -51,6 +53,7 @@ export async function GET() {
   ).join('\n');
 
   const fields = FIELDS.map((f) => `- [${f.keyword}](${SITE.url}/solutions/${f.slug}): ${f.lead}`).join('\n');
+  const spaces = SPACE_SOLUTIONS.map((s) => `- [${SPACE_NAMES[s.slug].name}](${SITE.url}/solutions/${s.slug}): ${s.description}`).join('\n');
   const scenes = SCENES.map((s) => `- [${s.keyword}](${SITE.url}/siot/${s.slug}): ${s.description}`).join('\n');
 
   const body = `# ${SITE.nameKo} (${SITE.name})
@@ -117,6 +120,12 @@ ${scenes}
 분야마다 이 공간에서 생기는 문제, 짓는 방식, 붙는 장비, 자주 묻는 질문을 한 장에 정리했다.
 
 ${fields}
+
+## ${SPACE_LABEL}
+
+공간 유형별 구성 안내(한국어). 모아 보기: ${SITE.url}/solutions
+
+${spaces}
 
 ## 검증된 성과
 

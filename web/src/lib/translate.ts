@@ -232,6 +232,9 @@ function fieldsOf(p: Post, full: boolean): Fields {
   return f;
 }
 
+/** 이름 칸 번역에 덧붙은 한국어 원어 괄호를 뗀다 — 'Economist (이코노미스트)'가 중국어 소식 목록에 그대로 찍혔다(2026-12 seo-check). */
+const dropKoParen = (s: string) => s.replace(/\s*[(（][^()（）]*[가-힣][^()（）]*[)）]/g, '').trim() || s;
+
 /** 번역을 글에 입힌다. 원본 객체는 건드리지 않는다(같은 목록을 다른 곳도 읽는다). */
 function applied(p: Post, t: Fields): Post {
   const q: Post = { ...p };
@@ -242,11 +245,11 @@ function applied(p: Post, t: Fields): Post {
     const names = t.files;
     q.attachments = p.attachments.map((a, i) => (a ? { ...a, name: names[i] || a.name } : a));
   }
-  if (t.outlet !== undefined) q.outlet = t.outlet;
-  if (t.reporter !== undefined) q.reporter = t.reporter;
+  if (t.outlet !== undefined) q.outlet = dropKoParen(t.outlet);
+  if (t.reporter !== undefined) q.reporter = dropKoParen(t.reporter);
   if (t.mirrors && Array.isArray(p.mirrors)) {
     const labels = t.mirrors;
-    q.mirrors = p.mirrors.map((m, i) => (m ? { ...m, label: labels[i] || m.label } : m));
+    q.mirrors = p.mirrors.map((m, i) => (m ? { ...m, label: labels[i] ? dropKoParen(labels[i]) : m.label } : m));
   }
   return q;
 }

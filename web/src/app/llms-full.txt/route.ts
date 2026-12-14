@@ -1,6 +1,8 @@
 import { SITE, COMPANY, FURNITURE, KAKAO, SOLUTIONS } from '@/lib/site';
 import { FIELDS } from '@/lib/fields';
 import { SCENES } from '@/lib/scenes';
+import { SPACE_SOLUTIONS } from '@/lib/space-solutions';
+import { SPACE_NAMES, SPACE_LABEL } from '@/lib/space-names';
 import { FAQ_GROUPS } from '@/lib/faq';
 import { getKnowledge } from '@/lib/knowledge';
 import { getAllPosts, getMenuVisibility, hasBody, isPress, postDateLabel, postTime } from '@/lib/posts';
@@ -98,6 +100,14 @@ export async function GET() {
           f.faq.map((q) => `**Q. ${q.q}**\nA. ${q.a}`).join('\n\n'),
         ].join('\n\n'),
       ).join('\n\n'),
+    ),
+  );
+
+  parts.push(
+    section(
+      SPACE_LABEL,
+      `공간 유형별 구성 안내(한국어) — 모아 보기 ${SITE.url}/solutions\n\n` +
+        SPACE_SOLUTIONS.map((s) => `### ${SPACE_NAMES[s.slug].name}${SPACE_NAMES[s.slug].dev ? ' (개발 중)' : ''} — ${SITE.url}/solutions/${s.slug}\n\n${s.lead}`).join('\n\n'),
     ),
   );
 
