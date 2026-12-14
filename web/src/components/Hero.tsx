@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Image from 'next/image';
 import Chat from '@/components/Chat';
+import { startGateScene, GATE_BURST_MS } from '@/components/hero-gate-scene';
 import type { Locale } from '@/i18n/config';
 import type { HomeMessages } from '@/i18n/messages/home';
 import type { ChatMessages } from '@/i18n/messages/chat';
@@ -69,8 +71,11 @@ export default function Hero({
   const chatRef = useRef<HTMLDivElement>(null);
   const dimRef = useRef<HTMLDivElement>(null);
   const gateRef = useRef<HTMLDivElement>(null);
-  const gateBarRef = useRef<HTMLDivElement>(null);
-  const orbRef = useRef<HTMLCanvasElement>(null);
+  const gateBarRef = useRef<HTMLSpanElement>(null);
+  const gateSceneRef = useRef<HTMLCanvasElement>(null);
+  const gatePctRef = useRef<HTMLElement>(null);
+  const gateMetaRef = useRef<HTMLDivElement>(null);
+  const gateLogRef = useRef<HTMLDivElement>(null);
   /** 대화 중에는 스크롤이 흔들려도 상담판을 붙잡는다. ref로 두는 이유는 paint()가
       매 프레임 도는 rAF 루프 안에 있어 리렌더를 유발하면 안 되기 때문이다. */
   const engagedRef = useRef(false);
@@ -111,17 +116,23 @@ export default function Hero({
 
     /* ── 첫 진입 로딩 게이트 ──
        영상이 8MB(2560)라 회선이 느리면 진입 직후 스크롤해도 한참 움직이지 않는다.
-       그 사이를 빈 화면으로 두지 않고 받는 만큼을 막대로 보여 준다.
+       그 사이를 빈 화면으로 두지 않고 받는 만큼을 보여 준다.
 
        다만 **다 받을 때까지 막아 세우지는 않는다.** LTE에서 6초, 느린 4G에서는 40초가
        넘게 걸리는데 그동안 아무것도 못 하게 하면 로딩바가 문제를 옮길 뿐 없애지 못한다.
        그래서 상한(GATE_MAX_MS)을 두고, 넘으면 그냥 열어 준다 — 그때부터는 예전처럼
        구간 스트리밍으로 스크럽이 돌아간다(느리지만 동작한다).
 
-       한 세션에 한 번만 보인다. 두 번째 방문은 영상이 캐시에 있어 즉시 끝난다. */
+       **진짜 로딩일 때만 띄운다.** 숫자·막대·고리·건물 높이는 전부 영상을 실제로 받은 바이트
+       비율이고, 아래 기록 줄은 실제로 일어난 일과 그 시각이다(시간으로 채우는 연출 없음).
+       기다릴 것이 없거나 이미 화면이 보인 경우에는 띄우지 않는다 — 이미 본 세션(영상이 캐시에
+       있다) · 모션 최소화와 데이터 절약/2G(영상을 통째로 받지 않는다) · 페이지가 그려지고 0.8초
+       넘게 지나서야 스크립트가 돈 느린 회선(읽던 화면을 덮게 된다, 실측 느린 4G: 그림 1.4초 →
+       게이트 5.2초). 문서 첫 로드의 판정은 RootDocument가 html.no-gate로 미리 걸어 둔다. */
     const GATE_MAX_MS = 4500;
+    const html = document.documentElement;
     const gate = gateRef.current;
-    const gateBar = gateBarRef.current;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const seen = (() => {
       try {
         return sessionStorage.getItem('hero-gate') === '1';
@@ -129,126 +140,53 @@ export default function Hero({
         return false;
       }
     })();
-    let gateOpen = seen || stingy || !gate;
+    let gateOpen = seen || stingy || reduce || html.classList.contains('no-gate') || !gate;
+    const scene = !gateOpen && gateSceneRef.current ? startGateScene(gateSceneRef.current) : null;
+    const mb = (n: number) => (n / 1048576).toFixed(1);
+    let shownPct = 0;
 
-    const openGate = () => {
+    /** 실제로 일어난 일만 적는다. 시각은 페이지 요청 시점부터의 경과다. */
+    const gateLog = (tag: string, msg: string) => {
+      const box = gateLogRef.current;
+      if (!box || gateOpen) return;
+      const line = document.createElement('div');
+      line.textContent = `T+${(performance.now() / 1000).toFixed(2)}s  ${tag.padEnd(5)} ${msg}`;
+      box.append(line);
+    };
+
+    const openGate = (why?: string) => {
       if (gateOpen) return;
+      if (why) gateLog('OPEN', why);
       gateOpen = true;
       try {
         sessionStorage.setItem('hero-gate', '1');
       } catch { /* 사파리 프라이빗 등 — 못 써도 동작에 지장 없다 */ }
-      if (orbRaf) cancelAnimationFrame(orbRaf);
       if (!gate) return;
-      gate.style.opacity = '0';
-      gate.style.pointerEvents = 'none';
-      window.setTimeout(() => gate.remove(), 500);
+      // 지은 데까지의 건물이 흩어지는 동안 게이트가 걷힌다(.is-leaving 페이드)
+      scene?.finish();
+      gate.classList.add('is-leaving');
+      window.setTimeout(() => {
+        scene?.stop();
+        gate.remove();
+        // 같은 세션에서 홈으로 다시 오면(클라이언트 이동) 새 게이트가 한 프레임도 비치지 않게
+        html.classList.add('no-gate');
+      }, GATE_BURST_MS);
     };
 
-    const onProgress = (r: number) => {
-      if (gateBar) gateBar.style.transform = `scaleX(${Math.min(1, r).toFixed(3)})`;
+    const onProgress = (r: number, got = 0, total = 0) => {
+      const v = Math.min(1, r);
+      shownPct = Math.floor(v * 100);
+      if (gateBarRef.current) gateBarRef.current.style.transform = `scaleX(${v.toFixed(3)})`;
+      if (gatePctRef.current) gatePctRef.current.textContent = `${shownPct}%`;
+      if (gateMetaRef.current && total) gateMetaRef.current.textContent = `${mb(got)} / ${mb(total)} MB`;
+      scene?.progress(v);
     };
-
-    /* ── 게이트의 입자 스퀘어클 ──
-       점을 경위선 격자로 뿌리면 자오선이 줄무늬로 드러나 '입자 구름'이 아니라
-       '와이어프레임 지구본'으로 보인다(처음에 그렇게 만들었다가 고쳤다).
-       황금각 나선으로 구면에 고르게 뿌린 뒤, 초타원 노름으로 나눠 둥근 사각면 위로
-       밀어 올린다. 지수를 시간에 따라 흔들면 구와 각진 사각 사이를 오간다.
-
-       DOM 요소 수백 개 대신 캔버스 하나를 쓴다. 점이 2,200개라 요소로 만들면
-       레이아웃·합성 비용이 그대로 초기 로딩을 갉아먹는데, 지금 이 화면은
-       "느려서 보여 주는 화면"이라 그 비용을 낼 이유가 없다. */
-    let orbRaf = 0;
-    const startOrb = () => {
-      const cv = orbRef.current;
-      if (!cv) return;
-      const ctx = cv.getContext('2d');
-      if (!ctx) return;
-
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const size = 260;
-      cv.width = size * dpr;
-      cv.height = size * dpr;
-      ctx.scale(dpr, dpr);
-
-      // 황금각 나선 — 이웃 점이 같은 선 위에 놓이지 않아 격자가 생기지 않는다
-      const N = 2200;
-      const GOLDEN = Math.PI * (3 - Math.sqrt(5));
-      const base: { x: number; y: number; z: number }[] = [];
-      for (let i = 0; i < N; i++) {
-        const y = 1 - (2 * i + 1) / N;
-        const r = Math.sqrt(Math.max(0, 1 - y * y));
-        const th = i * GOLDEN;
-        base.push({ x: r * Math.cos(th), y, z: r * Math.sin(th) });
-      }
-
-      const R = size * 0.33;
-      const cx = size / 2;
-      const cy = size / 2;
-      let t = 0;
-      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      const draw = () => {
-        // m이 2면 구, 커질수록 각진 사각이 된다
-        const m = 3.4 + Math.sin(t * 0.7) * 1.5;
-        const ry = t * 0.62;
-        const rx = 0.38 + Math.sin(t * 0.45) * 0.14;
-        const cosY = Math.cos(ry), sinY = Math.sin(ry);
-        const cosX = Math.cos(rx), sinX = Math.sin(rx);
-
-        ctx.clearRect(0, 0, size, size);
-        ctx.globalCompositeOperation = 'lighter';
-
-        for (const p0 of base) {
-          // 초타원 노름으로 나눠 둥근 사각면 위로 민다
-          const norm = Math.pow(
-            Math.pow(Math.abs(p0.x), m) + Math.pow(Math.abs(p0.y), m) + Math.pow(Math.abs(p0.z), m),
-            1 / m,
-          );
-          const k = norm > 0 ? 1 / norm : 0;
-          const x0 = p0.x * k, y0 = p0.y * k, z0 = p0.z * k;
-
-          const x1 = x0 * cosY + z0 * sinY;
-          const z1 = -x0 * sinY + z0 * cosY;
-          const y2 = y0 * cosX - z1 * sinX;
-          const z2 = y0 * sinX + z1 * cosX;
-
-          const persp = 1 / (2.05 - z2 * 0.5);
-          const sx = cx + x1 * R * persp * 2.05;
-          const sy = cy + y2 * R * persp * 2.05;
-
-          const depth = (z2 + 1) / 2; // 0 뒤 · 1 앞
-          // 실루엣 강조 — 중심에서 멀수록(=시선과 면이 나란할수록) 점이 몰려 보인다
-          const dx = (sx - cx) / R, dy = (sy - cy) / R;
-          const rim = Math.min(1, Math.sqrt(dx * dx + dy * dy) / 1.75);
-          const alpha = (0.11 + depth * 0.34) * (0.24 + Math.pow(rim, 1.5) * 1.7);
-          if (alpha < 0.015) continue;
-
-          // 앞쪽 청록(gslt-400) → 뒤쪽 밝은 파랑
-          ctx.fillStyle =
-            `rgba(${Math.round(70 + depth * 30)}, ${Math.round(178 + depth * 55)}, ` +
-            `${Math.round(248 - depth * 30)}, ${Math.min(1, alpha).toFixed(3)})`;
-          ctx.fillRect(sx, sy, 1.25 + depth * 0.6, 1.25 + depth * 0.6);
-        }
-
-        ctx.globalCompositeOperation = 'source-over';
-      };
-
-      if (still) {
-        t = 1.1;
-        draw();
-        return;
-      }
-      const frame = () => {
-        t += 0.0055;
-        draw();
-        orbRaf = requestAnimationFrame(frame);
-      };
-      orbRaf = requestAnimationFrame(frame);
-    };
-    if (!gateOpen) startOrb();
 
     if (gateOpen && gate) gate.remove();
-    else window.setTimeout(openGate, GATE_MAX_MS);
+    else {
+      gateLog('PAGE', 'ready');
+      window.setTimeout(() => openGate(`limit ${GATE_MAX_MS / 1000}s · ${shownPct}%`), GATE_MAX_MS);
+    }
 
     const cacheWholeFile = () => {
       // 데이터 절약 모드·저속 회선에서는 통째로 받지 않는다. 마크업의 preload="metadata"가
@@ -270,6 +208,8 @@ export default function Hero({
           const res = await fetch(src, { signal: controller.signal });
           if (!res.ok || !res.body) return;
           const total = Number(res.headers.get('content-length')) || 0;
+          const began = performance.now();
+          gateLog('VIDEO', `${src.split('/').pop()} · ${total ? `${mb(total)} MB` : 'size ?'}`);
           const reader = res.body.getReader();
           // BlobPart로 넘기려면 ArrayBuffer 기반임이 확정돼야 한다.
           // Uint8Array<ArrayBufferLike>는 SharedArrayBuffer일 수도 있어 타입이 좁혀지지 않는다.
@@ -281,10 +221,11 @@ export default function Hero({
             if (!value) continue;
             chunks.push(value.slice().buffer as ArrayBuffer);
             got += value.byteLength;
-            if (total) onProgress(got / total);
+            if (total) onProgress(got / total, got, total);
           }
           if (disposed) return;
-          onProgress(1);
+          onProgress(1, got, total || got);
+          gateLog('DONE', `${mb(got)} MB · ${((performance.now() - began) / 1000).toFixed(1)}s`);
           blobUrl = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }));
           // 바로 갈아끼우지 않는다. src를 바꾸면 요소가 리셋돼 메타데이터를 다시 읽는 동안
           // frame 0으로 돌아가는데, 그 순간 사용자가 스크롤 중이면 한 프레임 깜빡인다
@@ -466,6 +407,7 @@ export default function Hero({
     return () => {
       disposed = true;
       controller.abort();
+      scene?.stop();
       // Blob URL을 놓아주지 않으면 영상 크기만큼(6~15MB) 메모리가 그대로 남는다.
       if (blobUrl) URL.revokeObjectURL(blobUrl);
       if (raf) cancelAnimationFrame(raf);
@@ -530,8 +472,9 @@ export default function Hero({
         `}</style>
       </noscript>
 
-      {/* 첫 진입 로딩 게이트. JS가 없거나 이미 본 세션이면 마운트 직후 제거된다.
-          영상 위가 아니라 무대 밖 최상단에 두어, 히어로 내부 레이어 순서에 영향을 주지 않는다. */}
+      {/* 첫 진입 로딩 게이트. JS가 없거나·이미 본 세션이거나·기다릴 영상이 없으면 뜨지 않는다(위 effect 설명).
+          영상 위가 아니라 무대 밖 최상단에 두어, 히어로 내부 레이어 순서에 영향을 주지 않는다.
+          숫자·막대·기록 줄은 화면 읽기 프로그램에 계속 읽히면 시끄러워 숨기고, 인사말 하나만 읽힌다. */}
       <div
         ref={gateRef}
         className="hero-gate"
@@ -539,16 +482,27 @@ export default function Hero({
         aria-live="polite"
         aria-label={t.gateAria}
       >
-        <div className="flex flex-col items-center px-8">
-          {/* 입자 스퀘어클. 회전하면서 형태가 둥근 사각과 구 사이를 오간다.
-              가장자리에 입자가 몰려 테두리가 빛나고 속은 비어 어둡다. */}
-          <div className="hero-gate-orb-wrap">
-            <canvas ref={orbRef} aria-hidden="true" className="hero-gate-orb" />
-          </div>
-          <p className="hero-gate-label mt-1 text-sm text-white/70 break-keep text-center">
-            {t.gateLabel}
-          </p>
-          <span className="hero-gate-rail mt-6">
+        <canvas ref={gateSceneRef} aria-hidden="true" className="hero-gate-scene" />
+        <div className="hero-gate-hud" aria-hidden="true">
+          <i className="hero-gate-corner tl" />
+          <i className="hero-gate-corner tr" />
+          <i className="hero-gate-corner bl" />
+          <i className="hero-gate-corner br" />
+          <Image
+            src="/img/gslt-logo-white.png"
+            alt=""
+            width={120}
+            height={32}
+            loading="eager"
+            className="hero-gate-logo"
+          />
+          <div className="hero-gate-meta" ref={gateMetaRef} />
+          <div className="hero-gate-log" ref={gateLogRef} />
+        </div>
+        <div className="hero-gate-center">
+          <b className="hero-gate-pct" ref={gatePctRef} aria-hidden="true">0%</b>
+          <p className="hero-gate-label break-keep">{t.gateLabel}</p>
+          <span className="hero-gate-rail">
             <span className="hero-gate-bar" ref={gateBarRef} />
           </span>
         </div>

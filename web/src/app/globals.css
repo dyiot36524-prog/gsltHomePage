@@ -176,81 +176,38 @@ body {
   position: fixed;
   inset: 0;
   z-index: 60;
-  display: grid;
-  place-items: center;
-  background: #05070c;
-  transition: opacity .45s ease;
+  background: #030608;
+  color: #eef8fa;
+  font-variant-numeric: tabular-nums;
 }
-
-/* 입자 스퀘어클. 캔버스 크기는 JS가 dpr까지 반영해 잡고, 여기서는 표시 크기만 정한다. */
-/* 구체 뒤의 은은한 후광. 점만으로는 빛이 번지지 않아 선으로만 읽힌다. */
-.hero-gate-orb-wrap {
-  position: relative;
-  display: grid;
-  place-items: center;
-}
-
-.hero-gate-orb-wrap::before {
-  content: '';
-  position: absolute;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%,
-      rgba(40, 184, 197, .34) 0%,
-      rgba(37, 99, 235, .20) 38%,
-      transparent 70%);
-  filter: blur(18px);
-  animation: gate-breathe 3.8s ease-in-out infinite;
-}
-
-.hero-gate-orb {
-  position: relative;
-  width: 260px;
-  height: 260px;
-  /* 점을 조금 번지게 해 '빛나는 입자'로 읽히게 한다 */
-  filter: drop-shadow(0 0 6px rgba(76, 195, 210, .75));
-  /* 캔버스 자체가 이미 가장자리로 갈수록 옅어지지만, 사각 경계가 드러나지 않도록
-     한 겹 더 부드럽게 지운다. */
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 55%, transparent 78%);
-  mask-image: radial-gradient(circle at 50% 50%, #000 55%, transparent 78%);
-}
-
-/* 문구는 구체 아래에서 조용히 숨 쉰다 */
-@keyframes gate-breathe {
-  0%, 100% { opacity: .5; }
-  50% { opacity: .95; }
-}
-
-.hero-gate-label {
-  animation: gate-breathe 2.6s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-gate-label { animation: none; opacity: .8; }
-}
-
-.hero-gate-rail {
-  display: block;
-  width: min(18rem, 60vw);
-  height: 2px;
-  background: rgba(255, 255, 255, .14);
-  overflow: hidden;
-}
-
+/* 걷힐 때: 건물이 흩어지는 동안(GATE_BURST_MS) 뒤의 히어로가 드러난다 */
+.hero-gate.is-leaving { opacity: 0; pointer-events: none; transition: opacity .6s ease-in .15s; }
+.hero-gate-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-gate-hud { position: absolute; inset: 0; pointer-events: none; }
+.hero-gate-corner { position: absolute; width: 28px; height: 28px; border: 1px solid rgba(63, 208, 222, .45); }
+.hero-gate-corner.tl { left: 14px; top: 14px; border-right: 0; border-bottom: 0; }
+.hero-gate-corner.tr { right: 14px; top: 14px; border-left: 0; border-bottom: 0; }
+.hero-gate-corner.bl { left: 14px; bottom: 14px; border-right: 0; border-top: 0; }
+.hero-gate-corner.br { right: 14px; bottom: 14px; border-left: 0; border-top: 0; }
+.hero-gate-logo { position: absolute; left: 34px; top: 30px; height: 22px; width: auto; }
+.hero-gate-meta { position: absolute; right: 34px; top: 32px; font-size: 13px; color: #3fd0de; }
+.hero-gate-log { position: absolute; left: 34px; bottom: 34px; font-size: 13px; line-height: 1.7; color: rgba(238, 248, 250, .5); white-space: pre; }
+.hero-gate-log div:last-child { color: #3fd0de; }
+.hero-gate-center { position: absolute; left: 50%; bottom: 4vh; transform: translateX(-50%); text-align: center; width: max-content; max-width: 90vw; }
+.hero-gate-pct { display: block; font-size: clamp(40px, 7vw, 64px); font-weight: 700; line-height: 1; text-shadow: 0 0 24px rgba(63, 208, 222, .55); }
+.hero-gate-label { margin: 8px 0 0; font-size: 13px; color: rgba(238, 248, 250, .75); }
+.hero-gate-rail { display: block; width: min(320px, 70vw); height: 2px; margin: 14px auto 0; background: rgba(63, 208, 222, .15); overflow: hidden; }
 /* 받은 바이트 비율을 그대로 그린다. 가짜로 채우는 막대는 100%에 닿고도 기다리게 만든다. */
-.hero-gate-bar {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: #4cc3d2;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform .2s linear;
+.hero-gate-bar { display: block; width: 100%; height: 100%; background: #3fd0de; box-shadow: 0 0 12px #3fd0de; transform: scaleX(0); transform-origin: left center; transition: transform .2s linear; }
+@media (max-width: 640px) {
+  .hero-gate-log { right: 34px; bottom: auto; top: 64px; font-size: 12px; }
+  .hero-gate-meta { top: 33px; font-size: 12px; }
 }
 
-/* JS가 없으면 게이트를 걷어 줄 주체가 없다. 아예 띄우지 않는다. */
-html:not(.js-hero) .hero-gate { display: none; }
+/* JS가 없으면 게이트를 걷어 줄 주체가 없다. 기다릴 것이 없을 때(no-gate)·모션 최소화도 띄우지 않는다. */
+html:not(.js-hero) .hero-gate,
+html.no-gate .hero-gate { display: none; }
+@media (prefers-reduced-motion: reduce) { .hero-gate { display: none; } }
 
 /* 상담 구간 감광. 필름용 hero-veil은 아래에서 위로 옅어지는 그라디언트라 화면 중단이
    밝게 남는다. 상담판은 그 높이까지 글자를 올리므로 전면을 고르게 눌러 준다.
