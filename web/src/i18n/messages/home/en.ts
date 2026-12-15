@@ -2,8 +2,6 @@ import type { ko } from './ko';
 
 export const en: typeof ko = {
   hero: {
-    gateAria: 'Preparing the page',
-    gateLabel: 'Thank you for visiting GSLT',
     title: {
       setup: 'From custom space design to device deployment,',
       lines: [

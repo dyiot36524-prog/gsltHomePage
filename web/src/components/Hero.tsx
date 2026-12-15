@@ -1,9 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import Image from 'next/image';
 import Chat from '@/components/Chat';
-import { startGateScene, GATE_BURST_MS } from '@/components/hero-gate-scene';
 import type { Locale } from '@/i18n/config';
 import type { HomeMessages } from '@/i18n/messages/home';
 import type { ChatMessages } from '@/i18n/messages/chat';
@@ -70,12 +68,7 @@ export default function Hero({
   const descRef = useRef<HTMLParagraphElement>(null);
   const chatRef = useRef<HTMLDivElement>(null);
   const dimRef = useRef<HTMLDivElement>(null);
-  const gateRef = useRef<HTMLDivElement>(null);
-  const gateBarRef = useRef<HTMLSpanElement>(null);
-  const gateSceneRef = useRef<HTMLCanvasElement>(null);
-  const gatePctRef = useRef<HTMLElement>(null);
-  const gateMetaRef = useRef<HTMLDivElement>(null);
-  const gateLogRef = useRef<HTMLDivElement>(null);
+  const hdRef = useRef<HTMLVideoElement>(null);
   /** 대화 중에는 스크롤이 흔들려도 상담판을 붙잡는다. ref로 두는 이유는 paint()가
       매 프레임 도는 rAF 루프 안에 있어 리렌더를 유발하면 안 되기 때문이다. */
   const engagedRef = useRef(false);
@@ -100,144 +93,106 @@ export default function Hero({
     // (배포본 실측: 대기 후 스크롤 = 버퍼 9.93s·탐색 15~26ms / 진입 직후 스크롤 = 버퍼 0.35s)
     //
     // 그래서 video 요소의 로딩에 맡기지 않고 fetch로 파일 전체를 따로 받는다. 이 다운로드는
-    // 사용자가 아무리 스크럽해도 중단되지 않는다. 다 받으면 Blob URL로 갈아끼워 이후 모든
-    // 탐색이 메모리에서 끝난다. 화질은 그대로 두고 랙만 없앤다.
+    // 사용자가 아무리 스크럽해도 중단되지 않는다. 다 받은 파일만 Blob URL로 물려, 모든 탐색이
+    // 메모리에서 끝난다(아래 '가벼운 영상 먼저' 참고).
     const controller = new AbortController();
-    let blobUrl = '';
-    let fetched = false;
-    /** 파일 전체가 메모리에 올라왔는가. 그 전까지는 탐색이 네트워크로 나간다. */
+    const hd = hdRef.current;
+    /** 지금 스크럽하는 요소. 가벼운 영상을 물린 video에서, 선명한 영상이 준비되면 hd로 넘어간다. */
+    let active: HTMLVideoElement = video;
+    /** active의 파일이 메모리에 통째로 올라와 있는가. **아니면 탐색하지 않는다** — 네트워크로 나가는
+        탐색 하나하나가 곧 끊김이다. 그동안 영상은 첫 장면(poster)에 머문다. */
     let memoryBacked = false;
-    /** 받아는 뒀고, 스크럽이 멈추는 틈을 기다리는 중 */
-    let pendingSwap = false;
+    const blobs: string[] = [];
 
     const conn = (navigator as Navigator & { connection?: NetworkInfo }).connection;
     const stingy =
       conn?.saveData === true || conn?.effectiveType === 'slow-2g' || conn?.effectiveType === '2g';
 
-    /* ── 첫 진입 로딩 게이트 ──
-       영상이 8MB(2560)라 회선이 느리면 진입 직후 스크롤해도 한참 움직이지 않는다.
-       그 사이를 빈 화면으로 두지 않고 받는 만큼을 보여 준다.
+    /* ── 끊김 없는 스크럽: 가벼운 영상 먼저, 선명한 영상은 뒤에서 ──
+       예전에는 원본(3~8MB)을 다 받을 때까지 전체 화면 로딩으로 막아 세웠다. 4G 데스크톱에서는
+       6초를 세워 두고도 절반도 못 받은 채 열려, 결국 네트워크 탐색으로 끊겼다(2026-12 실측).
+       지금은 같은 장면을 작게 다시 뽑은 가벼운 영상(640px 0.9MB · 854px 1.0MB, 15fps)을 먼저
+       통째로 받아(4G 약 1초) 그것으로 스크럽하고, 원본은 뒤에서 받아 다 오면 두 번째 요소에 물려
+       지금 장면에 맞춘 뒤 드러낸다. 처음 몇 초는 덜 선명하지만 어느 순간에도 끊기지 않는다.
+       데이터 절약·2G에서는 가벼운 영상으로 끝낸다. */
+    const LITE = window.matchMedia('(max-width: 767px)').matches
+      ? '/img/hero-v3-lite-640.mp4'
+      : '/img/hero-v3-lite-854.mp4';
+    // <source>의 media 조건을 브라우저와 같은 규칙(위에서부터 처음 맞는 것)으로 고른다
+    const full = [...video.querySelectorAll('source')].find((s) => !s.media || window.matchMedia(s.media).matches)?.src;
 
-       다만 **다 받을 때까지 막아 세우지는 않는다.** LTE에서 6초, 느린 4G에서는 40초가
-       넘게 걸리는데 그동안 아무것도 못 하게 하면 로딩바가 문제를 옮길 뿐 없애지 못한다.
-       그래서 상한(GATE_MAX_MS)을 두고, 넘으면 그냥 열어 준다 — 그때부터는 예전처럼
-       구간 스트리밍으로 스크럽이 돌아간다(느리지만 동작한다).
-
-       **진짜 로딩일 때만 띄운다.** 숫자·막대·고리·건물 높이는 전부 영상을 실제로 받은 바이트
-       비율이고, 아래 기록 줄은 실제로 일어난 일과 그 시각이다(시간으로 채우는 연출 없음).
-       기다릴 것이 없거나 이미 화면이 보인 경우에는 띄우지 않는다 — 이미 본 세션(영상이 캐시에
-       있다) · 모션 최소화와 데이터 절약/2G(영상을 통째로 받지 않는다) · 페이지가 그려지고 0.8초
-       넘게 지나서야 스크립트가 돈 느린 회선(읽던 화면을 덮게 된다, 실측 느린 4G: 그림 1.4초 →
-       게이트 5.2초). 문서 첫 로드의 판정은 RootDocument가 html.no-gate로 미리 걸어 둔다. */
-    const GATE_MAX_MS = 4500;
-    const html = document.documentElement;
-    const gate = gateRef.current;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const seen = (() => {
-      try {
-        return sessionStorage.getItem('hero-gate') === '1';
-      } catch {
-        return false;
-      }
-    })();
-    let gateOpen = seen || stingy || reduce || html.classList.contains('no-gate') || !gate;
-    const scene = !gateOpen && gateSceneRef.current ? startGateScene(gateSceneRef.current) : null;
-    const mb = (n: number) => (n / 1048576).toFixed(1);
-    let shownPct = 0;
-
-    /** 실제로 일어난 일만 적는다. 시각은 페이지 요청 시점부터의 경과다. */
-    const gateLog = (tag: string, msg: string) => {
-      const box = gateLogRef.current;
-      if (!box || gateOpen) return;
-      const line = document.createElement('div');
-      line.textContent = `T+${(performance.now() / 1000).toFixed(2)}s  ${tag.padEnd(5)} ${msg}`;
-      box.append(line);
+    const toUrl = (b: Blob) => {
+      const blobUrl = URL.createObjectURL(b);
+      blobs.push(blobUrl);
+      return blobUrl;
     };
-
-    const openGate = (why?: string) => {
-      if (gateOpen) return;
-      if (why) gateLog('OPEN', why);
-      gateOpen = true;
-      try {
-        sessionStorage.setItem('hero-gate', '1');
-      } catch { /* 사파리 프라이빗 등 — 못 써도 동작에 지장 없다 */ }
-      if (!gate) return;
-      // 지은 데까지의 건물이 흩어지는 동안 게이트가 걷힌다(.is-leaving 페이드)
-      scene?.finish();
-      gate.classList.add('is-leaving');
-      window.setTimeout(() => {
-        scene?.stop();
-        gate.remove();
-        // 같은 세션에서 홈으로 다시 오면(클라이언트 이동) 새 게이트가 한 프레임도 비치지 않게
-        html.classList.add('no-gate');
-      }, GATE_BURST_MS);
+    const fetchWhole = async (url: string) => {
+      // 우선순위를 낮추지 않는다. 이 영상이 곧 첫 화면의 내용이다.
+      const res = await fetch(url, { signal: controller.signal });
+      if (!res.ok) throw new Error(`${res.status} ${url}`);
+      return toUrl(await res.blob());
     };
-
-    const onProgress = (r: number, got = 0, total = 0) => {
-      const v = Math.min(1, r);
-      shownPct = Math.floor(v * 100);
-      if (gateBarRef.current) gateBarRef.current.style.transform = `scaleX(${v.toFixed(3)})`;
-      if (gatePctRef.current) gatePctRef.current.textContent = `${shownPct}%`;
-      if (gateMetaRef.current && total) gateMetaRef.current.textContent = `${mb(got)} / ${mb(total)} MB`;
-      scene?.progress(v);
-    };
-
-    if (gateOpen && gate) gate.remove();
-    else {
-      gateLog('PAGE', 'ready');
-      window.setTimeout(() => openGate(`limit ${GATE_MAX_MS / 1000}s · ${shownPct}%`), GATE_MAX_MS);
-    }
-
-    const cacheWholeFile = () => {
-      // 데이터 절약 모드·저속 회선에서는 통째로 받지 않는다. 마크업의 preload="metadata"가
-      // 그대로 남아 duration은 잡히고, 스크럽은 구간별 range로 이어간다(느리지만 동작한다).
-      if (fetched || stingy) return;
-      fetched = true;
-      // <source>의 media 조건을 브라우저가 이미 평가해 고른 주소다. 우리가 다시 고르지 않는다.
-      const src = video.currentSrc;
-      if (!src) return;
-
-      // 우선순위를 낮추지 않는다. 이 영상이 곧 첫 화면의 내용이고, 늦게 받을수록
-      // 스크럽이 네트워크에 매달리는 시간이 길어진다. 낮췄을 때 4G에서 blob이
-      // 18초까지 밀려 초반 탐색이 2.7초씩 걸렸다.
-      // .blob()을 바로 부르지 않고 스트림을 직접 읽는다. 받은 바이트를 세어야
-      // 로딩 막대에 진짜 진행률을 그릴 수 있다. 가짜로 채워 넣는 막대는 느린 회선에서
-      // 100%에 도달한 뒤에도 한참 기다리게 만들어, 없느니만 못하다.
-      (async () => {
+    /** 가벼운 영상. RootDocument의 첫 스크립트가 HTML을 읽는 순간 받기 시작해 둔 것을 이어 쓴다 —
+        하이드레이션(4G 약 0.9초)까지 기다리면 그 뒤 Next의 페이지 미리받기 15건과 대역폭을 다툰다.
+        (<link rel=preload>를 fetch로 이어 쓰는 방식은 하이드레이션 중 끊겨 'Failed to fetch'가 났다.) */
+    const getLite = async () => {
+      const boot = (window as Window & { __heroLite?: { url: string; blob: Promise<Blob> } }).__heroLite;
+      if (boot?.url === LITE) {
         try {
-          const res = await fetch(src, { signal: controller.signal });
-          if (!res.ok || !res.body) return;
-          const total = Number(res.headers.get('content-length')) || 0;
-          const began = performance.now();
-          gateLog('VIDEO', `${src.split('/').pop()} · ${total ? `${mb(total)} MB` : 'size ?'}`);
-          const reader = res.body.getReader();
-          // BlobPart로 넘기려면 ArrayBuffer 기반임이 확정돼야 한다.
-          // Uint8Array<ArrayBufferLike>는 SharedArrayBuffer일 수도 있어 타입이 좁혀지지 않는다.
-          const chunks: BlobPart[] = [];
-          let got = 0;
-          for (;;) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            if (!value) continue;
-            chunks.push(value.slice().buffer as ArrayBuffer);
-            got += value.byteLength;
-            if (total) onProgress(got / total, got, total);
-          }
+          return toUrl(await boot.blob);
+        } catch { /* 아래에서 직접 받는다 */ }
+      }
+      return fetchWhole(LITE).catch(() => fetchWhole(LITE)).catch(() => '');
+    };
+    /** el에 메모리의 파일을 물리고 메타데이터가 오면 끝난다. src는 <source> 목록보다 우선한다. */
+    const attach = (el: HTMLVideoElement, url: string) =>
+      new Promise<void>((resolve) => {
+        el.addEventListener('loadedmetadata', () => resolve(), { once: true });
+        el.src = url;
+        el.load();
+      });
+    const seekTo = (el: HTMLVideoElement, t: number) =>
+      new Promise<void>((resolve) => {
+        el.addEventListener('seeked', () => resolve(), { once: true });
+        el.currentTime = t;
+      });
+
+    const loadAll = async () => {
+      try {
+        // 1) 가벼운 영상. 실패하면 원본으로 바로 간다(오는 동안은 첫 장면에 머문다).
+        const lite = await getLite();
+        if (disposed) return;
+        if (lite) {
+          await attach(video, lite);
           if (disposed) return;
-          onProgress(1, got, total || got);
-          gateLog('DONE', `${mb(got)} MB · ${((performance.now() - began) / 1000).toFixed(1)}s`);
-          blobUrl = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }));
-          // 바로 갈아끼우지 않는다. src를 바꾸면 요소가 리셋돼 메타데이터를 다시 읽는 동안
-          // frame 0으로 돌아가는데, 그 순간 사용자가 스크롤 중이면 한 프레임 깜빡인다
-          // (실측: 80ms 샘플 하나 분량이 매번 잡혔다). 스크럽이 멈춘 틈에 조용히 바꾼다.
-          pendingSwap = true;
-          if (!raf) applySwap();
-        } catch {
-          /* 중단·실패는 무시 — 기존 스트리밍 경로가 그대로 남는다 */
-        } finally {
-          openGate();
+          duration = video.duration;
+          memoryBacked = true;
+          kick();
+          if (stingy || !hd) return;
         }
-      })();
+        if (!full) return;
+        // 2) 원본. 같은 요소의 src를 바꾸면 리셋되며 첫 장면이 한 번 비친다 — 그래서 뒤에 숨긴
+        //    두 번째 요소에 물리고, 지금 스크롤 위치의 장면으로 맞춘 뒤에 드러낸다.
+        const hdUrl = await fetchWhole(full);
+        if (disposed) return;
+        const el = lite && hd ? hd : video;
+        await attach(el, hdUrl);
+        if (disposed) return;
+        duration = el.duration;
+        // 맞추는 사이에도 스크롤은 움직인다. 맞춘 장면과 지금 장면이 거의 같아질 때까지 다시 맞춘다.
+        for (let i = 0; i < 6; i++) {
+          const t = vt;
+          await seekTo(el, t);
+          if (disposed) return;
+          if (Math.abs(vt - t) < 0.02) break;
+        }
+        active = el;
+        if (el === hd) hd.style.opacity = '1';
+        memoryBacked = true;
+        kick();
+      } catch {
+        /* 중단·실패 — 가벼운 영상(없으면 첫 장면)으로 남는다. 네트워크 탐색으로 돌아가지 않는다. */
+      }
     };
 
     // 모션 최소화 설정: 스크럽 없이 마지막 장면 + 텍스트를 즉시 노출
@@ -248,8 +203,10 @@ export default function Hero({
           video.currentTime = Math.max(0, video.duration - 0.05);
         } catch { /* 탐색 실패 무시 */ }
       };
-      if (video.readyState >= 1) toEnd();
-      else video.addEventListener('loadedmetadata', toEnd, { once: true });
+      // 마크업은 preload="none"이다(가벼운 영상과 대역폭을 다투지 않게). 여기서는 메타데이터를 직접 청한다.
+      video.addEventListener('loadedmetadata', toEnd, { once: true });
+      video.preload = 'metadata';
+      video.load();
       // 모션 최소화에서는 스크럽이 없으니 파일을 통째로 받을 이유도 없다.
       return () => {
         controller.abort();
@@ -278,16 +235,24 @@ export default function Hero({
       el.style.setProperty('--y', `${((1 - easeOut(t)) * 110).toFixed(1)}%`);
     };
 
+    /** 스크롤 진행도 p에 해당하는 영상 시각 */
+    const timeAt = (p: number) => Math.min(duration - 0.03, seg(p, 0, SCRUB_END) * duration);
+
+    /** 요소에 요청한 영상 시각. 가벼운 영상이 오기 전에 이미 스크롤했다면 0(첫 장면)에서 멀리 떨어져 있다. */
+    let vt = 0;
+    /** 멀리 떨어진 장면으로 따라붙는 중 — 끝날 때까지 루프를 세우지 않는다 */
+    let catching = false;
+
     const paint = (p: number) => {
-      if (duration) {
-        const t = Math.min(duration - 0.03, seg(p, 0, SCRUB_END) * duration);
-        // 미세한 차이까지 대입하면 탐색이 밀리므로 임계값을 둔다.
-        // 파일이 아직 메모리에 없는 동안에는 탐색 하나하나가 range 요청이라, 촘촘히 보내면
-        // 정작 파일 전체를 받아오는 다운로드의 대역폭을 뺏어 느린 상태가 오래 간다.
-        // 그동안은 성기게(0.25초 단위) 움직이고, 메모리에 올라온 뒤 프레임 단위로 붙는다.
-        if (Math.abs(video.currentTime - t) > (memoryBacked ? 0.01 : 0.25)) {
+      if (duration && memoryBacked) {
+        const t = timeAt(p);
+        // 한 번에 뛰면 장면이 툭 끊겨 보인다. 0.5초 넘게 떨어져 있으면 빨리감기처럼 따라붙는다(약 0.1초).
+        catching = Math.abs(t - vt) > 0.5;
+        vt = catching ? vt + (t - vt) * 0.25 : t;
+        // 미세한 차이까지 대입하면 탐색이 밀리므로 임계값을 둔다(메모리 탐색은 15~26ms 실측).
+        if (Math.abs(active.currentTime - vt) > 0.01) {
           try {
-            video.currentTime = t;
+            active.currentTime = vt;
           } catch { /* 탐색 실패 무시 */ }
         }
       }
@@ -332,27 +297,6 @@ export default function Hero({
       return clamp01(-track.getBoundingClientRect().top / span);
     };
 
-    /** 받아 둔 파일을 요소에 물린다. 리셋이 한 프레임 보이므로 정지 상태에서만 부른다. */
-    const applySwap = () => {
-      if (!pendingSwap || !blobUrl || disposed) return;
-      pendingSwap = false;
-      const at = video.currentTime;
-      video.addEventListener(
-        'loadedmetadata',
-        () => {
-          try {
-            video.currentTime = at;
-          } catch { /* 탐색 실패 무시 */ }
-          memoryBacked = true;
-          kick();
-        },
-        { once: true }
-      );
-      // src를 직접 주면 <source> 목록보다 우선한다. load()로 새 소스를 물린다.
-      video.src = blobUrl;
-      video.load();
-    };
-
     const frame = () => {
       if (disposed) return;
       const delta = target - current;
@@ -364,10 +308,8 @@ export default function Hero({
         settled = 0;
       }
       paint(current);
-      const halting = settled > 3;
+      const halting = settled > 3 && !catching;
       raf = halting ? 0 : requestAnimationFrame(frame);
-      // 루프가 멈추는 순간 = 사용자가 스크롤을 놓은 순간. 여기서 갈아끼우면 티가 나지 않는다.
-      if (halting) applySwap();
     };
 
     const kick = () => {
@@ -377,24 +319,20 @@ export default function Hero({
       if (!raf) raf = requestAnimationFrame(frame);
     };
 
-    const onMeta = () => {
-      duration = Number.isFinite(video.duration) ? video.duration : 0;
-      kick();
-      // currentSrc는 메타데이터가 온 뒤에야 확정된다. 이 시점에 전체 받기를 시작한다 —
-      // 페이지 load까지 기다리면 그 사이에 사용자가 이미 스크롤을 시작해 버린다.
-      cacheWholeFile();
-    };
-    if (video.readyState >= 1) onMeta();
-    else video.addEventListener('loadedmetadata', onMeta);
+    // 페이지 load를 기다리지 않는다 — 그 사이에 사용자가 이미 스크롤을 시작해 버린다.
+    loadAll();
 
     // iOS는 사용자 제스처 안에서 한 번 재생을 거쳐야 탐색이 안정적으로 먹는다
     const prime = () => {
-      const played = video.play();
-      if (played && played.then) played.then(() => video.pause()).catch(() => {});
-      else {
-        try {
-          video.pause();
-        } catch { /* 무시 */ }
+      for (const el of [video, hd]) {
+        if (!el) continue;
+        const played = el.play();
+        if (played && played.then) played.then(() => el.pause()).catch(() => {});
+        else {
+          try {
+            el.pause();
+          } catch { /* 무시 */ }
+        }
       }
     };
     window.addEventListener('touchstart', prime, { once: true, passive: true });
@@ -407,11 +345,9 @@ export default function Hero({
     return () => {
       disposed = true;
       controller.abort();
-      scene?.stop();
-      // Blob URL을 놓아주지 않으면 영상 크기만큼(6~15MB) 메모리가 그대로 남는다.
-      if (blobUrl) URL.revokeObjectURL(blobUrl);
+      // Blob URL을 놓아주지 않으면 영상 크기만큼(1~10MB) 메모리가 그대로 남는다.
+      blobs.forEach((u) => URL.revokeObjectURL(u));
       if (raf) cancelAnimationFrame(raf);
-      video.removeEventListener('loadedmetadata', onMeta);
       window.removeEventListener('touchstart', prime);
       window.removeEventListener('scroll', kick);
       window.removeEventListener('resize', kick);
@@ -472,42 +408,6 @@ export default function Hero({
         `}</style>
       </noscript>
 
-      {/* 첫 진입 로딩 게이트. JS가 없거나·이미 본 세션이거나·기다릴 영상이 없으면 뜨지 않는다(위 effect 설명).
-          영상 위가 아니라 무대 밖 최상단에 두어, 히어로 내부 레이어 순서에 영향을 주지 않는다.
-          숫자·막대·기록 줄은 화면 읽기 프로그램에 계속 읽히면 시끄러워 숨기고, 인사말 하나만 읽힌다. */}
-      <div
-        ref={gateRef}
-        className="hero-gate"
-        role="status"
-        aria-live="polite"
-        aria-label={t.gateAria}
-      >
-        <canvas ref={gateSceneRef} aria-hidden="true" className="hero-gate-scene" />
-        <div className="hero-gate-hud" aria-hidden="true">
-          <i className="hero-gate-corner tl" />
-          <i className="hero-gate-corner tr" />
-          <i className="hero-gate-corner bl" />
-          <i className="hero-gate-corner br" />
-          <Image
-            src="/img/gslt-logo-white.png"
-            alt=""
-            width={120}
-            height={32}
-            loading="eager"
-            className="hero-gate-logo"
-          />
-          <div className="hero-gate-meta" ref={gateMetaRef} />
-          <div className="hero-gate-log" ref={gateLogRef} />
-        </div>
-        <div className="hero-gate-center">
-          <b className="hero-gate-pct" ref={gatePctRef} aria-hidden="true">0%</b>
-          <p className="hero-gate-label break-keep">{t.gateLabel}</p>
-          <span className="hero-gate-rail">
-            <span className="hero-gate-bar" ref={gateBarRef} />
-          </span>
-        </div>
-      </div>
-
       <div id="hero-track" ref={trackRef} className="relative">
         <div className="hero-stage" ref={stageRef}>
           {/*
@@ -526,7 +426,7 @@ export default function Hero({
             poster="/img/hero-v3-poster.jpg"
             muted
             playsInline
-            preload="metadata"
+            preload="none"
             disablePictureInPicture
             aria-hidden="true"
             tabIndex={-1}
@@ -535,6 +435,17 @@ export default function Hero({
             <source src="/img/hero-v3-1920.mp4" type="video/mp4" media="(max-width: 1439px)" />
             <source src="/img/hero-v3-2560.mp4" type="video/mp4" />
           </video>
+          {/* 선명한 원본을 물릴 두 번째 요소. 다 받아 지금 장면에 맞춘 뒤에 드러난다(위 effect 설명). */}
+          <video
+            ref={hdRef}
+            className="hero-video-hd"
+            muted
+            playsInline
+            preload="none"
+            disablePictureInPicture
+            aria-hidden="true"
+            tabIndex={-1}
+          />
 
           <div className="hero-grade" />
           <div className="hero-veil" ref={veilRef} />

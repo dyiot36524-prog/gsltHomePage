@@ -4,9 +4,6 @@
  */
 export const ko = {
   hero: {
-    /** 첫 진입 로딩 게이트 — 낭독용 상태 문구와 화면에 보이는 인사. */
-    gateAria: '첫 화면을 준비하고 있습니다',
-    gateLabel: '지에스엘티에 방문 감사드립니다',
     /**
      * 헤드라인. 앞 절(setup)은 작게, 결론 두 줄은 크게 선다(globals.css .hero-title).
      * 줄마다 pre · accent · post — accent만 브랜드색이다. 빈 글자는 그리지 않는다.

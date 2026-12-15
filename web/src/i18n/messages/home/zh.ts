@@ -2,8 +2,6 @@ import type { ko } from './ko';
 
 export const zh: typeof ko = {
   hero: {
-    gateAria: '正在准备页面',
-    gateLabel: '感谢您访问 GSLT',
     title: {
       setup: '从定制空间设计到设备部署，',
       lines: [

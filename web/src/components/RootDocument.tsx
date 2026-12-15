@@ -18,6 +18,10 @@ FORM: 시공 기록부(as-built record). 자체 후보 목록 7/7. seed af5dbd57
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
 -->`;
 
+/** 홈 첫 화면 영상의 가벼운 판을 HTML을 읽는 순간부터 받아 둔다 — Hero가 window.__heroLite를 이어 쓴다.
+    홈(/, /en, /zh, /ja)에서만, 모션 최소화가 아닐 때만. 주소 고르기는 Hero의 LITE와 같아야 한다. */
+const HERO_LITE_BOOT = `(function(){try{if(!/^\\/(en|zh|ja)?\\/?$/.test(location.pathname)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var u=matchMedia('(max-width: 767px)').matches?'/img/hero-v3-lite-640.mp4':'/img/hero-v3-lite-854.mp4';var b=fetch(u,{priority:'high'}).then(function(r){if(!r.ok)throw r.status;return r.blob()});b.catch(function(){});window.__heroLite={url:u,blob:b}}catch(e){}})()`;
+
 /**
  * <html>부터 <body>까지 — 두 루트 레이아웃(app/(ko)/layout 한국어, app/[lang]/layout 영어·중국어·일본어)이 함께 쓴다.
  * 다른 것은 <html lang>과 구조화 데이터(ld)뿐이다.
@@ -49,15 +53,14 @@ export default function RootDocument({
             확신하지 못한다. 회사명·주소·연락처·수상을 기계가 읽는 형식으로 한 번 더 준다.
             next/script가 아니라 <script>를 직접 쓴다 — 크롤러가 HTML을 받는 순간 있어야 한다. */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+        <script dangerouslySetInnerHTML={{ __html: HERO_LITE_BOOT }} />
       </head>
       <body className="font-sans antialiased">
         {/* 히어로 텍스트와 스크롤 리빌 요소의 초기 은닉. 마운트 후 숨기면 한 번 번쩍이므로
             페인트 전에 클래스를 건다. JS가 없으면 붙지 않아 내용이 그대로 보인다 —
             이 안전장치가 없으면 스크립트가 죽었을 때 제품 페이지 본문이 통째로 사라진다. */}
-        {/* no-gate: 홈 첫 진입 로딩 게이트를 띄우지 않는다 — 이미 본 세션·데이터 절약/2G, 또는 이 스크립트가
-            첫 페인트보다 0.8초 넘게 늦게 돈 느린 회선(이미 보인 화면을 덮게 된다). 자세한 건 Hero의 게이트 설명. */}
         <Script id="js-hero-flag" strategy="beforeInteractive">
-          {`var d=document.documentElement;d.classList.add('js-hero','js-reveal');try{var c=navigator.connection||{},p=performance.getEntriesByType('paint');if(sessionStorage.getItem('hero-gate')==='1'||c.saveData||/2g/.test(c.effectiveType||'')||(p.length&&performance.now()-p[0].startTime>800))d.classList.add('no-gate')}catch(e){}`}
+          {`document.documentElement.classList.add('js-hero','js-reveal')`}
         </Script>
         {/* React는 JSX 주석을 DOM으로 내보내지 않는다. 방향 계약이 빌드 산출물에 남아
             감사 가능하려면 실제 HTML 주석으로 주입해야 한다. */}

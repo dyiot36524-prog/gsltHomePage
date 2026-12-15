@@ -2,8 +2,6 @@ import type { ko } from './ko';
 
 export const ja: typeof ko = {
   hero: {
-    gateAria: 'ページを準備しています',
-    gateLabel: 'GSLTへのご訪問ありがとうございます',
     title: {
       setup: 'オーダーメイドの空間設計からデバイス構築まで、',
       lines: [
