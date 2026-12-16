@@ -9,6 +9,9 @@ import { getLocale } from '@/i18n/server';
 import { common, solutionsFor } from '@/i18n/messages/common';
 import { SPACE_LABEL } from '@/lib/space-names';
 
+/** 3D 스마트빌딩(/showcase) 탭 — 한국어판만 있어 공간별 IoT 솔루션처럼 한국어에서만 그린다. */
+const SHOWCASE_LABEL = '3D 스마트빌딩';
+
 /**
  * overlay: 히어로 영상 위에 겹쳐 뜨는 모드. 배경을 지우고 흰 글씨로 바꾸며,
  * 아래 스페이서도 내지 않는다 — 영상이 화면 맨 위부터 차야 하기 때문이다.
@@ -89,6 +92,7 @@ export default async function Header({
               t={{ ...t.solutions, label: t.nav.solutions, newWindow: t.header.newWindow }}
               sceneNames={t.scenes}
             />
+            {locale === 'ko' ? <Link href="/showcase" className={linkCls('showcase')}>{SHOWCASE_LABEL}</Link> : null}
             {nav.map((n) => (
               <Link key={n.key} href={n.href} className={linkCls(n.key)}>{n.label}</Link>
             ))}
@@ -133,6 +137,9 @@ export default async function Header({
                 className={`py-2.5 transition-colors shrink-0 ${overlay ? 'hover:text-white' : 'hover:text-gslt-700'}`}>
                 {SPACE_LABEL}
               </Link>
+            ) : null}
+            {locale === 'ko' ? (
+              <Link href="/showcase" className={`${linkCls('showcase')} py-2.5 shrink-0`}>{SHOWCASE_LABEL}</Link>
             ) : null}
             {/* 솔루션과 메뉴 사이 세로 막대. 배경이 nav 한 겹(bg-white/90)이 된 뒤로 어두운 구역 위에서는
                 바탕이 #e6e6e6 안팎까지 내려와 slate-200(#e2e8f0)이 바탕에 묻혀 사라졌다. 한 단계 진한

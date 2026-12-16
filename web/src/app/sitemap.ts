@@ -51,9 +51,10 @@ function withLocales(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = SITE.url;
 
-  // 공간별 IoT 솔루션 — 한국어판만 있어 네 언어로 늘리지 않는다(다른 언어 판 표시도 없다).
+  // 공간별 IoT 솔루션 · 3D 스마트빌딩 — 한국어판만 있어 네 언어로 늘리지 않는다(다른 언어 판 표시도 없다).
   const koOnly: MetadataRoute.Sitemap = [
     { url: `${base}/solutions`, changeFrequency: 'monthly' as const, priority: 0.8 },
+    { url: `${base}/showcase`, changeFrequency: 'monthly' as const, priority: 0.7 },
     ...SPACE_SOLUTIONS.map((s) => ({
       url: `${base}/solutions/${s.slug}`,
       changeFrequency: 'monthly' as const,

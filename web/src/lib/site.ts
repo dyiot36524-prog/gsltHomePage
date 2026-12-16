@@ -117,4 +117,5 @@ export const NAV = [
   { href: '/portfolio', key: 'portfolio', label: '포트폴리오', menu: 'portfolio' },
 ] as const;
 
-export type NavKey = (typeof NAV)[number]['key'] | '';
+/** showcase: 한국어판만 있는 3D 스마트빌딩 탭 — NAV(네 언어 공통)에 넣지 않고 Header가 한국어에서만 그린다. */
+export type NavKey = (typeof NAV)[number]['key'] | 'showcase' | '';
