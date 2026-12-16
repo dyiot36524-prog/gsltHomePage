@@ -42,7 +42,7 @@ function Pair({ label, wrap = false, children }: { label?: string; wrap?: boolea
     <span className={`block md:inline [&>a]:py-[5px] md:[&>a]:py-0 ${wrap ? '' : 'whitespace-nowrap'}`}>
       {label ? (
         <>
-          <span className="text-slate-300 font-medium whitespace-nowrap">{label}</span>&nbsp;&nbsp;
+          <span className="text-slate-900 font-medium whitespace-nowrap">{label}</span>&nbsp;&nbsp;
         </>
       ) : null}
       {children}
@@ -66,11 +66,11 @@ function seoulYear(): string {
 function Column({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
     <div>
-      <p className="text-white font-semibold mb-3 text-xs uppercase tracking-wider">{title}</p>
+      <p className="text-slate-900 font-semibold mb-3 text-xs uppercase tracking-wider">{title}</p>
       <ul className="space-y-2">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="hover:text-white transition-colors">{l.label}</Link>
+            <Link href={l.href} className="hover:text-slate-900 transition-colors">{l.label}</Link>
           </li>
         ))}
       </ul>
@@ -79,8 +79,9 @@ function Column({ title, links }: { title: string; links: { href: string; label:
 }
 
 /**
- * flush: 바로 위 구간이 이미 어두운 면으로 끝날 때 쓴다. 기본 여백(mt-24)은 흰 지면
- * 콘텐츠 페이지용이라, 검정 계기면 뒤에 그대로 두면 body 흰색이 96px 띠로 드러난다.
+ * 글래스 테마의 바닥 판 — 헤더처럼 반투명 흰 유리 막대라, 바탕의 빛이 흐리게 비친다.
+ *
+ * flush: 바로 위 구간이 이미 넉넉한 바닥 여백으로 끝날 때(홈) 쓴다. 기본 여백(mt-24)을 더하면 간격이 두 겹이 된다.
  *
  * 바닥 여백은 md 미만에서 pb-24다. 맨 위로 버튼(ScrollTop, 바닥에서 24~72px)이 오른쪽 아래에
  * 떠 있어, pb-8이면 320px에서 저작권 줄 끝을 덮었다. md부터는 폭이 넓어 왼쪽의 저작권 줄과
@@ -97,21 +98,21 @@ export default async function Footer({ flush = false }: { flush?: boolean }) {
   const legalLinks = LEGAL_LINKS.map((l) => ({ href: localePath(locale, l.href), label: t.footer[l.key] }));
   return (
     <footer
-      className={`pt-14 pb-24 md:pb-8 bg-[#050505] text-slate-400 border-t border-white/5 ${flush ? '' : 'mt-24'}`}
+      className={`pt-14 pb-24 md:pb-8 bg-white/60 backdrop-blur-2xl backdrop-saturate-200 text-slate-600 border-t border-white/80 shadow-[0_-0.5px_0_rgb(15_23_42/0.1)] ${flush ? '' : 'mt-24'}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-start gap-10 pb-10 border-b border-white/5">
+        <div className="flex flex-col md:flex-row justify-between items-start gap-10 pb-10 border-b border-slate-900/[0.08]">
           <div>
             <div className="flex items-center gap-3 mb-3">
-              <Image src="/img/gslt-logo-white.png" alt={t.site.name} width={110} height={28}
+              <Image src="/img/gslt-logo-color.png" alt={t.site.name} width={110} height={28}
                 className="h-7 w-auto object-contain" style={{ width: 'auto', height: '1.75rem' }} />
               {/* 실제 브랜드 태그라인이다. 대문자로 바꾸고 자간을 넓히는 건 원본 표기를
                   뭉개면서 템플릿 마이크로 라벨처럼 보이게 만든다 — 적힌 대로 쓴다. */}
-              <span className="text-xs font-medium border-l border-white/10 pl-3 text-slate-400">
+              <span className="text-xs font-medium border-l border-slate-900/10 pl-3 text-slate-600">
                 {SITE.tagline}
               </span>
             </div>
-            <p className="text-sm text-slate-400 leading-relaxed break-keep max-w-xs">
+            <p className="text-sm text-slate-600 leading-relaxed break-keep max-w-xs">
               {t.footer.intro[0]}<br />
               {t.footer.intro[1]}
             </p>
@@ -132,10 +133,10 @@ export default async function Footer({ flush = false }: { flush?: boolean }) {
         {/* 저작권 줄은 lg부터 오른쪽에 붙인다. md(768)에서 옆에 두면 정보 칸이 좁아져
             'Tel | Email |' 줄이 꺾이고 '|'가 줄 끝에 남았다. md에서는 아래로 내려 정보가 폭을 다 쓴다. */}
         <div className="pt-7 flex flex-col lg:flex-row justify-between items-start gap-4">
-          {/* 표시 의무 정보라 값은 검정 푸터 위 하한인 slate-400(7.95:1)까지 올린다.
-              라벨이 값보다 밝은 원본 위계는 slate-300(13.73:1)으로 유지한다.
+          {/* 표시 의무 정보라 값도 본문 등급인 slate-600으로 둔다(slate-500은 유리 밖 바탕에서 대비 미달).
+              라벨이 값보다 또렷한 원본 위계는 slate-900으로 유지한다.
               break-keep이 없어 '우림라이/온스밸리'처럼 어절 중간이 꺾였다. */}
-          <div className="text-xs text-slate-400 space-y-1.5 leading-relaxed break-keep">
+          <div className="text-xs text-slate-600 space-y-1.5 leading-relaxed break-keep">
             <p>
               <Pair label={t.footer.company}>{ko ? t.company.name : t.company.legalName}</Pair>
               <Sep />
@@ -148,18 +149,22 @@ export default async function Footer({ flush = false }: { flush?: boolean }) {
               <Pair label={t.footer.address} wrap><NoBreak>{t.company.address}</NoBreak></Pair>
             </p>
             <p>
-              <Pair label={t.footer.tel}>{t.company.tel}</Pair>
+              {/* 휴대폰에서 눌러 바로 걸리게 — B2B 문의는 전화가 첫 연락인 경우가 많다. */}
+              <Pair label={t.footer.tel}>
+                <a href={`tel:${t.company.tel.replace(/-/g, '')}`}
+                  className="inline-block md:inline hover:text-slate-900 transition-colors">{t.company.tel}</a>
+              </Pair>
               <Sep />
               {/* 인라인 링크는 세로 여백이 줄 높이에 잡히지 않는다 — md 미만에서만 inline-block으로 세운다. */}
               <Pair label={t.footer.email}>
                 <a href={`mailto:${COMPANY.email}`}
-                  className="inline-block md:inline hover:text-white transition-colors">{COMPANY.email}</a>
+                  className="inline-block md:inline hover:text-slate-900 transition-colors">{COMPANY.email}</a>
               </Pair>
               <Sep />
               {/* 라벨까지 링크 안에 둔다 — 링크 목록에서 '(주)지에스엘티'만 들리면 회사 사이트로 오해한다. */}
               <Pair>
                 <KakaoChatLink place="footer" newWindow={t.header.newWindow}>
-                  <span className="text-slate-300 font-medium">{t.footer.kakao}</span>&nbsp;&nbsp;{t.company.legalName}
+                  <span className="text-slate-900 font-medium">{t.footer.kakao}</span>&nbsp;&nbsp;{t.company.legalName}
                 </KakaoChatLink>
               </Pair>
             </p>
@@ -171,7 +176,7 @@ export default async function Footer({ flush = false }: { flush?: boolean }) {
                   풀어 안에서 줄이 바뀌게 한다. 한국어는 짧아 예전 그대로 한 덩어리다. */}
               <Pair label={t.footer.family} wrap={!ko}>
                 <a href={FURNITURE.url} target="_blank" rel="noopener"
-                  className={`${ko ? 'inline-flex items-center gap-0.5' : 'inline'} hover:text-white transition-colors`}>
+                  className={`${ko ? 'inline-flex items-center gap-0.5' : 'inline'} hover:text-slate-900 transition-colors`}>
                   {t.furniture.name} ({t.furniture.desc})
                   <ArrowUpRight className={ko ? 'w-3 h-3' : 'ml-0.5 inline-block w-3 h-3 align-[-1px]'} />
                   <span className="sr-only">{t.header.newWindow}</span>
@@ -179,7 +184,7 @@ export default async function Footer({ flush = false }: { flush?: boolean }) {
               </Pair>
             </p>
           </div>
-          <p className="text-xs text-slate-400 mt-1 lg:mt-0 shrink-0 break-keep">
+          <p className="text-xs text-slate-600 mt-1 lg:mt-0 shrink-0 break-keep">
             © {seoulYear()} {t.site.name}. All rights reserved.
           </p>
         </div>

@@ -37,7 +37,7 @@ const SHAPE: Record<Place, string> = {
     `gap-1.5 min-h-11 rounded-full px-5 text-sm font-semibold ${KAKAO_YELLOW} ${KAKAO_BROWN} ` +
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',
   // 바닥글 — 패밀리 사이트 링크와 같은 모양.
-  footer: 'gap-0.5 hover:text-white',
+  footer: 'gap-0.5 hover:text-slate-900',
 };
 
 /** 말풍선. 채운 모양 하나라 갈색 글자색(currentColor)을 그대로 받는다. */

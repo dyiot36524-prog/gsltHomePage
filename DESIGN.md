@@ -170,7 +170,7 @@ components:
 
 **목록.** components/Record.tsx의 RecordList가 `glass-strong rounded-3xl` 그룹이고 행 사이는 가는 괘선이다. 새 목록도 이 그룹 문법(흰 유리 한 장 + 가는 괘선 + 행 hover `bg-white/80`)을 따른다.
 
-**어두운 면.** 영상 히어로·CTA 같은 어두운 판은 유지해도 되지만 모서리는 `rounded-3xl`, 그 위의 작은 판은 `glass-dark`. 푸터는 아직 기존 검정(다른 작업자의 수정이 걸려 있어 손대지 않았다).
+**어두운 면.** 영상 히어로·CTA 같은 어두운 판은 유지해도 되지만 모서리는 `rounded-3xl`, 그 위의 작은 판은 `glass-dark`. 푸터는 더 이상 검정이 아니다 — 헤더와 같은 반투명 흰 유리 막대(`bg-white/60` + 흐림, 위 가는 괘선)에 컬러 로고, 글자 slate-600·라벨 slate-900. 아래 절들의 '검정 푸터' 규칙은 이 절이 대신한다.
 
 **건드리지 않는 것.** components/space/html-slides/*, components/space/viz.tsx·scenes.tsx·flows.tsx·heroes.tsx 안의 제품 화면 목업(실제 앱 화면을 옮긴 것), components/building3d/*(이미 같은 테마).
 
