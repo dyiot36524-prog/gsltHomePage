@@ -267,12 +267,40 @@
   inset: 0;
   z-index: 10;
   display: grid;
-  place-items: center;
-  background: #e8edf2;
-  font-weight: 700;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: #fff;
+  color: #1d1d1f;
+  font-size: 14px;
+  font-weight: 600;
   transition: opacity 0.7s;
 }
+.load span { font-variant-numeric: tabular-nums; }
 .gone { opacity: 0; pointer-events: none; }
+
+/* 로딩 — 흰 바탕의 검은 도면 선. --p(진행, 칸 단위)가 --i(칸 번호)를 지나면 그 칸 선이 그려진다. */
+.wire {
+  height: min(60vh, 520px);
+  width: auto;
+  max-width: 92vw; /* 좁은 휴대폰에서 대지 끝이 잘리지 않게 줄여 담는다 */
+  overflow: visible;
+}
+.wire path {
+  fill: none;
+  stroke: #111;
+  stroke-width: 0.075; /* 그림 단위(약 8px) — 가는 세부선 */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  /* 기둥(v)은 칸의 앞 2/3 동안 아래에서 위로 솟는다 */
+  stroke-dashoffset: calc(1 - clamp(0, (var(--p) - var(--i)) * 1.5, 1));
+}
+/* 슬래브 · 창 선(h)은 기둥이 반쯤 솟은 뒤 따라 그린다 */
+.wire .h, .wire .ah { stroke-dashoffset: calc(1 - clamp(0, (var(--p) - var(--i) - 0.35) * 1.55, 1)); }
+.wire .av, .wire .ah { stroke-width: 0.15; }
+/* 흰 면 — 그 칸을 짓기 시작하면 깔려 뒤쪽 선을 가린다 */
+.wire .f { fill: #fff; stroke: none; opacity: clamp(0, (var(--p) - var(--i)) * 4, 1); }
 
 @media (max-width: 760px) {
   .side { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; height: 46%; border-radius: 16px; }

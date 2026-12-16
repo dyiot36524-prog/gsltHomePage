@@ -29,14 +29,18 @@ export default function SmartBuilding3D() {
   const [exploded, setExploded] = useState(false);
   const [hot, setHot] = useState<number | null>(null);
   const [story, setStory] = useState<StoryView | null>(null);
+  // 로딩 진행 — k: 지은 층 수(-1 = three.js 내려받는 중), ready: 첫 화면까지 그렸다
+  const load = useRef({ k: -1, ready: false });
+  const wire = useRef<SVGSVGElement>(null);
+  const pct = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     let gone = false;
-    let timer = 0;
     import('./scene')
-      .then(({ createBuildingScene }) => {
+      .then(async ({ createBuildingScene }) => {
         if (gone || !canvas.current || !wrap.current || !labels.current || !tip.current) return;
-        api.current = createBuildingScene({
+        load.current.k = 0;
+        const sc = await createBuildingScene({
           canvas: canvas.current,
           wrap: wrap.current,
           labels: labels.current,
@@ -51,21 +55,58 @@ export default function SmartBuilding3D() {
             setHot(j);
           },
           onStory: setStory,
-          onReady: () => {
-            setStatus('ready');
-            // 로딩 직후 층 사이가 카드처럼 벌어진다.
-            timer = window.setTimeout(() => setExploded(true), 450);
-          },
+          onProgress: (n) => (load.current.k = n),
+          onReady: () => (load.current.ready = true),
         });
+        // 짓는 도중 페이지를 떠났으면 다 지은 뒤 바로 치운다.
+        if (gone) sc.dispose();
+        else api.current = sc;
       })
       .catch(() => !gone && setStatus('error'));
     return () => {
       gone = true;
-      clearTimeout(timer);
       api.current?.dispose();
       api.current = null;
     };
   }, []);
+
+  // 로딩 화면 — 지은 층만큼 선을 그린다. 칸 0은 대지, 1..N은 층. 첫 화면이 나와야 마지막 층이 완성되며 100%.
+  useEffect(() => {
+    if (status !== 'loading') return;
+    const L = load.current, N = FL.length, S = N + 1, t0 = performance.now();
+    let raf = 0, done = 0, last = t0, p = 0, tc = 0;
+    const tick = (now: number) => {
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      // 내려받는 동안은 대지까지, 짓는 동안은 지은 층만큼. 다 지은 뒤 셰이더 준비가 꽤 걸려서
+      // 마지막 두 칸(15F · RF)은 그동안 천천히 그리고, 첫 화면이 나와야 완공(100%)된다.
+      const goal = L.ready
+        ? S
+        : L.k < 0
+          ? 0.9 * (1 - Math.exp(-(now - t0) / 1200))
+          : L.k < N
+            ? 1 + (L.k * (N - 2)) / N
+            : S - 2 + 1.9 * (1 - Math.exp(-(tc += dt) / 1.5));
+      p += Math.max(0, goal - p) * (1 - Math.exp(-dt * 7));
+      if (L.ready && S - p < 0.01) p = S;
+      wire.current?.style.setProperty('--p', p.toFixed(3));
+      if (pct.current) pct.current.textContent = `${Math.floor((p / S) * 100)}%`;
+      if (p < S) raf = requestAnimationFrame(tick);
+      else done = window.setTimeout(() => setStatus('ready'), 300); // 완공된 모습을 잠깐 보여 주고 닫는다
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(done);
+    };
+  }, [status]);
+
+  // 로딩 직후 층 사이가 카드처럼 벌어진다.
+  useEffect(() => {
+    if (status !== 'ready') return;
+    const t = window.setTimeout(() => setExploded(true), 450);
+    return () => clearTimeout(t);
+  }, [status]);
 
   useEffect(() => {
     api.current?.update({ sel, exploded, hot });
@@ -258,9 +299,118 @@ export default function SmartBuilding3D() {
       </div>
 
       <div className={`${s.load} ${status === 'ready' ? s.gone : ''}`} role="status">
-        {status === 'error' ? '이 브라우저에서는 3D를 표시할 수 없습니다.' : '스마트빌딩을 짓는 중…'}
+        {status === 'error' ? (
+          <p>이 브라우저에서는 3D를 표시할 수 없습니다.</p>
+        ) : (
+          <>
+            <Wire ref={wire} />
+            <p>
+              스마트빌딩을 짓는 중 <span ref={pct} aria-hidden="true">0%</span>
+            </p>
+          </>
+        )}
       </div>
     </section>
+  );
+}
+
+/**
+ * 로딩 화면의 건물 선 — 실제 건물(B1~RF · 왼쪽 코어 · 1층 캐노피 · 옥상)을 앞 왼쪽에서 본 등각 도면으로 그린다.
+ * 보이는 면만 그리고 면은 흰색으로 칠해 뒤에 있는 선을 가린다(그리는 순서 = 앞뒤).
+ * 층마다 기둥이 먼저 솟고(v) 슬래브·창 선이 뒤따른다(h). 진행률 --p는 로딩 효과가 프레임마다 넣는다.
+ */
+type V = [number, number, number];
+type Item = [cls: 'f' | 'v' | 'h' | 'av' | 'ah', d: string]; // f = 흰 면, a* = 굵은 주선(모서리 · 슬래브 윗선)
+const iso = ([x, y, z]: V) => `${+((x + z) * 0.866).toFixed(2)} ${+((z - x) * 0.5 - y).toFixed(2)}`;
+const line = (...pts: V[]) => `M${pts.map(iso).join('L')}`;
+const LH = 2.6; // 그림 속 층고
+// 보이는 외곽: 앞면 → 왼쪽 면(코어 앞) → 코어 앞면 → 코어 옆면. 코어 뒤 왼쪽 면은 코어에 가려 안 그린다.
+const OUT: [number, number][] = [[8, 5], [-8, 5], [-8, 1], [-10.6, 1], [-10.6, -3]];
+const at = (y: number): V[] => OUT.map(([x, z]) => [x, y, z]);
+const posts = (cls: Item[0], xz: [number, number][], y0: number, y1: number): Item[] => xz.map(([x, z]) => [cls, line([x, y0, z], [x, y1, z])]);
+/** 상자 — 윤곽을 칠하고, 보이는 모서리 셋 · 바닥 두 변 · 윗면 */
+const box = (x0: number, x1: number, z0: number, z1: number, y0: number, h: number): Item[] => {
+  const y1 = y0 + h;
+  return [
+    ['f', `${line([x1, y0, z1], [x0, y0, z1], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [x1, y1, z1])}Z`],
+    ...posts('v', [[x1, z1], [x0, z1], [x0, z0]], y0, y1),
+    ['h', line([x1, y0, z1], [x0, y0, z1], [x0, y0, z0])],
+    ['h', line([x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1], [x0, y1, z0])],
+  ];
+};
+
+function level(j: number): Item[] {
+  const y0 = (j - 1) * LH, y1 = y0 + LH;
+  if (j === FL.length - 1) {
+    // 옥상 — 지붕면 · 코어 기계실 · 쉼터 · 실외기 · 유리 난간
+    const r = y0 + 1.1;
+    return [
+      ['f', `${line([8, y0, 5], [8, y0, -5], [-8, y0, -5], [-8, y0, 5])}Z`],
+      ['h', line([8, y0, 5], [8, y0, -5], [-8, y0, -5])],
+      ...box(-10.6, -8, -3, 1, y0, LH),
+      ...box(1, 6, -3.5, 1.5, y0, 2.3),
+      ...box(-6, -3.5, -4, -2, y0, 1.2),
+      ...box(-6, -3.5, -1, 1, y0, 1.2),
+      ...posts('av', [[8, 5], [-8, 5], [-8, -5], [8, -5]], y0, r),
+      ['ah', line([8, r, 5], [-8, r, 5], [-8, r, -5], [8, r, -5], [8, r, 5])],
+      ['h', line([8, y0 + 0.55, 5], [-8, y0 + 0.55, 5], [-8, y0 + 0.55, -5])],
+    ];
+  }
+  const sill = y0 + (j === 1 ? 2.3 : 0.9), top = y1 - 0.32;
+  const it: Item[] = [
+    // B1은 땅속이라 칠하지 않는다(앞 광장 선이 보여야 한다).
+    ...(j ? [['f', `${line(...at(y0), ...at(y1).reverse())}Z`] as Item] : [['ah', line(...at(y0))] as Item]),
+    ...posts('av', OUT, y0, y1),
+    // 커튼월 멀리언 — 앞면 1.6m 간격, 왼쪽 면 둘, 코어 패널 줄눈 둘
+    ...posts('v', [1, 2, 3, 4, 5, 6, 7, 8, 9].map((k): [number, number] => [-8 + 1.6 * k, 5]), y0, top),
+    ...posts('v', [[-8, 3.67], [-8, 2.33], [-9.3, 1], [-10.6, -1]], y0, top),
+    ['h', line([8, sill, 5], [-8, sill, 5], [-8, sill, 1])], // 창턱
+    ['h', line(...at(top))], // 슬래브 아랫선
+    ['ah', line(...at(y1))],
+  ];
+  if (j === 1) {
+    // 1층 — 공동현관 문틀 · 캐노피
+    it.push(
+      ...posts('v', [[-2.3, 5], [0.3, 5], [-1, 5]], y0, y0 + 2.3),
+      ['f', `${line([1.4, y0 + 2.9, 5], [1.4, y0 + 2.9, 7.2], [-3.4, y0 + 2.9, 7.2], [-3.4, y0 + 2.7, 7.2], [-3.4, y0 + 2.7, 5])}Z`],
+      ...posts('v', [[-3.4, 7.2], [1.4, 7.2]], y0, y0 + 2.7),
+      ['h', line([1.4, y0 + 2.7, 5], [1.4, y0 + 2.7, 7.2], [-3.4, y0 + 2.7, 7.2], [-3.4, y0 + 2.7, 5])],
+      ['h', line([1.4, y0 + 2.9, 7.2], [-3.4, y0 + 2.9, 7.2], [-3.4, y0 + 2.7, 7.2])],
+    );
+  }
+  return it;
+}
+
+/** 대지 — 광장 · 보도 · 도로(중앙선 · 횡단보도) · 현관 길 */
+const SITE: Item[] = [
+  ['ah', line([-14, 0, -9], [12, 0, -9], [12, 0, 10.4], [-14, 0, 10.4], [-14, 0, -9])],
+  ['h', line([-16, 0, 11.4], [16, 0, 11.4])],
+  ['h', line([-16, 0, 17], [16, 0, 17])],
+  ['h', `${line([-2.3, 0, 5], [-2.3, 0, 10.4])}${line([0.3, 0, 5], [0.3, 0, 10.4])}`],
+  ...[-16, -13, -10, -7, 3, 6, 9, 12].map((x): Item => ['h', line([x, 0, 14.2], [x + 1.6, 0, 14.2])]),
+  ...[11.8, 12.6, 13.4, 14.2, 15, 15.8].map((z): Item => ['h', `${line([-2.2, 0, z], [0.4, 0, z], [0.4, 0, z + 0.4], [-2.2, 0, z + 0.4])}Z`]),
+];
+/** 가로수 — 건물 앞·왼쪽에만 둬서 마지막에 그려도 건물 뒤로 숨을 일이 없다. 머리는 화면에서 둥근 원. */
+const TREES: Item[] = [[-12, 9.4], [-7, 9.4], [5, 9.4], [10, 9.4], [-14, 3], [-14, -4], [-11, 18.6], [-5, 18.6], [4, 18.6], [10, 18.6]].flatMap(([x, z]): Item[] => {
+  const [cx, cy] = iso([x, 3, z]).split(' ').map(Number), r = 1.1;
+  const c = `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+  return [['v', line([x, 0, z], [x, 2, z])], ['f', c], ['h', c]];
+});
+
+// 칸 0 = 대지(가로수는 맨 위에 겹치게 따로), 칸 1..N = B1..RF
+const WIRE: { i: number; it: Item[] }[] = [{ i: 0, it: SITE }, ...FL.map((_, j) => ({ i: j + 1, it: level(j) })), { i: 0, it: TREES }];
+
+function Wire({ ref }: { ref: React.Ref<SVGSVGElement> }) {
+  return (
+    <svg ref={ref} className={s.wire} viewBox="-22 -48 53 66" aria-hidden="true" style={{ '--p': 0 } as React.CSSProperties}>
+      {WIRE.map((G, n) => (
+        <g key={n} style={{ '--i': G.i } as React.CSSProperties}>
+          {G.it.map(([c, d], k) => (
+            <path key={k} d={d} pathLength={c === 'f' ? undefined : 1} className={s[c]} />
+          ))}
+        </g>
+      ))}
+    </svg>
   );
 }
 

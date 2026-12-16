@@ -48,10 +48,12 @@ export type SceneOpts = {
   onDevice(f: number, j: number): void;
   /** 고른 층의 재생 상태가 바뀔 때(단계 넘어감 · 일시정지). 층을 놓으면 null. */
   onStory(v: StoryView | null): void;
+  /** 층 하나를 다 지을 때마다(지은 층 수) — 로딩 화면이 같은 층을 그린다. */
+  onProgress(n: number): void;
   onReady(): void;
 };
 
-export function createBuildingScene(o: SceneOpts): BuildingScene {
+export async function createBuildingScene(o: SceneOpts): Promise<BuildingScene> {
   const { canvas, wrap } = o;
   const coarse = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 700;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -191,7 +193,8 @@ export function createBuildingScene(o: SceneOpts): BuildingScene {
   const TILE: Partial<Record<string, number>> = { epoxy: 4, stone: 1.2, carpet: 1, wood: 2, roofDeck: 1.5, court: 2 };
   const box3 = new THREE.Box3(), ctr = new THREE.Vector3(), sz = new THREE.Vector3();
 
-  FL.forEach((f, i) => {
+  for (let i = 0; i < FL.length; i++) {
+    const f = FL[i];
     const g = new THREE.Group();
     const M = makeMats(T);
     // 슬래브: 윗면 = 바닥 마감 한 장, 옆면 띠 · 아랫면(아래층 천장)은 껍데기와 함께 굽는다. 클릭은 보이지 않는 상자로.
@@ -335,7 +338,10 @@ export function createBuildingScene(o: SceneOpts): BuildingScene {
       g, inner, mats: M.list, fade: 1, devs, links, fans: c.fans, ticks: c.ticks, props: c.props, screens: c.screens,
       main: c.main ? (c.screens.get(c.main) ?? null) : null,
     });
-  });
+    o.onProgress(i + 1);
+    // 층마다 한 프레임 쉬어 로딩 화면이 방금 지은 층을 그리게 한다(통째로 지으면 그동안 화면이 멈춘다).
+    await new Promise(requestAnimationFrame);
+  }
 
   // ---------- 사람 · 시나리오 ----------
   const crowd = createCrowd(FL.flatMap((f, i) => f.people.map((def) => ({ floor: floors[i].g as THREE.Object3D, def }))));
