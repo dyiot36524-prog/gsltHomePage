@@ -43,25 +43,23 @@ export default async function ContactDonePage() {
       <Header active="" />
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="pt-16 md:pt-24 pb-24 md:pb-32 max-w-3xl">
-          {/* 완료 표시. 큰 초록 체크 아이콘 대신 굵은 괘선 위에 결론을 한 줄로 세운다 —
-              이 페이지가 속한 기록 면의 문법이다. */}
-          <p className="border-t-2 border-slate-900 pt-6 text-[11px] font-bold tracking-[0.14em] text-slate-600">
+          {/* 완료 표시. 큰 초록 체크 아이콘 대신 청록 점이 붙은 상태 알약 하나 — 제목 위 장식 라벨이 아니라
+              '접수됐다'는 상태 자체다. 글자는 gslt-50 위 gslt-700(5.0:1 이상). */}
+          <p className="inline-flex items-center gap-2 rounded-full bg-gslt-50 px-3.5 py-1.5 text-sm font-semibold text-gslt-700">
+            <span className="h-1.5 w-1.5 rounded-full bg-gslt-500" aria-hidden="true" />
             {t.eyebrow}
           </p>
-          <h1 className="mt-4 text-4xl md:text-5xl font-black tracking-tight leading-tight break-keep text-slate-900">
+          <h1 className="mt-5 text-4xl md:text-6xl font-bold tracking-[-0.035em] leading-[1.1] break-keep text-slate-900">
             {t.title[0]}<br />{t.title[1]}
           </h1>
           <p className="mt-6 text-lg text-slate-600 leading-relaxed break-keep max-w-[54ch]">{t.lead}</p>
 
-          <section aria-labelledby="done-next" className="mt-14">
-            <h2
-              id="done-next"
-              className="border-b-2 border-slate-900 pb-3 text-[11px] font-bold tracking-[0.14em] text-slate-600"
-            >
+          <section aria-labelledby="done-next" className="mt-12 glass-strong rounded-3xl px-6 pt-6 pb-2 md:px-8 md:pt-8">
+            <h2 id="done-next" className="pb-2 text-lg font-semibold text-slate-900 break-keep">
               {t.next.heading}
             </h2>
             {/* 신청 이후의 실제 순서. 도입 문의의 다섯 단계 중 첫 칸에 서 있다. */}
-            <ol className="divide-y divide-slate-200 border-b border-slate-200">
+            <ol className="divide-y divide-slate-900/[0.07]">
               {t.next.items.map((s, n) => (
                 <li key={s.when} className="grid gap-1 py-5 sm:grid-cols-[2rem_10rem_1fr] sm:gap-4">
                   <span className="text-sm font-bold tabular-nums text-slate-500">
@@ -86,39 +84,37 @@ export default async function ContactDonePage() {
             {t.urgent.after}
           </p>
 
-          <div className="mt-14 flex flex-wrap gap-3">
+          <div className="mt-12 flex flex-wrap gap-3">
             <Link
               href={localePath(locale, '/')}
-              className={`group inline-flex items-center gap-2 bg-gslt-500 px-6 py-4 text-base font-bold text-slate-900 transition-colors hover:bg-gslt-400 ${FOCUS}`}
+              className={`group inline-flex items-center gap-2 rounded-full bg-gslt-500 px-6 py-3.5 text-base font-semibold text-slate-900 transition-[background-color,transform] duration-200 ease-out hover:bg-gslt-400 active:scale-[0.97] ${FOCUS}`}
             >
               {t.home}
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
             </Link>
             <Link
               href={localePath(locale, '/about')}
-              className={`inline-flex items-center border border-slate-300 px-6 py-4 text-base font-bold text-slate-900 transition-colors hover:border-slate-900 ${FOCUS}`}
+              className={`glass inline-flex items-center rounded-full px-6 py-3.5 text-base font-semibold text-slate-900 transition-transform duration-200 ease-out active:scale-[0.97] ${FOCUS}`}
             >
               {t.about}
             </Link>
           </div>
 
           {/* 기다리는 동안 볼 것. 상담이 오기 전에 제품을 알고 있으면 첫 통화가 달라진다. */}
-          <section aria-labelledby="done-more" className="mt-20">
-            <h2
-              id="done-more"
-              className="border-b-2 border-slate-900 pb-3 text-[11px] font-bold tracking-[0.14em] text-slate-600"
-            >
+          <section aria-labelledby="done-more" className="mt-16 md:mt-20">
+            <h2 id="done-more" className="mb-5 text-2xl md:text-3xl font-bold tracking-[-0.03em] text-slate-900 break-keep">
               {t.more}
             </h2>
-            <ul className="divide-y divide-slate-200 border-b border-slate-200">
+            {/* RecordList와 같은 그룹 문법 — 흰 유리 한 장 + 가는 괘선 + 행 hover. */}
+            <ul className="glass-strong rounded-3xl overflow-hidden divide-y divide-slate-900/[0.07]">
               {solutionsFor(locale).map((s) => (
                 <li key={s.href}>
                   <Link
                     href={localePath(locale, s.href)}
-                    className={`group flex items-baseline justify-between gap-6 py-5 transition-colors hover:text-gslt-700 ${FOCUS}`}
+                    className={`group flex items-baseline justify-between gap-6 px-6 md:px-8 py-5 transition-colors duration-300 hover:bg-white/80 hover:text-gslt-700 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gslt-700`}
                   >
                     <span className="min-w-0">
-                      <span className="font-bold text-slate-900 group-hover:text-gslt-700 transition-colors">
+                      <span className="font-semibold text-slate-900 group-hover:text-gslt-700 transition-colors">
                         {s.name}
                         {/* 외국어 판은 이름이 곧 영문 이름이라 두 번 쓰지 않는다. */}
                         {s.en === s.name ? null : (

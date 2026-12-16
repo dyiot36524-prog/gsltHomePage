@@ -174,7 +174,7 @@ export default function VideoShowcase({ videos, t, newWindow }: {
         </div>
 
         <div className="mt-6">
-          <h3 className="text-xl md:text-2xl font-black break-keep text-slate-900">{current.title}</h3>
+          <h3 className="text-xl md:text-2xl font-bold tracking-[-0.02em] break-keep text-slate-900">{current.title}</h3>
           {current.description && (
             <p className="mt-2 text-slate-600 break-keep leading-relaxed max-w-[62ch]">{current.description}</p>
           )}
@@ -183,7 +183,7 @@ export default function VideoShowcase({ videos, t, newWindow }: {
             {current.channel && <span>{fmt(t.source, { channel: current.channel })}</span>}
             {current.watchUrl && (
               <a href={current.watchUrl} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-0.5 font-bold text-slate-700 hover:text-gslt-700 transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gslt-600">
+                className="inline-flex items-center gap-0.5 font-semibold text-slate-700 hover:text-gslt-700 transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gslt-600">
                 {t.watch}
                 <ArrowUpRight className="w-3.5 h-3.5" />
                 <span className="sr-only">{newWindow}</span>
@@ -194,7 +194,8 @@ export default function VideoShowcase({ videos, t, newWindow }: {
       </div>
 
       {multi && (
-        <ul className="space-y-3 lg:max-h-[36rem] lg:overflow-y-auto lg:p-2 lg:-m-2" aria-label={t.list}>
+        // 목록은 흰 유리 한 장 + 행 사이 가는 괘선(Record 목록과 같은 그룹 문법). 고른 행만 옅은 청록 면이 깔린다.
+        <ul className="glass-strong rounded-3xl overflow-hidden divide-y divide-slate-900/[0.07] lg:max-h-[36rem] lg:overflow-y-auto" aria-label={t.list}>
           {videos.map((v, i) => {
             const on = i === index;
             const sub = [v.categoryLabel, v.dateLabel].filter(Boolean).join(' · ');
@@ -204,13 +205,11 @@ export default function VideoShowcase({ videos, t, newWindow }: {
                   type="button"
                   onClick={() => choose(i)}
                   aria-current={on ? 'true' : undefined}
-                  className={`group w-full flex items-center gap-4 p-3 rounded-2xl border bg-white text-left transition-all duration-300 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gslt-600 ${
-                    on
-                      ? 'border-gslt-500 shadow-md'
-                      : 'border-slate-200/70 hover:shadow-lg hover:-translate-y-0.5 motion-reduce:hover:translate-y-0'
+                  className={`group w-full flex items-center gap-4 p-3 md:p-4 text-left transition-colors duration-300 motion-reduce:transition-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gslt-600 ${
+                    on ? 'bg-gslt-50' : 'hover:bg-white/80'
                   }`}
                 >
-                  <span className="relative w-32 shrink-0 aspect-video rounded-lg overflow-hidden bg-[#0a0a0f]">
+                  <span className="relative w-32 shrink-0 aspect-video rounded-xl overflow-hidden bg-[#0a0a0f]">
                     {v.poster ? (
                       <Image src={v.poster} alt="" fill sizes="128px" className="object-cover" />
                     ) : (
@@ -225,7 +224,7 @@ export default function VideoShowcase({ videos, t, newWindow }: {
                     )}
                   </span>
                   <span className="min-w-0">
-                    <span className={`block text-sm font-bold leading-snug break-keep line-clamp-2 ${on ? 'text-gslt-700' : 'text-slate-900'}`}>
+                    <span className={`block text-sm font-semibold leading-snug break-keep line-clamp-2 ${on ? 'text-gslt-700' : 'text-slate-900'}`}>
                       {v.title}
                     </span>
                     {sub && <span className="mt-1 block text-xs text-slate-500 tabular-nums">{sub}</span>}

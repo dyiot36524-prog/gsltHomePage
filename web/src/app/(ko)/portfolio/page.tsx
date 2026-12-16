@@ -116,7 +116,7 @@ export default async function PortfolioPage() {
             action={
               <Link
                 href={localePath(locale, '/contact')}
-                className="inline-flex items-center bg-gslt-500 hover:bg-gslt-400 text-slate-900 px-6 py-3 text-sm font-bold transition-colors"
+                className="inline-flex items-center rounded-full bg-gslt-500 hover:bg-gslt-400 text-slate-900 px-6 py-3 text-sm font-semibold active:scale-[0.97] transition-[background-color,transform] duration-200 ease-out"
               >
                 {t.portfolio.empty.action}
               </Link>
@@ -149,7 +149,7 @@ export default async function PortfolioPage() {
                   action={
                     <Link
                       href={basePath}
-                      className="inline-flex items-center px-6 py-3 border border-slate-300 text-sm font-bold text-slate-700 hover:border-gslt-500 hover:text-gslt-700 transition-colors"
+                      className="inline-flex items-center glass rounded-full px-6 py-3 text-sm font-semibold text-slate-900 hover:text-gslt-700 active:scale-[0.97] transition-[color,transform] duration-200 ease-out"
                     >
                       {t.portfolio.showAll}
                     </Link>
@@ -187,9 +187,9 @@ function portfolioRow(
         textLang={status === 'original' ? 'ko' : undefined}
         meta={
           Array.isArray(p.tags) && p.tags.length ? (
-            <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
+            <ul className="flex flex-wrap gap-1.5 text-xs text-slate-600">
               {p.tags.map((tag) => (
-                <li key={tag}>{tagLabel(tag)}</li>
+                <li key={tag} className="rounded-full bg-slate-900/[0.05] px-2.5 py-1">{tagLabel(tag)}</li>
               ))}
             </ul>
           ) : undefined

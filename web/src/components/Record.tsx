@@ -37,7 +37,7 @@ function DateStack({ date, locale }: { date: string; locale?: Locale }) {
         <span className="block text-[11px] font-medium text-slate-500 mb-1.5">
           {month} {m[1]}
         </span>
-        <span className="block text-2xl md:text-[1.75rem] font-black text-slate-900 tracking-tight transition-colors duration-300 group-hover:text-gslt-700">
+        <span className="block text-2xl md:text-[1.75rem] font-bold text-slate-900 tracking-tight transition-colors duration-300 group-hover:text-gslt-700">
           {m[3]}
         </span>
       </span>
@@ -46,7 +46,7 @@ function DateStack({ date, locale }: { date: string; locale?: Locale }) {
   return (
     <span className="block tabular-nums leading-none">
       <span className="block text-[11px] font-medium text-slate-500 mb-1.5">{m[1]}</span>
-      <span className="block text-2xl md:text-[1.75rem] font-black text-slate-900 tracking-tight transition-colors duration-300 group-hover:text-gslt-700">
+      <span className="block text-2xl md:text-[1.75rem] font-bold text-slate-900 tracking-tight transition-colors duration-300 group-hover:text-gslt-700">
         {/* 월·일 사이 구분점. 숫자가 바로 옆에 붙어 읽히므로 정보를 지지 않는 장식이고,
             보조기기에는 "10 점 07"로 읽히면 방해가 되므로 숨긴다. */}
         {m[2]}<span className="text-slate-400 mx-px" aria-hidden="true">.</span>{m[3]}
@@ -63,7 +63,7 @@ export function Tag({ children, tone = 'default' }: { children: ReactNode; tone?
     file: 'bg-slate-100 text-slate-700',
   };
   return (
-    <span className={`inline-block px-2 py-[3px] text-[11px] font-bold leading-tight ${tones[tone]}`}>
+    <span className={`inline-block px-2.5 py-[3px] rounded-full text-[11px] font-semibold leading-tight ${tones[tone]}`}>
       {children}
     </span>
   );
@@ -76,7 +76,7 @@ export function Tag({ children, tone = 'default' }: { children: ReactNode; tone?
 export function RecordHead({ columns }: { columns: string[] }) {
   const grid = columns.length === 3 ? 'md:grid-cols-[7.5rem_9rem_1fr]' : 'md:grid-cols-[7.5rem_1fr]';
   return (
-    <div className={`hidden md:grid ${grid} gap-6 pb-3 border-b-2 border-slate-900 text-[11px] font-bold tracking-[0.14em] text-slate-600`}>
+    <div className={`hidden md:grid ${grid} gap-6 px-8 pb-3 text-xs font-semibold text-slate-600`}>
       {columns.map((c) => (
         <span key={c}>{c}</span>
       ))}
@@ -90,7 +90,7 @@ export function RecordHead({ columns }: { columns: string[] }) {
  */
 export function RecordList({ children }: { children: ReactNode }) {
   return (
-    <ul className="border-t-2 border-slate-900 md:border-t-0 border-b border-slate-200 divide-y divide-slate-200">
+    <ul className="glass-strong rounded-3xl overflow-hidden divide-y divide-slate-900/[0.07]">
       {children}
     </ul>
   );
@@ -149,7 +149,7 @@ export function RecordRow({
         prefetch={action === 'download' ? false : undefined}
         className={`group grid grid-cols-[4.5rem_1fr] ${
           mark ? 'md:grid-cols-[7.5rem_9rem_1fr_auto]' : 'md:grid-cols-[7.5rem_1fr_auto]'
-        } gap-x-5 md:gap-x-6 gap-y-3 md:gap-y-0 py-7 md:py-8 items-start transition-colors duration-300 hover:bg-slate-50/80 -mx-4 px-4 md:-mx-6 md:px-6`}
+        } gap-x-5 md:gap-x-6 gap-y-3 md:gap-y-0 py-6 md:py-7 px-5 md:px-8 items-start transition-colors duration-300 hover:bg-white/80`}
       >
         {/* 모바일에서는 일자가 좌측 레일로 2행을 관통하고 나머지가 오른쪽 열에 쌓인다.
             데스크톱에서는 네 칸이 한 줄로 선다. */}
@@ -182,7 +182,7 @@ export function RecordRow({
 
         <div className={`hidden md:flex ${mark ? 'md:col-start-4' : 'md:col-start-3'} md:row-start-1 items-center gap-4 md:pt-1`}>
           {thumbnail ? (
-            <span className="relative block w-28 h-[4.5rem] shrink-0 overflow-hidden bg-slate-100">
+            <span className="relative block w-28 h-[4.5rem] shrink-0 overflow-hidden rounded-xl bg-slate-100">
               <Image
                 src={thumbnail}
                 alt=""
@@ -219,7 +219,7 @@ export function RecordEmpty({
   return (
     <>
       {columns ? <RecordHead columns={columns} /> : null}
-      <div className="border-t-2 border-slate-900 md:border-t-0 border-b border-slate-200 py-20 md:py-24 md:pl-[7.5rem]">
+      <div className="glass-strong rounded-3xl py-20 md:py-24 px-6 md:pl-[9.5rem]">
         <p className="text-lg font-bold text-slate-900 mb-2 break-keep">{title}</p>
         <p className="text-sm text-slate-500 break-keep max-w-[52ch] mb-8">{body}</p>
         {action}

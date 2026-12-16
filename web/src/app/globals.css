@@ -62,14 +62,58 @@ html {
   scroll-behavior: smooth;
 }
 
+/* ─── 글래스 테마 (2026-12 전환, DESIGN.md '빛이 드는 유리') ───
+   바탕은 옅은 회색 위에 GSLT 청록·남보라 빛 웅덩이를 화면에 고정해 깐다. 유리 판(glass)은
+   그 빛을 흐려 비추는 것으로 깊이를 낸다 — 흰 바탕 위 유리는 그냥 흰 판이라, 빛이 있어야 유리로 읽힌다.
+   글자를 지는 판은 흰색 62% 이상이라 바탕 회색(#f4f6f9)과 섞여도 slate-500 글자가 4.5:1을 넘는다. */
 body {
-  background: #fff;
+  background: #f4f6f9;
   color: #0f172a;
   -webkit-font-smoothing: antialiased;
 }
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(52rem 38rem at 4% -8%, rgb(40 184 197 / 0.2), transparent 70%),
+    radial-gradient(46rem 34rem at 100% 6%, rgb(99 102 241 / 0.1), transparent 70%),
+    radial-gradient(60rem 42rem at 70% 110%, rgb(40 184 197 / 0.13), transparent 70%);
+}
+
+/* 유리 판. 크기는 rounded-2xl(카드)·rounded-3xl(큰 판)로 따로 준다. 판 안에 판을 또 겹치지 않는다. */
+@utility glass {
+  background-color: rgb(255 255 255 / 0.62);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgb(255 255 255 / 0.72);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 0 0 0.5px rgb(15 23 42 / 0.06), 0 12px 32px -12px rgb(15 23 42 / 0.16);
+}
+/* 글자가 빽빽한 판(목록·양식·본문) — 더 불투명해서 뒤 빛이 글자를 흔들지 않는다 */
+@utility glass-strong {
+  background-color: rgb(255 255 255 / 0.84);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgb(255 255 255 / 0.8);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0 0 0.5px rgb(15 23 42 / 0.06), 0 12px 32px -12px rgb(15 23 42 / 0.14);
+}
+/* 영상·어두운 면 위의 유리 */
+@utility glass-dark {
+  background-color: rgb(12 16 26 / 0.5);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 16px 40px -16px rgb(0 0 0 / 0.5);
+}
+/* 세그먼트 컨트롤의 받침(그 안에서 고른 칸만 흰 판으로 떠오른다) */
+@utility glass-tray {
+  background-color: rgb(118 118 128 / 0.12);
+}
 
 ::selection {
-  background: #d7f4f7;
+  background: #b0e8ee;
   color: #0f172a;
 }
 
@@ -483,7 +527,7 @@ body {
 .hero-title {
   font-size: clamp(1.9rem, min(5.4vw, 8.4vh), 4.75rem);
   line-height: 1.06;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   margin-bottom: clamp(.9rem, 3vh, 2.25rem);
 }
 
@@ -628,7 +672,8 @@ html:lang(zh) .font-sans {
 .post-body h3,
 .post-body h4 {
   color: #0f172a;
-  font-weight: 800;
+  /* 글래스 테마: 위계는 무게가 아니라 크기로 낸다(DESIGN.md) — 800 대신 700. */
+  font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.35;
   /* 두 줄로 넘는 제목의 마지막 줄에 어절 하나만 남지 않게 줄 길이를 고른다(법적 고지 제목들).
@@ -665,7 +710,7 @@ html:lang(zh) .font-sans {
   color: #475569;
 }
 
-.post-body img { display: block; width: 100%; height: auto; }
+.post-body img { display: block; width: 100%; height: auto; border-radius: 1rem; }
 
 .post-body code {
   background: #f1f5f9;
@@ -678,6 +723,7 @@ html:lang(zh) .font-sans {
   background: #0f172a;
   color: #e2e8f0;
   padding: 1.2em 1.4em;
+  border-radius: 0.75rem;
   overflow-x: auto;
   font-size: .9rem;
   line-height: 1.7;
@@ -686,6 +732,8 @@ html:lang(zh) .font-sans {
 
 .post-body hr { border: 0; border-top: 1px solid #e2e8f0; margin-block: 2.6em; }
 
+/* 표는 칸 테두리 없이 행 사이 가는 괘선만 — 유리 판 위에서 격자가 판을 또 쪼개 보이지 않게. */
 .post-body table { width: 100%; border-collapse: collapse; font-size: .95rem; }
-.post-body th, .post-body td { border: 1px solid #e2e8f0; padding: .6em .8em; text-align: left; }
-.post-body th { background: #f8fafc; font-weight: 700; color: #0f172a; }
+.post-body th, .post-body td { border-bottom: 1px solid rgb(15 23 42 / 0.07); padding: .7em .8em; text-align: left; vertical-align: top; }
+.post-body th:first-child, .post-body td:first-child { padding-left: 0; }
+.post-body th { font-weight: 600; color: #0f172a; border-bottom-color: rgb(15 23 42 / 0.14); }

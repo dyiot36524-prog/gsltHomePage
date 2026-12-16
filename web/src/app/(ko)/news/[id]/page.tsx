@@ -202,7 +202,7 @@ export default async function PostPage({ params }: Params) {
                         href={m.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-1.5 font-bold text-gslt-700 hover:text-gslt-600 transition-colors"
+                        className="group inline-flex items-center gap-1.5 font-semibold text-gslt-700 hover:text-slate-900 transition-colors"
                       >
                         {m.label}
                         <ArrowUpRight className="w-3.5 h-3.5 text-slate-500 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -289,15 +289,17 @@ export default async function PostPage({ params }: Params) {
         <div className="pt-10 md:pt-14">
           <Link
             href={localePath(locale, backTo.href)}
-            className="group inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-gslt-700 transition-colors"
+            className="glass group inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-slate-700 transition-[color,transform] duration-200 ease-out hover:text-gslt-700 active:scale-[0.97]"
           >
             <ArrowLeft className="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
             {backTo.label}
           </Link>
         </div>
 
-        <article className="max-w-[68ch] pt-8 md:pt-12">
-          <header className="pb-8 border-b-2 border-slate-900">
+        {/* 글 한 편이 흰 유리 한 장이다. 판 폭 48rem에서 안쪽 여백을 빼면 본문 한 줄이 약 42rem —
+            예전 68ch 지면과 같은 길이라 긴 글의 읽기 폭이 그대로다. */}
+        <article className="glass-strong rounded-3xl max-w-3xl mt-6 md:mt-8 px-6 py-8 sm:px-10 md:px-12 md:py-12">
+          <header className="pb-8 border-b border-slate-900/[0.07]">
             <div className="flex items-center gap-3 mb-5 tabular-nums">
               <Tag>{press ? t.post.kind.press : post.category === 'portfolio' ? t.post.kind.portfolio : post.category === 'downloads' ? t.post.kind.downloads : t.post.kind.article}</Tag>
               <span className="text-sm text-slate-500">{postDateText(post, locale)}</span>
@@ -310,7 +312,7 @@ export default async function PostPage({ params }: Params) {
                 남겼다. 요약은 문단이라 text-pretty로 마지막 줄 한 어절만 피한다. */}
             <h1
               lang={textLang}
-              className="text-3xl md:text-[2.6rem] font-black tracking-tight leading-[1.2] break-keep text-balance text-slate-900"
+              className="text-3xl md:text-[2.6rem] font-bold tracking-[-0.035em] leading-[1.2] break-keep text-balance text-slate-900"
             >
               <NoBreak>{post.title}</NoBreak>
             </h1>
@@ -325,7 +327,7 @@ export default async function PostPage({ params }: Params) {
             {Array.isArray(post.tags) && post.tags.length ? (
               <ul className="mt-6 flex flex-wrap gap-2">
                 {post.tags.map((tag) => (
-                  <li key={tag} className="text-xs font-medium text-slate-500 border border-slate-200 px-2.5 py-1">
+                  <li key={tag} className="rounded-full bg-slate-900/[0.05] px-3 py-1 text-xs font-medium text-slate-600">
                     {tagLabel(tag)}
                   </li>
                 ))}
@@ -343,7 +345,7 @@ export default async function PostPage({ params }: Params) {
               그래픽의 아래쪽 글자가 잘렸다 — 사진이면 잘려도 되지만 글자가 든 그래픽은 안 된다.
               원본 비율 그대로 폭에 맞춰 내린다. next/image 대신 <img>를 쓰는 이유는 비율을
               모르는 원격 이미지를 자르지 않고 배치하려면 고정 상자를 버려야 하기 때문이고,
-              크기 최적화는 Cloudinary가 f_auto,q_auto,w_1600으로 이미 하고 있다. */}
+              크기 최적화는 Cloudinary가 f_auto,q_auto,w_1600으로 이미 하고 있다. 모서리는 카드 규격(rounded-2xl). */}
           {mediaUrl(post.thumbnail) ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -353,7 +355,7 @@ export default async function PostPage({ params }: Params) {
               alt={fmt(t.post.imageAlt, { title: post.title })}
               loading="lazy"
               decoding="async"
-              className="mt-10 w-full h-auto bg-slate-100"
+              className="mt-10 w-full h-auto rounded-2xl bg-slate-100"
             />
           ) : null}
 
@@ -363,24 +365,22 @@ export default async function PostPage({ params }: Params) {
             <div lang={textLang} className="post-body mt-10" dangerouslySetInnerHTML={{ __html: noBreakHtml(bodyHtml) }} />
           ) : null}
 
-          {/* 출처는 상자에 담기지 않는다. 헤어라인으로 나뉜 행으로 눕는다. 이전에는 2px 테두리
-              상자였는데, 아래 이전/다음 표와 먹색 CTA 면 사이에 끼어 '상자 → 표 → 면'으로
-              무게가 세 번 튀었다. 이제 '표 → 표 → 면' 한 방향으로 간다.
+          {/* 출처는 상자에 담기지 않는다. 글 판 안에서 가는 괘선으로 나뉜 행으로 눕는다 — 판 안에
+              판을 또 겹치지 않는다.
 
               '출처' 같은 머리 라벨은 두지 않는다. 매체·기자·전재가 이미 이름을 지고 있어
-              그 위의 라벨은 제목 위 작은 라벨(키커)이 되고, 머리말을 닫은 2px 먹선 바로 아래
-              또 2px 먹선이 와서 선이 두 번 겹쳤다.
+              그 위의 라벨은 제목 위 작은 라벨(키커)이 된다.
 
               기사 본문과 사진은 언론사의 것이라 여기 옮기지 않는다. */}
           {press ? (
             <section className="mt-10">
-              <dl className="divide-y divide-slate-200 border-b border-slate-200">
+              <dl className="divide-y divide-slate-900/[0.07] border-b border-slate-900/[0.07]">
                 {sourceRows.map((row) => (
                   <div
                     key={row.label}
                     className="grid grid-cols-[4.5rem_1fr] md:grid-cols-[7.5rem_1fr] gap-x-5 py-4"
                   >
-                    <dt className="text-[0.6875rem] font-bold tracking-[0.14em] text-slate-500 pt-1">
+                    <dt className="text-sm font-medium text-slate-500">
                       {row.label}
                     </dt>
                     <dd lang={textLang} className="text-slate-900 break-keep">{row.value}</dd>
@@ -393,7 +393,7 @@ export default async function PostPage({ params }: Params) {
                   href={sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group mt-8 inline-flex items-center gap-2 bg-gslt-500 hover:bg-gslt-400 text-slate-900 px-6 py-3.5 text-sm font-bold transition-colors"
+                  className="group mt-8 inline-flex items-center gap-2 rounded-full bg-gslt-500 hover:bg-gslt-400 text-slate-900 px-6 py-3.5 text-sm font-semibold transition-[background-color,transform] duration-200 ease-out active:scale-[0.97]"
                 >
                   {post.outlet ? fmt(t.post.originalAt, { outlet: post.outlet }) : t.post.original}
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -405,11 +405,11 @@ export default async function PostPage({ params }: Params) {
             </section>
           ) : null}
 
-          {/* 첨부 파일. 출처 표와 같은 문법으로 눕는다 — 머리말을 닫은 2px 먹선이 표머리를
-              대신하므로 위 헤어라인을 두지 않는다. */}
+          {/* 첨부 파일. 출처 표와 같은 문법으로 눕는다 — 머리말 아래 괘선이 위를 닫으므로
+              위 괘선을 따로 두지 않는다. */}
           {Array.isArray(post.attachments) && post.attachments.length ? (
             <section className="mt-10">
-              <ul className="divide-y divide-slate-200 border-b border-slate-200">
+              <ul className="divide-y divide-slate-900/[0.07] border-b border-slate-900/[0.07]">
                 {post.attachments
                   .filter((f) => f && mediaUrl(f.url))
                   .map((f) => (
@@ -424,7 +424,7 @@ export default async function PostPage({ params }: Params) {
                         <Download className="w-5 h-5 shrink-0 text-slate-500 transition-colors group-hover:text-gslt-700" />
                         <span
                           lang={textLang}
-                          className="min-w-0 flex-1 font-bold text-slate-900 group-hover:text-gslt-700 transition-colors break-all"
+                          className="min-w-0 flex-1 font-semibold text-slate-900 group-hover:text-gslt-700 transition-colors break-all"
                         >
                           {f.name}
                         </span>
@@ -439,18 +439,22 @@ export default async function PostPage({ params }: Params) {
           ) : null}
         </article>
 
+        {/* 이전·다음은 유리 알약 두 개. 다음 글만 있으면 오른쪽 칸에 선다. 제목은 한 줄로 자른다. */}
         {(prev || next) && (
-          <nav className="max-w-[68ch] mt-20 border-t-2 border-slate-900" aria-label={t.post.nav}>
-            <ul className="divide-y divide-slate-200">
+          <nav className="max-w-3xl mt-6" aria-label={t.post.nav}>
+            <ul className="grid gap-3 sm:grid-cols-2">
               {prev && (
-                <li>
-                  <Link href={localePath(locale, `/news/${prev.post.id}`)} className="group flex items-center gap-4 py-6">
-                    <ArrowLeft className="w-4 h-4 shrink-0 text-slate-500 transition-all duration-300 group-hover:text-gslt-600 group-hover:-translate-x-0.5" />
+                <li className="min-w-0">
+                  <Link
+                    href={localePath(locale, `/news/${prev.post.id}`)}
+                    className="glass group flex items-center gap-3 rounded-full px-5 py-3 transition-transform duration-200 ease-out active:scale-[0.98]"
+                  >
+                    <ArrowLeft className="w-4 h-4 shrink-0 text-slate-500 transition-all duration-300 group-hover:text-gslt-700 group-hover:-translate-x-0.5" />
                     <span className="min-w-0">
-                      <span className="block text-[11px] font-bold tracking-[0.14em] text-slate-500 mb-1">{t.post.prev}</span>
+                      <span className="block text-xs text-slate-500">{t.post.prev}</span>
                       <span
                         lang={prev.status === 'original' ? 'ko' : undefined}
-                        className="block font-bold text-slate-900 break-keep group-hover:text-gslt-700 transition-colors line-clamp-1"
+                        className="block truncate text-sm font-semibold text-slate-900 group-hover:text-gslt-700 transition-colors"
                       >
                         {prev.post.title}
                       </span>
@@ -459,18 +463,21 @@ export default async function PostPage({ params }: Params) {
                 </li>
               )}
               {next && (
-                <li>
-                  <Link href={localePath(locale, `/news/${next.post.id}`)} className="group flex items-center justify-end gap-4 py-6 text-right">
+                <li className="min-w-0 sm:col-start-2">
+                  <Link
+                    href={localePath(locale, `/news/${next.post.id}`)}
+                    className="glass group flex items-center justify-end gap-3 rounded-full px-5 py-3 text-right transition-transform duration-200 ease-out active:scale-[0.98]"
+                  >
                     <span className="min-w-0">
-                      <span className="block text-[11px] font-bold tracking-[0.14em] text-slate-500 mb-1">{t.post.next}</span>
+                      <span className="block text-xs text-slate-500">{t.post.next}</span>
                       <span
                         lang={next.status === 'original' ? 'ko' : undefined}
-                        className="block font-bold text-slate-900 break-keep group-hover:text-gslt-700 transition-colors line-clamp-1"
+                        className="block truncate text-sm font-semibold text-slate-900 group-hover:text-gslt-700 transition-colors"
                       >
                         {next.post.title}
                       </span>
                     </span>
-                    <ArrowRight className="w-4 h-4 shrink-0 text-slate-500 transition-all duration-300 group-hover:text-gslt-600 group-hover:translate-x-0.5" />
+                    <ArrowRight className="w-4 h-4 shrink-0 text-slate-500 transition-all duration-300 group-hover:text-gslt-700 group-hover:translate-x-0.5" />
                   </Link>
                 </li>
               )}
@@ -478,8 +485,9 @@ export default async function PostPage({ params }: Params) {
           </nav>
         )}
 
-        <aside className="max-w-[68ch] mt-16 bg-slate-900 text-white p-8 md:p-10">
-          <p className="text-xl md:text-2xl font-black tracking-tight break-keep mb-2">
+        {/* 어두운 CTA 판은 남긴다(DESIGN.md 글래스 테마 '어두운 면') — 모서리만 큰 판 규격으로. */}
+        <aside className="max-w-3xl mt-12 rounded-3xl bg-slate-900 text-white p-8 md:p-10">
+          <p className="text-xl md:text-2xl font-bold tracking-[-0.03em] break-keep mb-2">
             {t.post.cta.title}
           </p>
           <p className="text-white/60 break-keep mb-7">
@@ -487,7 +495,7 @@ export default async function PostPage({ params }: Params) {
           </p>
           <Link
             href={localePath(locale, '/contact')}
-            className="group inline-flex items-center gap-2 bg-gslt-500 hover:bg-gslt-400 text-slate-900 px-6 py-3 text-sm font-bold transition-colors"
+            className="group inline-flex items-center gap-2 rounded-full bg-gslt-500 hover:bg-gslt-400 text-slate-900 px-6 py-3 text-sm font-semibold transition-[background-color,transform] duration-200 ease-out active:scale-[0.97]"
           >
             {t.post.cta.action}
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />

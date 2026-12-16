@@ -87,12 +87,13 @@ export default async function PrivacyPage() {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <PageHead title={t.meta.title} lead={t.lead} />
 
-        <article className="max-w-[68ch]">
+        {/* 긴 조문은 흰 유리 한 장에 담는다. 판 폭 48rem에서 안쪽 여백을 빼면 한 줄이 약 42rem — 예전 68ch와 같다. */}
+        <article className="glass-strong rounded-3xl max-w-3xl px-6 py-8 sm:px-10 md:px-12 md:py-12">
           {/* 외국어 판은 참고용 번역이다 — 어긋나면 한국어 원문이 우선한다는 것을 본문보다 먼저 알린다(대표 결정). */}
           {locale !== DEFAULT_LOCALE ? (
             <p
               role="note"
-              className="mb-8 border-l-2 border-gslt-500 bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-700 break-keep"
+              className="mb-8 rounded-2xl bg-gslt-50 px-4 py-3 text-sm leading-relaxed text-slate-700 break-keep"
             >
               {all.notice.text}{' '}
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- 한국어 판은 루트 레이아웃이 달라 어차피 문서를 새로 받는다(LanguageMenu와 같다) */}
@@ -106,7 +107,7 @@ export default async function PrivacyPage() {
             </p>
           ) : null}
 
-          <p className="border-t-2 border-slate-900 pt-4 text-sm text-slate-500 tabular-nums">{t.updated}</p>
+          <p className="border-b border-slate-900/[0.07] pb-6 text-sm text-slate-500 tabular-nums">{t.updated}</p>
 
           <div className="post-body mt-10">
             {/* 항목은 코드가 실제로 받는 것만 적는다. 쿠키는 쓰지 않는다(layout.tsx·10절). */}
@@ -279,7 +280,7 @@ export default async function PrivacyPage() {
           </div>
 
           {/* 본문(.post-body)과 달리 이 줄은 바깥이라 break-keep을 따로 준다. 없으면 '국/외'로 끊긴다. */}
-          <p className="mt-14 pt-6 border-t border-slate-200 text-xs text-slate-500 tabular-nums break-keep">
+          <p className="mt-14 pt-6 border-t border-slate-900/[0.07] text-xs text-slate-500 tabular-nums break-keep">
             <NoBreak>{t.effective}</NoBreak>
           </p>
         </article>

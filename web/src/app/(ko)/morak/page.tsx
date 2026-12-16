@@ -88,41 +88,48 @@ export default async function MorakPage() {
       />
       <Header active="" />
 
-      <main className={`${styles.page} bg-slate-50 text-slate-900`}>
+      <main className={`${styles.page} text-slate-900`}>
         {/* 히어로. 휴대폰에서는 내용이 88vh보다 길어 가운데 정렬이 듣지 않고 첫 줄이 헤더 바로 밑에
-            붙었다. 시옷 히어로와 같은 윗여백을 둔다. */}
-        <section className="relative min-h-[88vh] flex items-center overflow-hidden pt-16 pb-20 md:pt-20 px-4 sm:px-6 lg:px-8 bg-white">
-          <div className="absolute -top-32 -right-32 w-[34rem] h-[34rem] bg-morak-50 rounded-full blur-[130px] pointer-events-none" />
-          <div className="absolute -bottom-40 -left-24 w-[28rem] h-[28rem] bg-morak-100/60 rounded-full blur-[120px] pointer-events-none" />
+            붙었다. 시옷 히어로와 같은 윗여백을 둔다.
+            흰 바탕을 깔지 않는다 — 바탕 빛(body::before)과 이 페이지의 민트 빛(.page::before)이 그대로 비쳐야
+            아래 유리 판이 유리로 읽힌다. 민트 번짐은 히어로 뒤에만 한 겹 더 둔다.
+            가로만 자른다(overflow-x-clip) — 위아래까지 자르면 번짐이 히어로 바닥에서 칼로 벤 듯 끊긴 띠로 보였다. */}
+        <section className="relative min-h-[88vh] flex items-center overflow-x-clip pt-16 pb-20 md:pt-20 px-4 sm:px-6 lg:px-8">
+          <div className="absolute -top-32 -right-32 w-[34rem] h-[34rem] bg-morak-400/20 rounded-full blur-[130px] pointer-events-none" />
+          <div className="absolute -bottom-40 -left-24 w-[28rem] h-[28rem] bg-morak-500/10 rounded-full blur-[120px] pointer-events-none" />
 
           <div className="max-w-6xl mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
             <div>
-              <div className={`${styles.fadeUp} flex items-center gap-4 mb-9`} style={d('.15s')}>
-                <span className="block w-12 h-px bg-morak-500 shrink-0" />
-                <Image
-                  src="/img/morak-icon.png"
-                  alt={t.hero.iconAlt}
-                  width={512}
-                  height={512}
-                  sizes="24px"
-                  className="h-5 w-5 md:h-6 md:w-6 shrink-0"
-                />
-                <span className="text-[11px] md:text-xs font-semibold tracking-[0.35em] uppercase text-morak-800">
-                  {t.hero.eyebrow}
+              {/* 아이콘과 제품 분류를 유리 알약 하나에 담는다(넓은 자간·대문자 라벨은 글래스 테마에서 쓰지 않는다). */}
+              <div className={`${styles.fadeUp} mb-9`} style={d('.15s')}>
+                <span className="inline-flex items-center gap-2.5 rounded-full glass pl-3 pr-5 py-2">
+                  <Image
+                    src="/img/morak-icon.png"
+                    alt={t.hero.iconAlt}
+                    width={512}
+                    height={512}
+                    sizes="24px"
+                    className="h-5 w-5 md:h-6 md:w-6 shrink-0"
+                  />
+                  <span className="text-xs md:text-sm font-medium text-morak-800">
+                    {t.hero.eyebrow}
+                  </span>
                 </span>
               </div>
-              <h1 className="font-black tracking-tight leading-[1.1] break-keep text-4xl sm:text-6xl lg:text-7xl mb-8">
+              <h1 className="font-bold tracking-[-0.035em] leading-[1.1] break-keep text-4xl sm:text-6xl lg:text-7xl mb-8">
                 <span className={styles.heroLine}>
                   <span className={styles.heroLineInner} style={d('.3s')}>{t.hero.title}</span>
                 </span>
-                {/* 흰 바탕의 morak-500은 2.21:1로 큰 글자 기준(3:1)에도 못 미쳐 morak-600(3.10:1)으로 내렸다 */}
+                {/* 흰 바탕의 morak-500은 2.21:1로 큰 글자 기준(3:1)에도 못 미친다. 흰 바탕에서 3.10:1이던 morak-600도
+                    글래스 테마의 회색 바탕(#f4f6f9)과 민트 빛 위에서는 3:1 밑으로 내려가 morak-700(바탕 위 4.1:1)을 쓴다. */}
                 <span className={styles.heroLine}>
-                  <span className={`${styles.heroLineInner} text-morak-600`} style={d('.45s')}>{t.hero.accent}</span>
+                  <span className={`${styles.heroLineInner} text-morak-700`} style={d('.45s')}>{t.hero.accent}</span>
                 </span>
               </h1>
-              {/* 390px에서 '원우회 / ·동문회'로 가운뎃점이 줄 첫머리에 왔다. 렌더할 때만 붙여 둔다(NoBreak). */}
+              {/* 390px에서 '원우회 / ·동문회'로 가운뎃점이 줄 첫머리에 왔다. 렌더할 때만 붙여 둔다(NoBreak).
+                  유리 판 밖의 회색 바탕 위라 slate-500(4.39:1)이 본문 기준에 못 미쳐 slate-600을 쓴다. */}
               <p
-                className={`${styles.fadeUp} max-w-xl text-base md:text-lg text-slate-500 leading-relaxed break-keep mb-12`}
+                className={`${styles.fadeUp} max-w-xl text-base md:text-lg text-slate-600 leading-relaxed break-keep mb-12`}
                 style={d('.7s')}
               >
                 <NoBreak>{t.hero.lead}</NoBreak>
@@ -132,19 +139,19 @@ export default async function MorakPage() {
                   href="https://morac.gslt.kr"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-8 py-4 rounded-full bg-morak-500 hover:bg-morak-400 text-slate-900 font-bold transition-all"
+                  className="px-8 py-4 rounded-full bg-morak-500 hover:bg-morak-400 text-slate-900 font-semibold transition-[background-color,transform] duration-200 ease-out active:scale-[0.97]"
                 >
                   {t.hero.start}
                 </a>
-                {/* 테두리가 이 버튼의 유일한 식별 요소라 비텍스트 3:1이 필요하다 — slate-200은 1.23:1, slate-300도 1.48:1로 미달 */}
+                {/* 보조 버튼은 유리 알약이다(DESIGN.md 글래스 테마). 회색 테두리 대신 흰 유리 면과 그림자가 버튼의 경계를 맡는다. */}
                 <Link
                   href={localePath(locale, '/contact')}
-                  className="px-8 py-4 rounded-full border-2 border-slate-500 text-slate-600 font-bold hover:border-morak-600 hover:text-slate-900 transition-all"
+                  className="px-8 py-4 rounded-full glass text-slate-900 font-semibold hover:text-morak-800 transition-[color,transform] duration-200 ease-out active:scale-[0.97]"
                 >
                   {t.hero.contact}
                 </Link>
               </div>
-              {/* 히어로 배경이 순백이 아니라 민트빛이라 slate-500이 4.32:1까지 내려간다.
+              {/* 히어로 배경이 순백이 아니라 회색 바탕 + 민트빛이라 slate-500이 4.5:1 밑으로 내려간다.
                   12px 본문이라 4.5:1이 필요해 한 단계 내렸다. */}
               <p className={`${styles.fadeUp} mt-6 text-xs text-slate-600`} style={d('1.05s')}>
                 {t.hero.platforms}
@@ -157,8 +164,8 @@ export default async function MorakPage() {
               style={d('.6s')}
             >
               <div className="relative w-[300px] h-[300px] md:w-[400px] md:h-[400px]">
-                <div className="absolute inset-0 rounded-full border border-morak-100" />
-                <div className="absolute inset-[18%] rounded-full border border-morak-100" />
+                <div className="absolute inset-0 rounded-full border border-morak-500/20" />
+                <div className="absolute inset-[18%] rounded-full border border-morak-500/20" />
                 <div className={`${styles.orbitRing} absolute inset-0`}>
                   <span className={styles.orbitDot} style={{ top: '-7px', left: '50%', marginLeft: '-7px' }} />
                   <span className={styles.orbitDot} style={{ bottom: '-5px', left: '22%', width: '10px', height: '10px' }} />
@@ -169,7 +176,8 @@ export default async function MorakPage() {
                   <span className={styles.orbitDot} style={{ bottom: '8%', left: '-4px', width: '9px', height: '9px' }} />
                 </div>
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-32 h-32 md:w-40 md:h-40 rounded-[2.4rem] bg-white shadow-2xl border border-slate-100 flex items-center justify-center">
+                  {/* 앱 아이콘 같은 흰 유리 타일. 로고 글자가 뒤 빛에 흔들리지 않게 불투명한 쪽(glass-strong)을 쓴다. */}
+                  <div className="w-32 h-32 md:w-40 md:h-40 rounded-[2.4rem] glass-strong flex items-center justify-center">
                     {/* 원본이 2271px인데 실제로는 80~112px로 그려진다. sizes가 없으면
                         next/image가 선언 폭 기준으로 큰 변형을 고르고, priority까지 붙어
                         그 큰 파일을 첫 화면에서 먼저 받는다. */}
@@ -199,7 +207,7 @@ export default async function MorakPage() {
               height={600}
               loading="lazy"
               sizes="(max-width: 1024px) 100vw, 1024px"
-              className="w-full h-auto rounded-3xl border border-slate-200/70 shadow-xl"
+              className="w-full h-auto rounded-3xl ring-1 ring-slate-900/[0.08] shadow-[0_30px_70px_-30px_rgb(15_23_42/0.35)]"
             />
           </Reveal>
         </section>
@@ -209,14 +217,16 @@ export default async function MorakPage() {
           <div className="max-w-6xl mx-auto">
             <Reveal className="text-center max-w-2xl mx-auto mb-14">
               {/* text-balance: 280px에서 '전부' 한 단어만 둘째 줄에 남았다. */}
-              <h2 className="text-3xl md:text-5xl font-black break-keep text-balance leading-tight mb-4">{t.features.title}</h2>
-              <p className="text-slate-500 break-keep">{t.features.lead}</p>
+              <h2 className="text-3xl md:text-5xl font-bold tracking-[-0.03em] break-keep text-balance leading-tight mb-4">{t.features.title}</h2>
+              {/* 유리 판 밖의 회색 바탕 위라 slate-500(4.39:1) 대신 slate-600 */}
+              <p className="text-lg text-slate-600 break-keep">{t.features.lead}</p>
             </Reveal>
             <Reveal className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {t.features.items.map((f) => (
-                <div key={f.tag} className="bg-white rounded-2xl border border-slate-200/70 p-7">
-                  <p className="text-xs font-black tracking-widest text-morak-800 mb-3">{f.tag}</p>
-                  <p className="font-bold text-lg mb-2 break-keep">{f.title}</p>
+                <div key={f.tag} className="glass rounded-2xl p-7">
+                  {/* 분류 표시는 넓은 자간 라벨 대신 민트 알약으로 둔다. morak-50 위 morak-800은 5.4:1이다. */}
+                  <p className="inline-block rounded-full bg-morak-50 px-2.5 py-1 text-xs font-semibold text-morak-800 mb-4">{f.tag}</p>
+                  <p className="font-semibold text-lg mb-2 break-keep">{f.title}</p>
                   <p className="text-sm text-slate-500 break-keep leading-relaxed">{f.desc}</p>
                 </div>
               ))}
@@ -243,7 +253,7 @@ export default async function MorakPage() {
                 }`}
               >
                 <figure className={`mx-auto md:mx-0 w-[13rem] md:w-[15rem] ${i % 2 === 1 ? 'md:order-2' : ''}`}>
-                  <div className="rounded-[1.75rem] overflow-hidden border border-slate-200 shadow-xl bg-white">
+                  <div className="rounded-[1.75rem] overflow-hidden ring-1 ring-slate-900/[0.08] shadow-[0_24px_56px_-24px_rgb(15_23_42/0.35)] bg-white">
                     <Image
                       src={SCREEN_SRC[i]}
                       alt={s.alt}
@@ -256,7 +266,7 @@ export default async function MorakPage() {
                 </figure>
                 <div className={i % 2 === 1 ? 'md:order-1' : ''}>
                   {/* text-balance: 280~320px에서 '보입니다'·'정리됩니다'·'생깁니다'·'관리' 한 단어만 마지막 줄에 남았다. */}
-                  <h3 className="text-2xl md:text-3xl font-black text-slate-900 break-keep text-balance leading-tight mb-4">
+                  <h3 className="text-2xl md:text-3xl font-bold tracking-[-0.03em] text-slate-900 break-keep text-balance leading-tight mb-4">
                     {s.title}
                   </h3>
                   <p className="text-slate-600 break-keep leading-relaxed max-w-[60ch]">{s.desc}</p>
@@ -270,8 +280,8 @@ export default async function MorakPage() {
         <section className="pb-24 md:pb-32 px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <Reveal className="flex items-end justify-between gap-4 mb-8">
-              <h2 className="text-2xl md:text-3xl font-black break-keep">{t.preview.title}</h2>
-              <p className="text-sm text-slate-500 hidden sm:block shrink-0">{t.preview.hint}</p>
+              <h2 className="text-2xl md:text-3xl font-bold tracking-[-0.03em] break-keep">{t.preview.title}</h2>
+              <p className="text-sm text-slate-600 hidden sm:block shrink-0">{t.preview.hint}</p>
             </Reveal>
             {/* 휴대폰에서는 넘기는 줄이 바깥 16px 여백에서 잘려 다음 장이 벽에 막힌 것처럼 보였다.
                 여백만큼 바깥으로 내밀어 화면 끝까지 흐르게 하고, 첫 장과 넘겨 멈추는 자리는 여백에 맞춘다.
@@ -287,19 +297,19 @@ export default async function MorakPage() {
                   height={1138}
                   loading="lazy"
                   sizes="(max-width: 768px) 240px, 280px"
-                  className="w-[240px] md:w-[280px] h-auto shrink-0 snap-start rounded-2xl border border-slate-200/70 shadow-lg"
+                  className="w-[240px] md:w-[280px] h-auto shrink-0 snap-start rounded-2xl ring-1 ring-slate-900/[0.08] shadow-[0_12px_28px_-14px_rgb(15_23_42/0.3)]"
                 />
               ))}
             </Reveal>
           </div>
         </section>
 
-        {/* 프라이버시 밴드 */}
-        <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white border-y border-slate-200/60">
-          <Reveal className="max-w-6xl mx-auto">
+        {/* 프라이버시 밴드 — 흰 띠 대신 유리 판 한 장. 바로 아래 CTA 판과 한 쌍으로 붙어 선다. */}
+        <section className="px-4 sm:px-6 lg:px-8">
+          <Reveal className="max-w-6xl mx-auto rounded-3xl glass p-8 md:p-10">
             <div className="flex flex-col md:flex-row items-center justify-between gap-8">
               <div>
-                <h2 className="text-2xl md:text-3xl font-black break-keep mb-2">{t.privacy.title}</h2>
+                <h2 className="text-2xl md:text-3xl font-bold tracking-[-0.03em] break-keep mb-2">{t.privacy.title}</h2>
                 <p className="text-slate-500 break-keep">
                   {t.privacy.body}
                 </p>
@@ -308,7 +318,8 @@ export default async function MorakPage() {
                 href="https://morac.gslt.kr/legal/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shrink-0 px-7 py-3.5 rounded-full border-2 border-slate-500 font-bold text-sm text-slate-600 hover:border-morak-600 hover:text-slate-900 transition-all"
+                // 유리 판 안이라 유리 버튼을 또 겹치지 않고, 옅은 회색 알약(iOS 회색 버튼)으로 둔다.
+                className="shrink-0 px-7 py-3.5 rounded-full bg-slate-900/[0.06] hover:bg-slate-900/10 font-semibold text-sm text-slate-900 transition-[background-color,transform] duration-200 ease-out active:scale-[0.97]"
               >
                 {t.privacy.link}
               </a>
@@ -317,11 +328,11 @@ export default async function MorakPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-24 px-4 sm:px-6 lg:px-8">
+        <section className="pt-6 pb-24 md:pb-32 px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-6xl mx-auto rounded-3xl bg-[#062a2a] text-white p-10 md:p-14 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
             <div className="absolute -top-24 -right-16 w-72 h-72 bg-morak-500 rounded-full blur-[120px] opacity-25 pointer-events-none" />
             <div className="text-center md:text-left relative">
-              <p className="text-2xl md:text-3xl font-black break-keep mb-2">{t.cta.title}</p>
+              <p className="text-2xl md:text-3xl font-bold tracking-[-0.03em] break-keep mb-2">{t.cta.title}</p>
               <p className="text-white/50 break-keep">
                 {t.cta.lead}
               </p>
@@ -330,7 +341,7 @@ export default async function MorakPage() {
               href="https://morac.gslt.kr"
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 px-8 py-4 rounded-full bg-morak-500 hover:bg-morak-400 text-slate-900 font-bold transition-all relative"
+              className="shrink-0 px-8 py-4 rounded-full bg-morak-500 hover:bg-morak-400 text-slate-900 font-semibold transition-[background-color,transform] duration-200 ease-out active:scale-[0.97] relative"
             >
               {t.hero.start}
             </a>

@@ -22,6 +22,9 @@ import type { ChatMessages } from '@/i18n/messages/chat';
  *
  * 형태는 Gemini를 따른다 — 큰 인사말, 질문 카드, 알약 입력창, 답변은 말풍선 없이
  * 지면에 눕고 사용자 말만 흐린 말풍선. 색은 GSLT 것을 쓴다.
+ * 영상 위에 뜨는 판(질문 카드·입력창·담당자 연결 카드·대화 닫기)은 glass-dark 유리다(DESIGN.md
+ * '빛이 드는 유리'). 상담판 전체를 한 장의 유리로 싸지는 않는다 — 안쪽 여백만큼 높이가 늘어
+ * 낮은 화면에서 맞춰 둔 높이 계산(globals.css '낮은 화면의 히어로 압축')이 전부 어긋난다.
  *
  * 대화 목록은 자기 안에서 스크롤한다(overscroll-behavior: contain). 무대가 sticky라
  * 목록에서 굴린 휠이 페이지로 새면 대화 도중에 히어로가 걷혀 버린다.
@@ -291,7 +294,7 @@ export default function Chat({
            작은 표식 한 줄만 두고 곧장 질문으로 넘어간다. */
         <h2
           id="chat-heading"
-          className="flex items-center justify-center gap-2.5 mb-5 text-sm font-bold tracking-[0.14em] text-white/70"
+          className="flex items-center justify-center gap-2.5 mb-5 text-sm font-semibold text-white/70"
         >
           <Sparkle className="w-5 h-5" />
           {t.heading}
@@ -300,7 +303,7 @@ export default function Chat({
         /* 대화 중에는 히어로로 돌아갈 길을 화면에 둔다. 이게 없으면 판이 걷히지 않아
            페이지가 멈춘 것처럼 느껴진다 — 실제로 그렇게 만들었다가 고쳤다. */
         <div className="flex items-center justify-between gap-4 mb-5">
-          <h2 id="chat-heading" className="flex items-center gap-2.5 text-sm font-bold tracking-[0.14em] text-white/65">
+          <h2 id="chat-heading" className="flex items-center gap-2.5 text-sm font-semibold text-white/65">
             <Sparkle className="w-5 h-5" />
             {t.chatting}
           </h2>
@@ -318,7 +321,7 @@ export default function Chat({
               session.current = newSession();
               onClose?.();
             }}
-            className="shrink-0 rounded-full border border-white/15 hover:border-white/30 px-4 py-2 text-sm font-bold text-white/70 hover:text-white transition-colors"
+            className="glass-dark shrink-0 rounded-full px-4 py-2 text-sm font-semibold text-white/80 hover:text-white hover:bg-white/[0.12] active:scale-[0.97] transition-[background-color,color,scale] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             {t.close}
           </button>
@@ -335,7 +338,7 @@ export default function Chat({
                 type="button"
                 onClick={() => send(s)}
                 disabled={busy}
-                className="group h-full w-full rounded-2xl bg-white/[0.06] hover:bg-white/[0.11] border border-white/10 hover:border-white/20 px-4 py-4 backdrop-blur-sm transition-colors disabled:opacity-60"
+                className="glass-dark group h-full w-full rounded-2xl px-4 py-4 hover:bg-white/[0.12] active:scale-[0.98] transition-[background-color,scale] duration-200 ease-out disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span className="block text-[0.9375rem] md:text-base font-medium text-white/85 leading-snug break-keep">
                   {s}
@@ -399,7 +402,7 @@ export default function Chat({
 
         {/* ── 담당자 연결 ── */}
         {started && wantsHandoff(messages, intent) && !sent && (
-          <div ref={handoffRef} className="mb-5 rounded-3xl border border-white/12 bg-white/[0.05] backdrop-blur-sm p-5 text-left">
+          <div ref={handoffRef} className="glass-dark mb-5 rounded-3xl p-5 text-left">
             {!contactOpen ? (
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <p className="text-sm text-white/80 break-keep">
@@ -409,7 +412,7 @@ export default function Chat({
                   <button
                     type="button"
                     onClick={openContact}
-                    className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-gslt-500 hover:bg-gslt-400 text-slate-900 px-5 py-2.5 text-sm font-bold transition-colors"
+                    className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-gslt-500 hover:bg-gslt-400 text-slate-900 px-5 py-2.5 text-sm font-semibold active:scale-[0.97] transition-[background-color,scale] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     {t.handoff.connect}
                     <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -487,7 +490,7 @@ export default function Chat({
                 <button
                   type="submit"
                   disabled={busy}
-                  className="sm:col-span-2 rounded-full bg-gslt-500 hover:bg-gslt-400 text-slate-900 px-6 py-3 text-sm font-bold transition-colors disabled:opacity-60"
+                  className="sm:col-span-2 rounded-full bg-gslt-500 hover:bg-gslt-400 text-slate-900 px-6 py-3 text-sm font-semibold active:scale-[0.97] transition-[background-color,scale] duration-200 ease-out disabled:opacity-60 disabled:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   {busy ? t.form.sending : t.form.submit}
                 </button>
@@ -534,13 +537,13 @@ export default function Chat({
             }
           }}
           placeholder={t.inputPlaceholder}
-          className="block w-full resize-none rounded-[1.6rem] bg-white/[0.07] border border-white/10 focus:border-transparent focus:bg-white/[0.11] focus:outline-none focus:ring-4 focus:ring-gslt-400/20 backdrop-blur-sm py-4 pl-6 pr-16 text-base text-white placeholder:text-white/60 placeholder:truncate text-left leading-relaxed transition-colors"
+          className="glass-dark block w-full resize-none rounded-[1.6rem] focus:bg-white/[0.11] focus:outline-none focus:ring-4 focus:ring-gslt-400/20 py-4 pl-6 pr-16 text-base text-white placeholder:text-white/60 placeholder:truncate text-left leading-relaxed transition-colors"
         />
         <button
           type="submit"
           disabled={busy || !input.trim()}
           aria-label={t.send}
-          className="absolute right-1.5 top-1/2 -translate-y-1/2 grid place-items-center w-12 h-12 rounded-full bg-gslt-500 hover:bg-gslt-400 text-slate-900 transition-colors disabled:bg-white/10 disabled:text-white/35"
+          className="absolute right-1.5 top-1/2 -translate-y-1/2 grid place-items-center w-12 h-12 rounded-full bg-gslt-500 hover:bg-gslt-400 text-slate-900 active:scale-[0.94] transition-[background-color,color,scale] duration-200 ease-out disabled:bg-white/10 disabled:text-white/35 disabled:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <ArrowRight className="w-5 h-5" />
         </button>

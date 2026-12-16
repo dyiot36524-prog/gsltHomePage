@@ -9,6 +9,7 @@ import TimelineProgress from './TimelineProgress';
 import VideoShowcase from './VideoShowcase';
 import { getAboutVideos } from '@/lib/about-videos';
 import { NoBreak } from '@/lib/nobreak';
+import { ArrowRight } from '@/components/Icon';
 import { getLocale } from '@/i18n/server';
 import { DEFAULT_LOCALE, HTML_LANG, localePath } from '@/i18n/config';
 import { common, telHref } from '@/i18n/messages/common';
@@ -61,7 +62,8 @@ export default async function AboutPage() {
   const co = common[locale];
   const videos = await getAboutVideos(locale);
   return (
-    <div className="bg-slate-50 text-slate-900">
+    // 바탕을 칠하지 않는다 — body의 빛 웅덩이가 유리 판 뒤로 비쳐야 유리로 읽힌다(DESIGN.md '빛이 드는 유리').
+    <div className="text-slate-900">
       {/* 검색 결과의 경로 표시와 AI의 사이트 구조 이해에 함께 쓰인다. */}
       <script
         type="application/ld+json"
@@ -101,7 +103,7 @@ export default async function AboutPage() {
             <div className="p-8 md:p-12 grid gap-8 lg:gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end">
               <div>
                 {/* 360px에서 마지막 줄에 '대상' 한 단어만 남았다. 줄 길이를 고르게 나눈다. */}
-                <p className="text-2xl md:text-4xl font-black leading-[1.2] break-keep text-balance text-white">
+                <p className="text-2xl md:text-4xl font-bold tracking-[-0.03em] leading-[1.2] break-keep text-balance text-white">
                   {t.award.title}
                 </p>
                 <p className="mt-3 text-lg md:text-xl font-bold text-amber-400 break-keep">
@@ -112,11 +114,13 @@ export default async function AboutPage() {
                 <p className="mt-4 text-sm md:text-base text-slate-300 break-keep leading-relaxed max-w-2xl">
                   <NoBreak>{t.award.body}</NoBreak>
                 </p>
+                {/* 어두운 판 위의 보조 단추라 glass-dark 알약으로 둔다. */}
                 <Link
                   href={localePath(locale, '/news')}
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-white border-b-2 border-amber-400 pb-1 hover:text-amber-400 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  className="group mt-6 inline-flex items-center gap-2 rounded-full glass-dark px-5 py-2.5 text-sm font-semibold text-white hover:text-amber-400 active:scale-[0.97] transition-[color,transform] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
                   {t.award.press}
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
               </div>
 
@@ -127,7 +131,7 @@ export default async function AboutPage() {
                   width={1600}
                   height={1200}
                   sizes="(max-width: 1023px) 92vw, 520px"
-                  className="w-full h-auto block rounded-xl border border-white/15"
+                  className="w-full h-auto block rounded-2xl border border-white/15"
                 />
                 <figcaption className="mt-3 text-xs text-slate-400 break-keep">
                   <NoBreak>{t.award.photoCaption}</NoBreak>
@@ -142,25 +146,25 @@ export default async function AboutPage() {
             격자에 까는 건 어느 회사 소개에나 붙는 배열이라 이 회사에 대해 아무것도 말하지 않는다.
             사실은 한 줄 제원표로 잇는다. */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20 md:mb-28">
-          <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-tight break-keep mb-5">{t.hero.title[0]}<br />{t.hero.title[1]}</h1>
+          <h1 className="text-4xl md:text-6xl font-bold tracking-[-0.035em] leading-tight break-keep mb-5">{t.hero.title[0]}<br />{t.hero.title[1]}</h1>
           <p className="text-slate-600 text-lg break-keep max-w-2xl">{t.hero.lead}</p>
 
           {/* 구분선을 항목 사이의 독립 span으로 두면 flex-wrap이 줄을 바꿀 때 선이 줄 끝이나
               줄 첫머리에 홀로 남는다. 선을 항목 자신의 왼쪽 테두리로 붙이고, 한 줄에 다 들어가는
               sm 이상에서만 긋는다. 휴대폰에서는 두 칸 격자에 세 번째 항목을 두 칸으로 놓아
-              선 없이 줄로만 나눈다. */}
-          <dl className="mt-10 grid grid-cols-2 items-baseline gap-x-8 gap-y-4 border-t border-slate-300 pt-5 max-w-2xl sm:flex">
+              선 없이 줄로만 나눈다. 제원표 전체는 유리 판 한 장에 얹는다. */}
+          <dl className="mt-10 glass rounded-2xl px-6 py-5 md:px-8 grid grid-cols-2 items-baseline gap-x-8 gap-y-4 max-w-2xl sm:flex sm:w-fit">
             <div className="flex items-baseline gap-2">
               <dt className="text-sm text-slate-600">{t.facts.founded.label}</dt>
-              <dd className="text-lg font-black tabular-nums text-slate-900">{t.facts.founded.value}</dd>
+              <dd className="text-lg font-bold tabular-nums text-slate-900">{t.facts.founded.value}</dd>
             </div>
-            <div className="flex items-baseline gap-2 sm:border-l sm:border-slate-300 sm:pl-8">
+            <div className="flex items-baseline gap-2 sm:border-l sm:border-slate-900/[0.07] sm:pl-8">
               <dt className="text-sm text-slate-600">{t.facts.solutions.label}</dt>
-              <dd className="text-lg font-black tabular-nums text-slate-900">{t.facts.solutions.value}</dd>
+              <dd className="text-lg font-bold tabular-nums text-slate-900">{t.facts.solutions.value}</dd>
             </div>
-            <div className="col-span-2 flex items-baseline gap-2 sm:border-l sm:border-slate-300 sm:pl-8">
+            <div className="col-span-2 flex items-baseline gap-2 sm:border-l sm:border-slate-900/[0.07] sm:pl-8">
               <dt className="text-sm text-slate-600">{t.facts.stability.label}</dt>
-              <dd className="text-lg font-black tabular-nums text-slate-900">{t.facts.stability.value}</dd>
+              <dd className="text-lg font-bold tabular-nums text-slate-900">{t.facts.stability.value}</dd>
             </div>
           </dl>
         </div>
@@ -172,24 +176,25 @@ export default async function AboutPage() {
             전부 둥근 패널인데 이것만 전폭이었던 탓이다.
 
             같은 문법으로 되돌린다 — 여백 안에 앉는 둥근 패널. 청록 번짐을 하나 두어
-            먹지가 아니라 만들어진 물건으로 읽히게 한다. 순서가 정보이므로 ol로 세운다. */}
+            먹지가 아니라 만들어진 물건으로 읽히게 한다. 순서가 정보이므로 ol로 세운다.
+            단계 하나하나는 어두운 판 위의 작은 유리(glass-dark)다. */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20 md:mb-28">
           <div className="relative overflow-hidden rounded-3xl bg-[#0a0a0f] p-8 md:p-14">
             <div className="absolute -top-40 -left-28 w-[32rem] h-[32rem] rounded-full bg-gslt-500 blur-[150px] opacity-[0.13] pointer-events-none" />
             <div className="relative">
               {/* text-balance: 320~412px에서 'IoT 구축, 이렇게 / 진행됩니다'로 윗줄만 길었다. 줄 길이를 고르게
                   맞추면 쉼표 뒤에서 'IoT 구축, / 이렇게 진행됩니다'로 나뉜다. */}
-              <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white break-keep text-balance mb-4">{t.process.title}</h2>
+              <h2 className="text-3xl md:text-5xl font-bold tracking-[-0.03em] text-white break-keep text-balance mb-4">{t.process.title}</h2>
               <p className="text-white/55 break-keep mb-14 max-w-2xl">{t.process.lead}</p>
 
-              <ol className="grid grid-cols-1 md:grid-cols-5 gap-6">
+              {/* 다섯 칸 한 줄은 lg부터다. md(768px)에서 다섯 칸이면 카드 안쪽 여백을 빼고 글자 칸이
+                  60px 남짓이라 설명이 한두 글자씩 끊겼다. 그 사이는 두 칸으로 쌓고, 혼자 남는 다섯째 칸은 한 줄을 다 쓴다. */}
+              <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:[&>li:last-child]:col-span-2 lg:[&>li:last-child]:col-span-1">
                 {t.process.steps.map((step) => (
-                  <li key={step.no} className="relative border-t border-white/15 pt-6">
-                    {/* 단계 위 작은 점. 다섯 개가 한 줄에 찍혀 진행 눈금처럼 읽힌다. */}
-                    <span aria-hidden="true" className="absolute -top-[3px] left-0 h-[5px] w-[5px] rounded-full bg-gslt-400" />
-                    <p className="font-bold text-lg mb-2 flex items-baseline gap-2.5">
+                  <li key={step.no} className="glass-dark rounded-2xl p-5">
+                    <p className="font-semibold text-lg mb-2 flex items-baseline gap-2.5">
                       <span className="text-gslt-400 tabular-nums text-sm shrink-0">{step.no}</span>
-                      {/* 영어 단계 이름은 md(5칸, 칸당 100px 남짓)에서 넘치지 않게 짧은 동사로 썼다. */}
+                      {/* 영어 단계 이름은 lg(5칸, 칸당 120px 남짓)에서 넘치지 않게 짧은 동사로 썼다. */}
                       <span className="text-white break-keep">{step.title}</span>
                     </p>
                     <p className="text-white/55 text-sm break-keep leading-relaxed">{step.desc}</p>
@@ -205,20 +210,14 @@ export default async function AboutPage() {
             읽기에 실패하면 구역 자체를 그리지 않는다 — 빈 판을 보여 주느니 없는 편이 낫다. */}
         {videos.length > 0 && (
           <section aria-labelledby="about-videos" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20 md:mb-28">
-            <div className="flex items-center gap-4 mb-10">
-              <h2 id="about-videos" className="text-2xl md:text-3xl font-black">{t.videos.title}</h2>
-              <div className="flex-1 h-px bg-slate-200"></div>
-            </div>
+            <h2 id="about-videos" className="text-3xl md:text-5xl font-bold tracking-[-0.03em] break-keep mb-10">{t.videos.title}</h2>
             <VideoShowcase videos={videos} t={t.videos} newWindow={co.header.newWindow} />
           </section>
         )}
 
         {/* 성과 & 연혁 */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20 md:mb-28">
-          <div className="flex items-center gap-4 mb-10">
-            <h2 className="text-2xl md:text-3xl font-black">{t.history.title}</h2>
-            <div className="flex-1 h-px bg-slate-200"></div>
-          </div>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-[-0.03em] break-keep mb-10">{t.history.title}</h2>
 
           {/* 벤처기업 확인 — 확인서 실물과 제원표를 나란히.
               확인서는 상장이 아니라 **서류**다. 트로피처럼 크게 걸면 형식이 어긋나고,
@@ -229,9 +228,9 @@ export default async function AboutPage() {
 
               상이 아니라 **유효기간이 있는 자격**이라 기간을 반드시 함께 적는다.
               2029-09-08이 지나면 이 판은 사실이 아니게 된다. */}
-          <div className="rounded-3xl bg-white border border-slate-200/70 overflow-hidden mb-6">
+          <div className="glass-strong rounded-3xl overflow-hidden mb-6">
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-              <div className="bg-slate-100 border-b lg:border-b-0 lg:border-r border-slate-200/70 p-8 md:p-10 flex justify-center">
+              <div className="bg-slate-900/[0.035] border-b lg:border-b-0 lg:border-r border-slate-900/[0.07] p-8 md:p-10 flex justify-center">
                 <a
                   href="/img/venture-certificate-2026.png"
                   target="_blank"
@@ -253,21 +252,21 @@ export default async function AboutPage() {
               </div>
 
               <div className="p-8 md:p-12 flex flex-col justify-center">
-                <p className="text-2xl md:text-3xl font-black leading-snug break-keep text-slate-900">
+                <p className="text-2xl md:text-3xl font-bold tracking-[-0.025em] leading-snug break-keep text-slate-900">
                   {t.history.venture.title}
                 </p>
-                <p className="mt-2 text-sm font-bold text-gslt-700">{t.history.venture.sub}</p>
+                <p className="mt-2 text-sm font-semibold text-gslt-700">{t.history.venture.sub}</p>
                 <p className="mt-5 text-slate-600 break-keep leading-relaxed max-w-[52ch]">
                   {t.history.venture.body}
                 </p>
-                <dl className="mt-8 border-t border-slate-300">
+                <dl className="mt-8 border-y border-slate-900/[0.07] divide-y divide-slate-900/[0.07]">
                   {t.history.venture.rows.map(({ label: k, value: v }) => (
                     <div
                       key={k}
-                      className="grid gap-0.5 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-5 sm:items-baseline py-3.5 border-b border-slate-200"
+                      className="grid gap-0.5 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-5 sm:items-baseline py-3.5"
                     >
                       <dt className="text-sm text-slate-500">{k}</dt>
-                      <dd className="text-sm font-bold text-slate-900 break-keep">{v}</dd>
+                      <dd className="text-sm font-semibold text-slate-900 break-keep">{v}</dd>
                     </div>
                   ))}
                 </dl>
@@ -286,9 +285,9 @@ export default async function AboutPage() {
             {t.history.grants.map((g, i) => ({ ...g, ...GRANT_DOCS[i] })).map((c) => (
               <div
                 key={c.title}
-                className="rounded-3xl bg-white border border-slate-200/70 p-8 flex flex-col sm:flex-row gap-6 sm:items-center"
+                className="glass rounded-3xl p-8 flex flex-col sm:flex-row gap-6 sm:items-center"
               >
-                <div className="shrink-0 self-start rounded-lg bg-slate-100 border border-slate-200/70 p-2.5">
+                <div className="shrink-0 self-start rounded-xl bg-slate-900/[0.04] p-2.5">
                   <Image
                     src={c.src}
                     alt={c.alt}
@@ -299,60 +298,59 @@ export default async function AboutPage() {
                   />
                 </div>
                 <div>
-                  <p className="text-xl md:text-2xl font-black leading-snug break-keep text-slate-900">
+                  <p className="text-xl md:text-2xl font-bold tracking-[-0.02em] leading-snug break-keep text-slate-900">
                     {c.title}
                   </p>
-                  <p className={`mt-2 text-sm font-bold ${c.byClass}`}>{c.by}</p>
+                  <p className={`mt-2 text-sm font-semibold ${c.byClass}`}>{c.by}</p>
                   <p className="mt-3 text-sm text-slate-500 break-keep leading-relaxed">{c.desc}</p>
                 </div>
               </div>
             ))}
           </div>
 
-          {/* 가로 타임라인 */}
-          <TimelineProgress>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-6">
-              <div className="relative md:pt-12">
-                <div className="hidden md:block absolute top-0 left-0 w-[22px] h-[22px] rounded-full bg-white border-[3px] border-gslt-400 shadow-sm"></div>
-                <p className="text-5xl font-black text-slate-500 leading-none mb-3 select-none">{t.history.timeline[0].year}</p>
-                <p className="font-bold text-slate-900 mb-1">{t.history.timeline[0].title}</p>
-                <p className="text-sm text-slate-500 break-keep">{t.history.timeline[0].desc}</p>
+          {/* 가로 타임라인 — 유리 판 한 장 위에 진행 바와 세 해를 얹는다. */}
+          <div className="glass rounded-3xl p-8 md:p-10">
+            <TimelineProgress>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-6">
+                <div className="relative md:pt-12">
+                  <div className="hidden md:block absolute top-0 left-0 w-[22px] h-[22px] rounded-full bg-white border-[3px] border-gslt-400 shadow-sm"></div>
+                  <p className="text-5xl font-bold tracking-[-0.03em] text-slate-500 leading-none mb-3 select-none">{t.history.timeline[0].year}</p>
+                  <p className="font-semibold text-slate-900 mb-1">{t.history.timeline[0].title}</p>
+                  <p className="text-sm text-slate-500 break-keep">{t.history.timeline[0].desc}</p>
+                </div>
+                <div className="relative md:pt-12">
+                  <div className="hidden md:block absolute top-0 left-0 w-[22px] h-[22px] rounded-full bg-white border-[3px] border-emerald-400 shadow-sm"></div>
+                  <p className="text-5xl font-bold tracking-[-0.03em] text-slate-500 leading-none mb-3 select-none">{t.history.timeline[1].year}</p>
+                  <p className="font-semibold text-slate-900 mb-1">{t.history.timeline[1].title}</p>
+                  <p className="text-sm text-slate-500 break-keep">{t.history.timeline[1].desc}</p>
+                </div>
+                <div className="relative md:pt-12">
+                  <div className="tl-now hidden md:block absolute top-0 left-0 w-[22px] h-[22px] rounded-full bg-amber-400 border-[3px] border-white shadow-md"></div>
+                  <p className="text-5xl font-bold tracking-[-0.03em] text-amber-600 leading-none mb-3 select-none">{t.history.timeline[2].year}</p>
+                  <p className="font-semibold text-slate-900 mb-1">{t.history.timeline[2].title}</p>
+                  <p className="text-sm text-slate-500 break-keep">{t.history.timeline[2].desc}</p>
+                </div>
               </div>
-              <div className="relative md:pt-12">
-                <div className="hidden md:block absolute top-0 left-0 w-[22px] h-[22px] rounded-full bg-white border-[3px] border-emerald-400 shadow-sm"></div>
-                <p className="text-5xl font-black text-slate-500 leading-none mb-3 select-none">{t.history.timeline[1].year}</p>
-                <p className="font-bold text-slate-900 mb-1">{t.history.timeline[1].title}</p>
-                <p className="text-sm text-slate-500 break-keep">{t.history.timeline[1].desc}</p>
-              </div>
-              <div className="relative md:pt-12">
-                <div className="tl-now hidden md:block absolute top-0 left-0 w-[22px] h-[22px] rounded-full bg-amber-400 border-[3px] border-white shadow-md"></div>
-                <p className="text-5xl font-black text-amber-600 leading-none mb-3 select-none">{t.history.timeline[2].year}</p>
-                <p className="font-bold text-slate-900 mb-1">{t.history.timeline[2].title}</p>
-                <p className="text-sm text-slate-500 break-keep">{t.history.timeline[2].desc}</p>
-              </div>
-            </div>
-          </TimelineProgress>
+            </TimelineProgress>
+          </div>
         </div>
 
         {/* 솔루션 */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20 md:mb-28">
-          <div className="flex items-center gap-4 mb-10">
-            <h2 className="text-2xl md:text-3xl font-black">{t.solutions.title}</h2>
-            <div className="flex-1 h-px bg-slate-200"></div>
-          </div>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-[-0.03em] break-keep mb-10">{t.solutions.title}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Link href={localePath(locale, '/siot')} className="group bg-white rounded-2xl border border-slate-200/70 p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
+            <Link href={localePath(locale, '/siot')} className="group glass rounded-2xl p-8 hover:-translate-y-1 active:scale-[0.98] transition-transform duration-300 ease-out motion-reduce:hover:translate-y-0">
               {/* 서수와 hover 색은 각 브랜드의 '글자로 쓰는' 등급을 쓴다. 12px 서수는 작은 글자라
                   4.5:1이 필요한데 siot-500(2.80:1)·bizmoa-500(3.68:1)은 면으로 쓰는 값이다.
                   Tailwind 기본 orange/blue와 하드코딩 hex도 함께 팔레트 토큰으로 정리했다.
                   설명은 NoBreak로 그린다. */}
-              <p className="text-xs font-black tracking-widest text-siot-700 mb-3">01</p>
-              <p className="font-black text-xl mb-2 group-hover:text-siot-700 transition-colors">{t.solutions.siot.name}</p>
+              <p className="text-xs font-semibold tabular-nums text-siot-700 mb-3">01</p>
+              <p className="font-semibold text-xl tracking-[-0.015em] mb-2 group-hover:text-siot-700 transition-colors">{t.solutions.siot.name}</p>
               <p className="text-sm text-slate-500 break-keep leading-relaxed"><NoBreak>{t.solutions.siot.desc}</NoBreak></p>
             </Link>
-            <Link href={localePath(locale, '/bizmoa')} className="group bg-white rounded-2xl border border-slate-200/70 p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
-              <p className="text-xs font-black tracking-widest text-bizmoa-600 mb-3">02</p>
-              <p className="font-black text-xl mb-2 group-hover:text-bizmoa-600 transition-colors">{t.solutions.bizmoa.name}</p>
+            <Link href={localePath(locale, '/bizmoa')} className="group glass rounded-2xl p-8 hover:-translate-y-1 active:scale-[0.98] transition-transform duration-300 ease-out motion-reduce:hover:translate-y-0">
+              <p className="text-xs font-semibold tabular-nums text-bizmoa-600 mb-3">02</p>
+              <p className="font-semibold text-xl tracking-[-0.015em] mb-2 group-hover:text-bizmoa-600 transition-colors">{t.solutions.bizmoa.name}</p>
               <p className="text-sm text-slate-500 break-keep leading-relaxed"><NoBreak>{t.solutions.bizmoa.desc}</NoBreak></p>
             </Link>
           </div>
@@ -360,30 +358,28 @@ export default async function AboutPage() {
 
         {/* 오시는 길 */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20 md:mb-28">
-          <div className="flex items-center gap-4 mb-10">
-            <h2 className="text-2xl md:text-3xl font-black">{t.visit.title}</h2>
-            <div className="flex-1 h-px bg-slate-200"></div>
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-            <div className="lg:col-span-2 space-y-5">
-              <div>
-                <p className="text-xs font-bold text-slate-500 mb-1.5">{t.visit.address}</p>
-                <p className="font-bold break-keep">{t.visit.addressLines[0]}<br />{t.visit.addressLines[1]}</p>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-[-0.03em] break-keep mb-10">{t.visit.title}</h2>
+          {/* 연락처는 흰 유리 한 장에 묶고 행 사이만 가는 괘선으로 나눈다(Record 목록과 같은 그룹 문법). */}
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+            <div className="lg:col-span-2 glass-strong rounded-3xl px-6 md:px-8 py-2 divide-y divide-slate-900/[0.07]">
+              <div className="py-5">
+                <p className="text-xs font-medium text-slate-500 mb-1.5">{t.visit.address}</p>
+                <p className="font-semibold break-keep">{t.visit.addressLines[0]}<br />{t.visit.addressLines[1]}</p>
               </div>
-              <div>
-                <p className="text-xs font-bold text-slate-500 mb-1.5">{t.visit.tel}</p>
-                <p className="font-bold"><a href={telHref(locale, 'tel:070-4659-4804')} className="hover:text-gslt-600 transition-colors">{co.company.tel}</a></p>
+              <div className="py-5">
+                <p className="text-xs font-medium text-slate-500 mb-1.5">{t.visit.tel}</p>
+                <p className="font-semibold"><a href={telHref(locale, 'tel:070-4659-4804')} className="hover:text-gslt-700 transition-colors">{co.company.tel}</a></p>
               </div>
-              <div>
-                <p className="text-xs font-bold text-slate-500 mb-1.5">{t.visit.email}</p>
-                <p className="font-bold"><a href="mailto:gs7078103107@gmail.com" className="hover:text-gslt-600 transition-colors">gs7078103107@gmail.com</a></p>
+              <div className="py-5">
+                <p className="text-xs font-medium text-slate-500 mb-1.5">{t.visit.email}</p>
+                <p className="font-semibold"><a href="mailto:gs7078103107@gmail.com" className="hover:text-gslt-700 transition-colors">gs7078103107@gmail.com</a></p>
               </div>
-              <div>
-                <p className="text-xs font-bold text-slate-500 mb-1.5">{t.visit.ceo}</p>
-                <p className="font-bold">{co.company.ceo}</p>
+              <div className="py-5">
+                <p className="text-xs font-medium text-slate-500 mb-1.5">{t.visit.ceo}</p>
+                <p className="font-semibold">{co.company.ceo}</p>
               </div>
             </div>
-            <div className="lg:col-span-3 rounded-2xl overflow-hidden border border-slate-200/70 min-h-[320px]">
+            <div className="lg:col-span-3 glass rounded-3xl overflow-hidden min-h-[320px]">
               <iframe title={t.visit.mapTitle} className="w-full h-full min-h-[320px]" loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 src={locale === DEFAULT_LOCALE ? MAP_SRC : `${MAP_SRC}&hl=${HTML_LANG[locale]}`}></iframe>
@@ -395,11 +391,11 @@ export default async function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4">
           <div className="rounded-3xl bg-slate-900 text-white p-10 md:p-14 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="text-center md:text-left">
-              <p className="text-2xl md:text-3xl font-black break-keep mb-2">{t.cta.title}</p>
+              <p className="text-2xl md:text-3xl font-bold tracking-[-0.03em] break-keep mb-2">{t.cta.title}</p>
               <p className="text-slate-400 break-keep">{t.cta.body}</p>
             </div>
             <Link href={localePath(locale, '/contact')}
-              className="shrink-0 px-8 py-4 rounded-full bg-gslt-500 hover:bg-gslt-400 text-slate-900 font-bold transition-all">{t.cta.button}</Link>
+              className="shrink-0 px-8 py-4 rounded-full bg-gslt-500 hover:bg-gslt-400 text-slate-900 font-semibold active:scale-[0.97] transition-[background-color,transform] duration-200 ease-out">{t.cta.button}</Link>
           </div>
         </div>
       </main>

@@ -23,7 +23,8 @@ import SpaceSolutionView, { RelatedSpaceSolutions } from '@/components/SpaceSolu
  * 한 주제를 다룬 페이지를 올린다. 구성은 방문자가 실제로 묻는 순서다 — 우리 공간에서
  * 무슨 문제가 생기나 → 어떻게 짓나 → 무엇이 붙나 → 그걸 받치는 제품 → 흔한 질문 → 상담.
  *
- * 기록 면의 문법(흰 지면·괘선·radius 0)을 쓴다. 읽는 페이지라 /faq·/contact와 같은 세계다.
+ * 글래스 테마(DESIGN.md '빛이 드는 유리')를 따른다 — 구역은 투명하게 두어 바탕 빛이 비치고, 글이 빽빽한
+ * 본문·목록은 glass-strong 판 한 장 위에 가는 괘선으로 나눈다. 읽는 페이지라 /faq·/contact와 같은 세계다.
  * 내용은 lib/fields.ts 한 곳에 있고, 모든 문장이 이미 공개된 사실에서 왔다.
  *
  * 본문 문장은 NoBreak로 그린다 — 'Wi-Fi'·'Z-Wave'가 하이픈에서, '·'가 줄 첫머리에서 끊기지
@@ -54,11 +55,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageSeo({ locale, title: f.title, description: f.description, path: `/solutions/${f.slug}` });
 }
 
-const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gslt-700';
+// 유리 판(overflow-hidden) 안의 행은 바깥으로 그은 포커스 테두리가 잘리므로 안쪽으로 긋는다.
+const FOCUS = 'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gslt-700';
+const PANEL = 'glass-strong rounded-3xl';
+const LIST = `${PANEL} overflow-hidden divide-y divide-slate-900/[0.07]`;
 
 function SectionHead({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="text-2xl md:text-3xl font-black tracking-tight text-slate-900 break-keep">
+    <h2 id={id} className="text-3xl md:text-5xl font-bold tracking-[-0.03em] text-slate-900 break-keep text-balance">
       {children}
     </h2>
   );
@@ -117,23 +121,25 @@ export default async function FieldPage({ params }: Props) {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <PageHead title={f.keyword} lead={f.lead} />
 
-        <div className="space-y-16 md:space-y-20 pb-8">
-          <section aria-labelledby="f-problem" className="border-t-2 border-slate-900 pt-8">
+        <div className="space-y-16 md:space-y-24 pb-8">
+          <section aria-labelledby="f-problem">
             <SectionHead id="f-problem">{t.sections.problem}</SectionHead>
-            <p className="mt-5 max-w-[68ch] text-base md:text-lg text-slate-600 leading-relaxed break-keep">
-              <NoBreak>{f.problem}</NoBreak>
-            </p>
+            <div className={`mt-6 ${PANEL} p-6 md:p-10`}>
+              <p className="max-w-[68ch] text-base md:text-lg text-slate-600 leading-relaxed break-keep">
+                <NoBreak>{f.problem}</NoBreak>
+              </p>
+            </div>
           </section>
 
-          <section aria-labelledby="f-approach" className="border-t-2 border-slate-900 pt-8">
+          <section aria-labelledby="f-approach">
             <SectionHead id="f-approach">{t.sections.approach}</SectionHead>
-            <dl className="mt-6 border-t border-slate-200">
+            <dl className={`mt-6 ${LIST}`}>
               {f.approach.map(([k, v]) => (
                 <div
                   key={k}
-                  className="grid gap-1.5 md:grid-cols-[13rem_1fr] md:gap-8 border-b border-slate-200 py-5"
+                  className="grid gap-1.5 md:grid-cols-[13rem_1fr] md:gap-8 px-6 py-5 md:px-8 md:py-6"
                 >
-                  <dt className="font-bold text-slate-900 break-keep">{k}</dt>
+                  <dt className="font-semibold text-slate-900 break-keep">{k}</dt>
                   <dd className="max-w-[68ch] text-[15px] md:text-base text-slate-600 leading-relaxed break-keep">
                     <NoBreak>{v}</NoBreak>
                   </dd>
@@ -142,31 +148,30 @@ export default async function FieldPage({ params }: Props) {
             </dl>
           </section>
 
-          <section aria-labelledby="f-features" className="border-t-2 border-slate-900 pt-8">
+          <section aria-labelledby="f-features">
             <SectionHead id="f-features">{t.sections.features}</SectionHead>
-            <p className="mt-3 text-sm text-slate-500 break-keep">
+            <p className="mt-3 text-sm text-slate-600 break-keep">
               <NoBreak>{f.featuresLead}</NoBreak>
             </p>
-            <ul className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 border-t border-slate-200">
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {f.features.map((x) => (
-                <li key={x} className="border-b border-slate-200 py-4 pr-4 text-[15px] font-bold text-slate-900 break-keep">
+                <li key={x} className="glass rounded-2xl px-5 py-4 text-[15px] font-semibold text-slate-900 break-keep">
                   <NoBreak>{x}</NoBreak>
                 </li>
               ))}
             </ul>
           </section>
 
-          <section aria-labelledby="f-product" className="border-t-2 border-slate-900 pt-8">
+          <section aria-labelledby="f-product">
             <SectionHead id="f-product">{t.sections.product}</SectionHead>
-            {/* 괘선은 감싸는 div가 긋고, 링크는 hover 바탕만 -mx-4로 넓힌다. 둘이 한 요소에 있으면
-                괘선도 함께 넓어져 휴대폰에서 화면 끝까지 나간다. 아래 목록들과 같은 짜임이다. */}
-            <div className="mt-6 border-y border-slate-200">
+            {/* 유리 판은 감싸는 div가 지고, 링크는 판 안을 꽉 채워 hover 바탕만 바꾼다. 아래 목록들과 같은 짜임이다. */}
+            <div className={`mt-6 ${PANEL} overflow-hidden`}>
               <Link
                 href={localePath(locale, f.product.href)}
-                className={`group flex items-baseline justify-between gap-6 py-6 -mx-4 px-4 transition-colors hover:bg-slate-50 ${FOCUS}`}
+                className={`group flex items-baseline justify-between gap-6 px-6 py-6 md:px-8 transition-colors duration-300 hover:bg-white/80 ${FOCUS}`}
               >
                 <span className="min-w-0">
-                  <span className="block text-lg font-black text-slate-900 group-hover:text-gslt-700 transition-colors">
+                  <span className="block text-lg font-semibold text-slate-900 group-hover:text-gslt-700 transition-colors">
                     {f.product.name}
                   </span>
                   <span className="mt-1 block text-[15px] text-slate-600 leading-relaxed break-keep">
@@ -181,17 +186,17 @@ export default async function FieldPage({ params }: Props) {
           {/* 이 분야에서 시옷이 실제로 쓰이는 장면. 회의실·휴게공간·화장실은 장면마다 한 장씩 있고,
               끝에서 쇼룸 시연을 신청한다(/siot/*). 관련 없는 분야에는 그리지 않는다. */}
           {scenes.length > 0 && (
-            <section aria-labelledby="f-scenes" className="border-t-2 border-slate-900 pt-8">
+            <section aria-labelledby="f-scenes">
               <SectionHead id="f-scenes">{t.sections.scenes}</SectionHead>
-              <ul className="mt-6 border-t border-slate-200">
+              <ul className={`mt-6 ${LIST}`}>
                 {scenes.map((sc) => (
-                  <li key={sc.slug} className="border-b border-slate-200">
+                  <li key={sc.slug}>
                     <Link
                       href={localePath(locale, `/siot/${sc.slug}`)}
-                      className={`group flex items-baseline justify-between gap-6 py-4 -mx-4 px-4 transition-colors hover:bg-slate-50 ${FOCUS}`}
+                      className={`group flex items-baseline justify-between gap-6 px-6 py-5 md:px-8 transition-colors duration-300 hover:bg-white/80 ${FOCUS}`}
                     >
                       <span className="min-w-0">
-                        <span className="font-bold text-slate-900 group-hover:text-gslt-700 transition-colors">{sc.keyword}</span>
+                        <span className="font-semibold text-slate-900 group-hover:text-gslt-700 transition-colors">{sc.keyword}</span>
                         <span className="mt-0.5 block text-sm text-slate-500 break-keep">
                           <NoBreak>{sc.description}</NoBreak>
                         </span>
@@ -204,13 +209,13 @@ export default async function FieldPage({ params }: Props) {
             </section>
           )}
 
-          <section aria-labelledby="f-faq" className="border-t-2 border-slate-900 pt-8">
+          <section aria-labelledby="f-faq">
             <SectionHead id="f-faq">{t.sections.faq}</SectionHead>
-            <dl className="mt-2">
+            <dl className={`mt-6 ${LIST}`}>
               {f.faq.map((x) => (
-                <div key={x.q} className="border-b border-slate-200 py-7">
+                <div key={x.q} className="px-6 py-6 md:px-8 md:py-7">
                   {/* 두 줄 질문의 끝에 '하나요?'·'있나요?'만 남지 않게 줄 길이를 고른다. */}
-                  <dt className="text-lg md:text-xl font-black text-slate-900 break-keep text-balance leading-snug">
+                  <dt className="text-lg md:text-xl font-semibold tracking-[-0.01em] text-slate-900 break-keep text-balance leading-snug">
                     <NoBreak>{x.q}</NoBreak>
                   </dt>
                   <dd className="mt-3 max-w-[68ch] text-[15px] md:text-base text-slate-600 break-keep leading-relaxed">
@@ -226,17 +231,17 @@ export default async function FieldPage({ params }: Props) {
 
           {/* 다른 분야로. 검색으로 한 장에 들어온 사람이 이 회사의 나머지 범위를 보는 길이고,
               검색엔진에게는 여섯 장이 한 묶음이라는 신호다. */}
-          <section aria-labelledby="f-others" className="border-t-2 border-slate-900 pt-8">
+          <section aria-labelledby="f-others">
             <SectionHead id="f-others">{t.sections.others}</SectionHead>
-            <ul className="mt-6 border-t border-slate-200">
+            <ul className={`mt-6 ${LIST}`}>
               {others.map((o) => (
-                <li key={o.slug} className="border-b border-slate-200">
+                <li key={o.slug}>
                   <Link
                     href={localePath(locale, `/solutions/${o.slug}`)}
-                    className={`group flex items-baseline justify-between gap-6 py-4 -mx-4 px-4 transition-colors hover:bg-slate-50 ${FOCUS}`}
+                    className={`group flex items-baseline justify-between gap-6 px-6 py-5 md:px-8 transition-colors duration-300 hover:bg-white/80 ${FOCUS}`}
                   >
                     <span className="min-w-0">
-                      <span className="font-bold text-slate-900 group-hover:text-gslt-700 transition-colors">{o.keyword}</span>
+                      <span className="font-semibold text-slate-900 group-hover:text-gslt-700 transition-colors">{o.keyword}</span>
                       <span className="mt-0.5 block text-sm text-slate-500 break-keep">
                         <NoBreak>{o.lead}</NoBreak>
                       </span>
@@ -249,14 +254,14 @@ export default async function FieldPage({ params }: Props) {
           </section>
         </div>
 
-        <div className="mt-16 bg-slate-900 text-white p-8 md:p-10">
-          <p className="text-xl md:text-2xl font-black break-keep">{t.cta.title}</p>
+        <div className="mt-16 md:mt-24 rounded-3xl bg-slate-900 text-white p-8 md:p-12">
+          <p className="text-2xl md:text-3xl font-bold tracking-[-0.03em] break-keep">{t.cta.title}</p>
           <p className="mt-3 max-w-[62ch] text-sm md:text-base text-white/70 break-keep leading-relaxed">
             {t.cta.body}
           </p>
           <Link
             href={localePath(locale, '/contact')}
-            className="mt-6 inline-flex items-center gap-2 bg-gslt-500 hover:bg-gslt-400 text-slate-900 px-6 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="mt-7 inline-flex items-center gap-2 rounded-full bg-gslt-500 hover:bg-gslt-400 text-slate-900 px-6 py-3 text-sm font-semibold transition-[background-color,scale] duration-200 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             {t.cta.button}
           </Link>

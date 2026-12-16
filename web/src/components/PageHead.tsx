@@ -28,11 +28,11 @@ export default function PageHead({
         {/* text-balance: 두 줄로 넘어갈 때 마지막 줄에 어절 하나만 남지 않게 줄 길이를 고르게 맞춘다
             ('휴게실 예약 · 재실 / 현황판' → '휴게실 예약 · / 재실 현황판'). 제목도 NoBreak로 그린다 —
             balance만 주면 '휴게실 예약 / · 재실 현황판'처럼 '·'가 줄 첫머리로 내려갔다. */}
-        <h1 className="text-4xl md:text-5xl font-black tracking-tight break-keep text-balance text-slate-900">
+        <h1 className="text-4xl md:text-6xl font-bold tracking-[-0.035em] break-keep text-balance text-slate-900">
           <NoBreak>{title}</NoBreak>
         </h1>
         {typeof count === 'number' ? (
-          <p className="shrink-0 text-sm text-slate-500 tabular-nums sm:pb-2">
+          <p className="shrink-0 text-sm text-slate-600 tabular-nums sm:pb-2">
             {totalTemplate.split('{n}').map((part, i) =>
               i ? (
                 <span key={i}>
@@ -47,7 +47,7 @@ export default function PageHead({
         ) : null}
       </div>
       {/* 리드도 NoBreak로 그린다 — '·'가 줄 첫머리에 오거나 전화번호가 하이픈 뒤에서 갈리지 않게. */}
-      <p className="text-slate-500 leading-relaxed break-keep max-w-[62ch]">
+      <p className="text-lg text-slate-600 leading-relaxed break-keep max-w-[62ch]">
         <NoBreak>{lead}</NoBreak>
       </p>
       {children ? <div className="mt-10">{children}</div> : null}
@@ -78,7 +78,7 @@ export function FilterBar({
   if (usable.filter((it) => it.value !== 'all').length < 2) return null;
 
   return (
-    <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm" aria-label={label}>
+    <nav className="inline-flex flex-wrap items-center gap-1 p-1 rounded-[1.25rem] glass-tray text-sm" aria-label={label}>
       {usable.map((it) => {
         const on = it.value === current;
         const href = it.value === 'all' ? basePath : `${basePath}?${param}=${encodeURIComponent(it.value)}`;
@@ -89,16 +89,16 @@ export function FilterBar({
             key={it.value}
             href={href}
             aria-current={on ? 'page' : undefined}
-            className={`inline-flex items-baseline gap-1.5 pb-1 border-b-2 transition-colors duration-200 ${
+            className={`inline-flex items-baseline gap-1.5 px-4 py-2 rounded-full transition-[background-color,box-shadow,color] duration-200 ${
               on
-                ? 'border-gslt-500 text-slate-900 font-bold'
-                : 'border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300'
+                ? 'bg-white text-slate-900 font-semibold shadow-[0_3px_8px_rgb(0_0_0/0.12),0_3px_1px_rgb(0_0_0/0.04)]'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
             }`}
           >
             {it.label}
             {/* 건수는 0.75rem 본문 글자다. gslt-600은 흰 바탕 3.66:1이라 아이콘·큰 글자 전용이므로
                 (DESIGN.md '대비 사다리는 바탕을 따른다') 한 단계 내린 gslt-700(5.30:1)을 쓴다. */}
-            <span className={`text-xs tabular-nums ${on ? 'text-gslt-700' : 'text-slate-500'}`}>
+            <span className={`text-xs tabular-nums ${on ? 'text-gslt-700' : 'text-slate-600'}`}>
               {it.count}
             </span>
           </Link>

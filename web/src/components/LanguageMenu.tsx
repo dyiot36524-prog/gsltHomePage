@@ -51,10 +51,10 @@ export default function LanguageMenu({ overlay = false, label, koOnly = false }:
         aria-controls={listId}
         aria-label={`${label}: ${LOCALE_LABEL[locale]}`}
         onClick={() => setOpen((v) => !v)}
-        className={`flex items-center gap-1 rounded-full px-2 py-2 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
+        className={`flex items-center gap-1 rounded-full px-2 py-2 text-sm font-semibold transition-[background-color,color] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 ${
           overlay
-            ? 'text-white/80 hover:text-white focus-visible:outline-white'
-            : 'text-slate-600 hover:text-gslt-700 focus-visible:outline-gslt-600'
+            ? 'text-white/80 hover:text-white hover:bg-white/10 focus-visible:outline-white'
+            : 'text-slate-600 hover:text-gslt-700 hover:bg-slate-900/[0.05] focus-visible:outline-gslt-600'
         }`}
       >
         {/* 휴대폰(640px 미만)에서는 지구본만 둔다. 로고와 문의 단추 사이가 320px 폭에서 171px뿐이라
@@ -65,10 +65,12 @@ export default function LanguageMenu({ overlay = false, label, koOnly = false }:
         <ChevronDown className={`hidden sm:block h-3 w-3 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
       </button>
 
+      {/* 흰 유리 판(glass-strong). 영상 히어로의 투명 헤더 위에서도 같은 흰 판으로 뜬다 — 글자가 빽빽한
+          목록이라 덜 비치는 쪽을 쓴다. 고른 언어·hover는 판 안의 옅은 회색 면으로만 나눈다(판 안에 판을 겹치지 않는다). */}
       <ul
         id={listId}
         inert={!open}
-        className={`absolute right-0 top-full mt-2 min-w-[9.5rem] rounded-xl border border-slate-200/70 bg-white p-1.5 shadow-xl transition-all duration-200 ${
+        className={`glass-strong absolute right-0 top-full mt-2 min-w-[9.5rem] rounded-2xl p-1.5 transition-all duration-200 ease-out ${
           open ? 'visible opacity-100 translate-y-0' : 'invisible opacity-0 translate-y-1'
         }`}
       >
@@ -79,8 +81,8 @@ export default function LanguageMenu({ overlay = false, label, koOnly = false }:
               hrefLang={HTML_LANG[l]}
               lang={HTML_LANG[l]}
               aria-current={l === locale ? 'true' : undefined}
-              className={`block rounded-lg px-3 py-2 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gslt-600 ${
-                l === locale ? 'bg-slate-100 text-gslt-700' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+              className={`block rounded-xl px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gslt-600 ${
+                l === locale ? 'bg-slate-900/[0.06] text-gslt-700' : 'text-slate-700 hover:bg-slate-900/[0.04] hover:text-slate-900'
               }`}
             >
               {LOCALE_LABEL[l]}

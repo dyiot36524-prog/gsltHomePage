@@ -24,11 +24,11 @@ export default function Slides({ slides }: { slides: readonly SpaceSlide[] }) {
     <ol className="space-y-20 md:space-y-28">
       {slides.map((x, i) => (
         <Reveal as="li" key={x.src}>
-          <p className="flex items-baseline gap-3 text-sm font-bold">
+          <p className="flex items-baseline gap-3 text-sm font-semibold">
             <span className="tabular-nums" style={{ color: 'var(--ink)' }}>{String(i + 1).padStart(2, '0')}</span>
             {x.eyebrow ? <span className="text-slate-500">{x.eyebrow}</span> : null}
           </p>
-          <h3 className="mt-2 text-2xl md:text-3xl font-black tracking-tight text-slate-900 break-keep text-balance">
+          <h3 className="mt-2 text-2xl md:text-3xl font-bold tracking-[-0.03em] text-slate-900 break-keep text-balance">
             <NoBreak>{x.title}</NoBreak>
           </h3>
           {x.sub ? (
@@ -46,7 +46,7 @@ export default function Slides({ slides }: { slides: readonly SpaceSlide[] }) {
                   target="_blank"
                   rel="noopener"
                   style={{ '--w': x.width / FULL } as CSSProperties}
-                  className="block min-w-[calc(820px*var(--w))] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_60px_-40px_rgba(15,23,42,.45)] transition-shadow hover:shadow-[0_28px_70px_-36px_rgba(15,23,42,.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gslt-700 md:w-[calc(100%*var(--w))] md:min-w-0"
+                  className="block min-w-[calc(820px*var(--w))] overflow-hidden rounded-2xl md:rounded-3xl border border-slate-900/[0.07] bg-white shadow-[0_12px_32px_-12px_rgb(15_23_42/0.16)] transition-shadow duration-300 ease-out hover:shadow-[0_22px_44px_-18px_rgb(15_23_42/0.26)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gslt-700 md:w-[calc(100%*var(--w))] md:min-w-0"
                 >
                   <Image
                     src={x.src}
@@ -77,7 +77,7 @@ function HtmlSlide({ fig, ratio, Body }: { fig: string; ratio: number; Body: Com
     <div
       data-fig={fig}
       style={ratio < 1 ? ({ '--w': ratio } as CSSProperties) : undefined}
-      className={`mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_24px_60px_-40px_rgba(15,23,42,.45)] sm:p-6 md:mt-8 lg:p-8 ${ratio < 1 ? 'md:w-[calc(100%*var(--w))]' : ''}`}
+      className={`mt-6 rounded-2xl md:rounded-3xl border border-slate-900/[0.07] bg-white p-4 shadow-[0_12px_32px_-12px_rgb(15_23_42/0.16)] sm:p-6 md:mt-8 lg:p-8 ${ratio < 1 ? 'md:w-[calc(100%*var(--w))]' : ''}`}
     >
       {/* Figma 장표 본문 1142px(1280 중 좌우 69px 여백) — 캡쳐는 x 40~1240(1200px)을 1.5배로 뽑아 좁은 장표는 1200·ratio에서 여백 29·2를 뺀다.
           처음 zoom 값은 틀 1088px(1152px↑ 화면)의 안쪽 폭(틀 − 여백 64 − 테두리 2) 기준 */}

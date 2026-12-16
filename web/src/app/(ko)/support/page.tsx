@@ -21,7 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * 연락 수단 한 줄. 왼쪽에 항목 이름, 오른쪽에 값이 서는 표 구조다.
+ * 연락 수단 한 줄. 왼쪽에 항목 이름, 오른쪽에 값이 서는 표 구조다. 행은 유리 판 안쪽 여백(px)을 직접 갖는다 —
+ * 280px에서도 'gs7078103107@' 덩어리가 칸 안에 들도록 휴대폰은 px-4로 줄인다.
  * 전화·이메일은 사이트 밖(전화 앱·메일 앱)으로 넘어가므로 ArrowUpRight를 붙이고,
  * 이 글리프가 '여기서 나간다'를 혼자 말하므로 slate-500(4.76:1)로 둔다.
  *
@@ -53,13 +54,13 @@ function ContactRow({
   const heads = value.split(sep);
   const tail = heads.pop();
   return (
-    <div className="grid grid-cols-[4.5rem_1fr] min-[300px]:grid-cols-[5rem_1fr] md:grid-cols-[7.5rem_1fr] gap-x-4 min-[300px]:gap-x-5 md:gap-x-6 py-7">
-      <dt className="text-[11px] font-bold tracking-[0.14em] text-slate-600 pt-1.5">{term}</dt>
+    <div className="grid grid-cols-[4.5rem_1fr] min-[300px]:grid-cols-[5rem_1fr] md:grid-cols-[7.5rem_1fr] gap-x-4 min-[300px]:gap-x-5 md:gap-x-6 py-6 px-4 sm:px-6 md:px-8">
+      <dt className="text-sm text-slate-500 pt-1">{term}</dt>
       <dd className="min-w-0">
         {href ? (
           <a
             href={href}
-            className="group inline-block text-base sm:text-lg md:text-xl leading-7 font-bold text-slate-900 tabular-nums transition-colors duration-300 hover:text-gslt-700"
+            className="group inline-block text-base sm:text-lg md:text-xl leading-7 font-semibold text-slate-900 tabular-nums transition-colors duration-300 hover:text-gslt-700"
           >
             {heads.map((h, i) => (
               <Fragment key={i}>
@@ -109,9 +110,9 @@ export default async function SupportPage() {
         {/* 연락처 표도 컨테이너를 가로지른다. 뉴스·자료실·FAQ와 같은 자다 —
             이 페이지만 오른쪽이 비어 다른 사이트처럼 보였다. */}
         <section>
-          <h2 className="text-sm font-bold text-slate-900 mb-4">{t.contacts}</h2>
-          {/* 표는 위아래가 닫혀야 문서로 읽힌다 — 위 2px 먹선, 아래 1px 헤어라인. */}
-          <dl className="border-t-2 border-t-slate-900 border-b border-b-slate-200 divide-y divide-slate-200">
+          <h2 className="text-sm font-semibold text-slate-900 mb-3 px-1">{t.contacts}</h2>
+          {/* 연락처는 흰 유리 한 장에 묶고 행 사이만 가는 괘선으로 나눈다(Record 목록과 같은 그룹 문법). */}
+          <dl className="glass-strong rounded-3xl divide-y divide-slate-900/[0.07]">
             {/* 보이는 번호·주소는 그 언어의 표기다. tel: 링크는 외국어 판에서 국제 형식이다(telHref). */}
             <ContactRow term={t.phone} href={telHref(locale, `tel:${COMPANY.tel}`)} value={c.company.tel} note={t.phoneNote} />
             <ContactRow
@@ -124,12 +125,12 @@ export default async function SupportPage() {
           </dl>
         </section>
 
-        <aside className="mt-16 bg-slate-900 text-white p-8 md:p-10">
-          <p className="text-xl md:text-2xl font-black tracking-tight break-keep mb-2">{t.cta.title}</p>
+        <aside className="mt-16 rounded-3xl bg-slate-900 text-white p-8 md:p-12">
+          <p className="text-xl md:text-3xl font-bold tracking-[-0.03em] break-keep mb-2">{t.cta.title}</p>
           <p className="max-w-[62ch] text-white/60 break-keep mb-7">{t.cta.body}</p>
           <Link
             href={localePath(locale, '/contact')}
-            className="group inline-flex items-center gap-2 bg-gslt-500 hover:bg-gslt-400 text-slate-900 px-6 py-3 text-sm font-bold transition-colors"
+            className="group inline-flex items-center gap-2 rounded-full bg-gslt-500 hover:bg-gslt-400 text-slate-900 px-6 py-3 text-sm font-semibold active:scale-[0.97] transition-[background-color,transform] duration-200 ease-out"
           >
             {t.cta.button}
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />

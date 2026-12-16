@@ -90,10 +90,11 @@ export default async function BizmoaPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <Header active="" />
 
-      <main className={`${styles.page} bg-slate-50 text-slate-900`}>
-        {/* 히어로: 블루프린트 */}
+      <main className={`${styles.page} text-slate-900`}>
+        {/* 히어로: 블루프린트. 글래스 테마에서는 바탕 빛 위에 놓인 큰 어두운 판이라 모서리를 깎고(rounded-3xl),
+            sm부터는 양옆을 띄워 빛이 판 둘레로 비치게 한다(시옷 페이지와 같다). */}
         <section
-          className={`${styles.blueprint} relative min-h-[92vh] flex items-center overflow-hidden py-20 px-4 sm:px-6 lg:px-8`}
+          className={`${styles.blueprint} relative min-h-[92vh] flex items-center overflow-hidden rounded-3xl sm:mx-3 py-20 px-4 sm:px-6 lg:px-8`}
         >
           <div className={`${styles.scanline} pointer-events-none`} />
           {/* 도면 위 장비 마커. 휴대폰 폭에서는 글자가 히어로를 거의 다 덮어 마커가 제목·문단 위에
@@ -110,21 +111,23 @@ export default async function BizmoaPage() {
             className="max-w-6xl mx-auto w-full relative z-10"
             style={{ textShadow: '0 1px 2px rgba(4,10,24,.5), 0 3px 12px rgba(4,10,24,.55)' }}
           >
-            <div className={`${styles.fadeUp} flex items-center gap-4 mb-9`} style={d('.15s')}>
-              <span className="block w-12 h-px bg-bizmoa-500 shrink-0" />
-              <Image
-                src="/img/bizmoaLogo2-nav.png"
-                alt={t.hero.logoAlt}
-                width={72}
-                height={72}
-                sizes="24px"
-                className="h-5 w-5 md:h-6 md:w-6 shrink-0"
-              />
-              <span className="text-[11px] md:text-xs font-semibold tracking-[0.35em] uppercase text-bizmoa-400">
-                {t.hero.eyebrow}
+            {/* 로고와 제품 분류를 어두운 유리 알약 하나에 담는다(넓은 자간·대문자 라벨은 글래스 테마에서 쓰지 않는다). */}
+            <div className={`${styles.fadeUp} mb-9`} style={d('.15s')}>
+              <span className="inline-flex items-center gap-2.5 rounded-full glass-dark pl-3 pr-5 py-2">
+                <Image
+                  src="/img/bizmoaLogo2-nav.png"
+                  alt={t.hero.logoAlt}
+                  width={72}
+                  height={72}
+                  sizes="24px"
+                  className="h-5 w-5 md:h-6 md:w-6 shrink-0"
+                />
+                <span className="text-xs md:text-sm font-medium text-bizmoa-400">
+                  {t.hero.eyebrow}
+                </span>
               </span>
             </div>
-            <h1 className="font-black tracking-tight leading-[1.1] break-keep text-white text-4xl sm:text-6xl lg:text-7xl mb-8">
+            <h1 className="font-bold tracking-[-0.035em] leading-[1.1] break-keep text-white text-4xl sm:text-6xl lg:text-7xl mb-8">
               <span className={styles.heroLine}>
                 <span className={styles.heroLineInner} style={d('.3s')}>{t.hero.title}</span>
               </span>
@@ -142,28 +145,31 @@ export default async function BizmoaPage() {
               {/* 히어로 전체에 걸린 어두운 text-shadow가 밝은 버튼 면 위 먹색 글자에는 번짐으로 보여 끈다 */}
               <Link
                 href={localePath(locale, '/contact')}
-                className="px-8 py-4 rounded-full bg-bizmoa-500 hover:bg-bizmoa-400 text-slate-900 font-bold transition-all [text-shadow:none]"
+                className="px-8 py-4 rounded-full bg-bizmoa-500 hover:bg-bizmoa-400 text-slate-900 font-semibold transition-[background-color,transform] duration-200 ease-out active:scale-[0.97] [text-shadow:none]"
               >
                 {t.hero.contact}
               </Link>
               {/* 홈의 비즈모아 패널은 아직 이관 전이라 #bizmoa 앵커가 없다. 패널이 올라오면 앵커로 되돌린다 */}
               <Link
                 href={localePath(locale, '/')}
-                className="px-8 py-4 rounded-full border-2 border-white/15 text-white/80 font-bold hover:border-bizmoa-400 hover:text-bizmoa-400 transition-all"
+                className="px-8 py-4 rounded-full glass-dark text-white/90 font-semibold hover:text-bizmoa-400 transition-[color,transform] duration-200 ease-out active:scale-[0.97]"
               >
                 {t.hero.home}
               </Link>
             </div>
-            {/* 연결선은 단계 사이의 독립 span이라 휴대폰 폭에서 줄이 바뀌면 줄 끝에 홀로 매달린다.
-                휴대폰에서는 선을 숨기고 단계 사이를 조금 더 벌려 묶음을 나눈다. */}
+            {/* 다섯 단계는 어두운 유리 알약으로 세운다(넓은 자간의 작은 대문자 줄은 글래스 테마에서 쓰지 않는다).
+                연결선은 단계 사이의 독립 span이라 휴대폰 폭에서 줄이 바뀌면 줄 끝에 홀로 매달린다.
+                휴대폰에서는 선을 숨기고 알약 사이 간격만으로 묶음을 나눈다. */}
             <div
-              className={`${styles.fadeUp} flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-3 text-[11px] font-bold uppercase tracking-[0.2em]`}
+              className={`${styles.fadeUp} flex flex-wrap items-center gap-2 text-sm font-medium`}
               style={d('1.1s')}
             >
               {t.hero.flow.map((label, i) => (
                 <Fragment key={label}>
-                  {i > 0 && <span className="hidden sm:block w-8 h-px bg-white/20" />}
-                  <span className={i === 0 ? 'text-bizmoa-400' : 'text-white/55'}>{`${STEP_MEDIA[i].no} ${label}`}</span>
+                  {i > 0 && <span className="hidden sm:block w-5 h-px bg-white/25" />}
+                  <span className={`rounded-full glass-dark px-3.5 py-1.5 tabular-nums ${i === 0 ? 'text-bizmoa-400' : 'text-white/70'}`}>
+                    {`${STEP_MEDIA[i].no} ${label}`}
+                  </span>
                 </Fragment>
               ))}
             </div>
@@ -174,15 +180,18 @@ export default async function BizmoaPage() {
         <section className="py-24 md:py-32 px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <Reveal className="text-center max-w-2xl mx-auto mb-14">
-              <h2 className="text-3xl md:text-5xl font-black break-keep leading-tight mb-4">
+              {/* 밝은 바탕(#f4f6f9) 위 bizmoa-500은 3.4:1로 큰 글자 기준에 겨우 걸려, 한 단계 진한 600(4.8:1)을 쓴다. */}
+              <h2 className="text-3xl md:text-5xl font-bold tracking-[-0.03em] break-keep leading-tight mb-4">
                 {t.showcase.title}<br />
-                <span className="text-bizmoa-500">{t.showcase.accent}</span>
+                <span className="text-bizmoa-600">{t.showcase.accent}</span>
               </h2>
-              <p className="text-slate-500 break-keep">
+              {/* 유리 판 밖의 바탕 위 slate-500은 4.39:1이라 본문 기준(4.5:1)에 못 미친다 */}
+              <p className="text-lg text-slate-600 break-keep">
                 {t.showcase.lead}
               </p>
             </Reveal>
-            <Reveal className="rounded-3xl overflow-hidden border border-slate-200/70 shadow-2xl bg-white max-w-5xl mx-auto">
+            {/* 실제 제품 화면은 손대지 않고 틀만 유리 테마에 맞춘다 — 가는 테두리 + 부드러운 그림자 */}
+            <Reveal className="rounded-3xl overflow-hidden ring-1 ring-slate-900/[0.08] shadow-[0_30px_70px_-30px_rgb(15_23_42/0.35)] bg-white max-w-5xl mx-auto">
               <Image
                 src="/img/bizmoa1.JPG"
                 alt={t.showcase.imageAlt}
@@ -214,26 +223,27 @@ export default async function BizmoaPage() {
                 >
                   <div className={i % 2 === 1 ? 'lg:order-2' : ''}>
                     <div className="flex items-baseline gap-4 mb-4">
-                      <span className="text-4xl md:text-5xl font-black tabular-nums text-bizmoa-500 leading-none">
+                      <span className="text-4xl md:text-5xl font-bold tracking-[-0.03em] tabular-nums text-bizmoa-600 leading-none">
                         {m.no}
                       </span>
                       {/* 휴대폰에서 '자동/생성', '배치'처럼 마지막 줄에 한 단어만 남아 줄 길이를 고르게 나눈다 */}
-                      <h3 className="text-2xl md:text-4xl font-black text-slate-900 break-keep text-balance leading-tight">
+                      <h3 className="text-2xl md:text-4xl font-bold tracking-[-0.03em] text-slate-900 break-keep text-balance leading-tight">
                         {s.title}
                       </h3>
                     </div>
                     <p className="text-slate-600 break-keep leading-relaxed mb-7 max-w-[60ch]">
                       {s.desc}
                     </p>
-                    <dl className="border-t border-slate-200">
+                    {/* 세부 기능은 흰 유리 한 장에 묶은 그룹 목록이다(RecordList와 같은 문법: 판 + 행 사이 가는 괘선). */}
+                    <dl className="glass-strong rounded-2xl divide-y divide-slate-900/[0.07]">
                       {s.items.map((it) => (
-                        <div key={it.name} className="border-b border-slate-200 py-3.5">
-                          <dt className="font-bold text-slate-900 text-[15px] break-keep">{it.name}</dt>
+                        <div key={it.name} className="px-5 py-3.5">
+                          <dt className="font-semibold text-slate-900 text-[15px] break-keep">{it.name}</dt>
                           <dd className="mt-1 text-sm text-slate-500 break-keep leading-relaxed">{it.desc}</dd>
                         </div>
                       ))}
                     </dl>
-                    <p className="mt-6 text-lg md:text-xl font-black text-slate-900 break-keep">
+                    <p className="mt-6 text-lg md:text-xl font-bold tracking-[-0.02em] text-slate-900 break-keep">
                       {s.punch}
                     </p>
                   </div>
@@ -243,7 +253,7 @@ export default async function BizmoaPage() {
                     {m.shots.map((shot, j) => (
                       <figure
                         key={shot.src}
-                        className={`rounded-2xl overflow-hidden border border-slate-200/70 shadow-xl bg-white ${
+                        className={`rounded-2xl overflow-hidden ring-1 ring-slate-900/[0.08] shadow-[0_20px_50px_-24px_rgb(15_23_42/0.3)] bg-white ${
                           'hideOnPhone' in shot ? 'hidden sm:block' : ''
                         }`}
                       >
@@ -264,15 +274,15 @@ export default async function BizmoaPage() {
           </div>
         </section>
 
-        {/* 추천 고객 */}
-        <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white border-y border-slate-200/60">
+        {/* 추천 고객 — 흰 띠를 걷고 바탕 빛 위에 유리 알약만 세운다 */}
+        <section className="px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-6xl mx-auto text-center">
-            <p className="text-sm font-extrabold text-slate-800 uppercase tracking-widest mb-6">
+            <p className="text-xl md:text-2xl font-bold tracking-[-0.02em] text-slate-900 break-keep mb-6">
               {t.fit.title}
             </p>
-            <div className="flex flex-wrap justify-center gap-4">
+            <div className="flex flex-wrap justify-center gap-3">
               {t.fit.items.map((item) => (
-                <span key={item} className="px-5 py-2.5 rounded-full bg-slate-50 border border-slate-200 text-slate-700 font-bold text-sm">{item}</span>
+                <span key={item} className="px-5 py-2.5 rounded-full glass text-slate-700 font-semibold text-sm">{item}</span>
               ))}
             </div>
           </Reveal>
@@ -286,12 +296,12 @@ export default async function BizmoaPage() {
             <div className={styles.marker} style={{ top: '25%', left: '8%', animationDelay: '.3s' }} />
             <div className={styles.marker} style={{ top: '70%', left: '90%', animationDelay: '1.5s' }} />
             <div className="text-center md:text-left relative">
-              <p className="text-2xl md:text-3xl font-black break-keep mb-2">{t.cta.title}</p>
+              <p className="text-2xl md:text-3xl font-bold tracking-[-0.03em] break-keep mb-2">{t.cta.title}</p>
               <p className="text-white/55 break-keep">{t.cta.lead}</p>
             </div>
             <Link
               href={localePath(locale, '/contact')}
-              className="shrink-0 px-8 py-4 rounded-full bg-bizmoa-500 hover:bg-bizmoa-400 text-slate-900 font-bold transition-all relative"
+              className="shrink-0 px-8 py-4 rounded-full bg-bizmoa-500 hover:bg-bizmoa-400 text-slate-900 font-semibold transition-[background-color,transform] duration-200 ease-out active:scale-[0.97] relative"
             >
               {t.cta.button}
             </Link>

@@ -1,6 +1,6 @@
 ---
 name: GSLT — 지에스엘티
-description: 무선 IoT 구축 전문기업의 사이트. 회사가 남긴 기록을 현장 기록부의 문법으로 읽힌다.
+description: 무선 IoT 구축 전문기업의 사이트. 빛이 드는 유리(애플식 글래시모피즘) 위에 회사의 기록을 얹는다.
 colors:
   gslt-500: "#28b8c5"
   gslt-700: "#1c7682"
@@ -146,6 +146,33 @@ components:
 ---
 
 # Design System: GSLT — 지에스엘티
+
+## 글래스 테마 — 빛이 드는 유리 (2026-12-16 전환, 이 절이 우선한다)
+
+> 사이트 전체를 애플식 글래시모피즘(visionOS·iOS의 유리 재질)으로 옮겼다. 아래 규칙이 이 문서의 다른 절과 부딪치면 **이 절을 따른다**.
+> 그대로 살아 있는 것: 대비 규칙(작은 글자 4.5:1, slate-500 하한, gslt-500 위 흰 글자 금지, gslt-700이 글자로 쓰는 청록), 서체(Pretendard 하나), 한글 줄바꿈(break-keep·NoBreak), 아이콘(components/Icon.tsx, 유니코드 화살표 금지), 제목 위 작은 라벨(아이브로) 금지, 제품 식별색(시옷 주황·비즈모아 파랑·모락 민트)은 그 제품 페이지 안에서만.
+> 폐기된 것: '기록 면에 radius·shadow 금지', 굵은 검정 괘선(border-t-2 border-slate-900)으로 표를 닫는 기록부 문법, 필터 밑줄 텍스트 버튼.
+
+**바탕.** body는 #f4f6f9이고, `body::before`가 화면에 고정된 빛 웅덩이(GSLT 청록 왼쪽 위·남보라 오른쪽 위·청록 아래)를 깐다(app/globals.css). 그래서 **섹션에 `bg-white`·`bg-slate-50`을 깔지 않는다** — 깔면 빛이 막혀 유리가 그냥 흰 판이 된다. 섹션은 투명, 내용은 유리 판 위에 둔다.
+
+**유리 판 (app/globals.css의 @utility).**
+- `glass` — 흰색 62% + blur 24px + saturate 180% + 흰 테두리 + 위쪽 안쪽 하이라이트 + 부드러운 그림자. 카드·패널 기본.
+- `glass-strong` — 흰색 84%. 글자가 빽빽한 판(목록·양식·긴 본문·표).
+- `glass-dark` — 영상·어두운 면 위의 유리(남색 50%).
+- `glass-tray` — 세그먼트 컨트롤 받침(회색 12%). 고른 칸은 `bg-white` + `shadow-[0_3px_8px_rgb(0_0_0/0.12),0_3px_1px_rgb(0_0_0/0.04)]`.
+- 유리 클래스에 `border-*`·`shadow-*`·`bg-*`를 덧붙이지 않는다(테두리·그림자가 이미 들어 있다). 판 안에 판을 겹치지 않는다 — 안쪽 구획은 `divide-slate-900/[0.07]` 괘선이나 `bg-white/60` 면으로 나눈다.
+
+**모양.** 큰 판 `rounded-3xl`(24px), 카드 `rounded-2xl`(16px), 썸네일·입력칸 `rounded-xl`(12px), 버튼·태그·세그먼트 `rounded-full`. 이미지는 판 모서리에 맞춰 잘린다(overflow-hidden).
+
+**글자.** 큰 제목은 `font-bold` + `tracking-[-0.035em]`(font-black 쓰지 않는다 — 애플은 무게가 아니라 크기로 위계를 낸다). 페이지 제목 `text-4xl md:text-6xl`, 섹션 제목 `text-3xl md:text-5xl font-bold tracking-[-0.03em]`, 카드 제목 `text-lg font-semibold`. 본문 `text-slate-600`. 보조 `text-slate-500`은 **유리 판 위에서만** — 판 밖 바탕(#f4f6f9, 빛 웅덩이가 겹치면 더 어둡다) 위에서는 slate-500이 4.4:1로 모자라 보조 글자도 `text-slate-600`이다(scripts/a11y-check.mjs로 확인). 작은 라벨에 넓은 자간(tracking-[0.14em] 등)·대문자 흉내를 쓰지 않는다.
+
+**버튼.** 주 버튼은 알약 `rounded-full bg-gslt-500 text-slate-900 font-semibold`(기존 도입 문의 단추와 같다), 진한 주 버튼이 필요하면 `bg-gslt-700 text-white`. 보조 버튼은 `glass rounded-full text-slate-900`. 누를 때 `active:scale-[0.97]`, 바꿈은 200~300ms ease-out.
+
+**목록.** components/Record.tsx의 RecordList가 `glass-strong rounded-3xl` 그룹이고 행 사이는 가는 괘선이다. 새 목록도 이 그룹 문법(흰 유리 한 장 + 가는 괘선 + 행 hover `bg-white/80`)을 따른다.
+
+**어두운 면.** 영상 히어로·CTA 같은 어두운 판은 유지해도 되지만 모서리는 `rounded-3xl`, 그 위의 작은 판은 `glass-dark`. 푸터는 아직 기존 검정(다른 작업자의 수정이 걸려 있어 손대지 않았다).
+
+**건드리지 않는 것.** components/space/html-slides/*, components/space/viz.tsx·scenes.tsx·flows.tsx·heroes.tsx 안의 제품 화면 목업(실제 앱 화면을 옮긴 것), components/building3d/*(이미 같은 테마).
 
 ## Overview
 

@@ -7,6 +7,20 @@
   color: #0f172a;
 }
 
+/* 글래스 테마의 바탕 빛(body::before)에 이 페이지에서만 시옷 주황을 한 줄기 섞는다.
+   main이 쌓임 맥락을 만들지 않으므로 이 fixed 층은 body::before 바로 위·본문 아래에 깔린다 —
+   main에 transform·filter·z-index를 주면 이 층이 본문 위로 올라오거나 화면 고정이 풀린다. */
+.page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(44rem 32rem at 100% 42%, rgb(249 115 22 / 0.1), transparent 70%),
+    radial-gradient(38rem 28rem at 0% 96%, rgb(249 115 22 / 0.07), transparent 70%);
+}
+
 /* 라인 마스크 리빌 */
 .heroLine {
   display: block;
@@ -248,6 +262,12 @@
   .screen { filter: blur(calc((1 - var(--lit)) * 5px)); }
 }
 
+/* 글래스 테마: 지면 폭의 큰 화면은 큰 판이라 rounded-3xl(24px), 격자의 작은 화면(.ref)은 카드라 16px 그대로다. */
+@media (min-width: 768px) {
+  .screen { border-radius: 1.5rem; }
+  .ref .screen { border-radius: 1rem; }
+}
+
 .shot {
   display: block;
   width: 100%;
@@ -327,13 +347,18 @@
   }
 }
 
-.specs {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+/* 사양표는 어두운 유리 한 장(glass-dark)에 묶은 그룹 목록이다. 위아래를 닫던 괘선 대신 판이 경계를 맡고,
+   행 사이만 가는 선으로 나눈다. */
+.specs > li {
+  padding: 0.875rem 1.25rem;
 }
 
-.specs > li {
-  padding: 0.875rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+.specs > li + li {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 768px) {
+  .specs > li { padding: 1rem 1.5rem; }
 }
 
 /* 목록으로 보이는 것이므로 계단으로 들어온다. 총 지연은 8번째 항목 기준 0.42초. */

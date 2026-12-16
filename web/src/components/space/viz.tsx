@@ -29,10 +29,10 @@ const COLS: Record<number, string> = {
 function Title({ x, tone = 'light' }: { x: SpaceItem; tone?: Tone }) {
   return (
     <>
-      <p className={`text-lg font-black break-keep ${tone === 'dark' ? 'text-white' : 'text-slate-900'}`}>
+      <p className={`text-lg font-semibold break-keep ${tone === 'dark' ? 'text-white' : 'text-slate-900'}`}>
         <NoBreak>{x.title}</NoBreak>
         {x.meta ? (
-          <span className={`ml-2 text-sm font-bold ${tone === 'dark' ? 'text-white/60' : 'text-slate-500'}`}>
+          <span className={`ml-2 text-sm font-medium ${tone === 'dark' ? 'text-white/60' : 'text-slate-600'}`}>
             <NoBreak>{x.meta}</NoBreak>
           </span>
         ) : null}
@@ -55,7 +55,7 @@ function IconBox({ name, tone = 'light' }: { name?: GlyphName; tone?: Tone }) {
         ? { border: '1.5px dashed #94a3b8', color: '#475569', background: '#fff' }
         : { background: tint(12), color: 'var(--ink)' };
   return (
-    <span className={`grid place-items-center ${tone === 'before' ? 'h-14 w-14' : 'h-12 w-12'}`} style={style} aria-hidden="true">
+    <span className={`grid place-items-center rounded-xl ${tone === 'before' ? 'h-14 w-14' : 'h-12 w-12'}`} style={style} aria-hidden="true">
       <Glyph name={name} className={tone === 'before' ? 'h-7 w-7' : 'h-6 w-6'} />
     </span>
   );
@@ -76,7 +76,7 @@ export function IconList({ items, tone = 'light' }: { items: readonly SpaceItem[
   return (
     <Live as="ul" className={`${css.stagger} mt-8 grid ${grid} ${COLS[Math.min(items.length, 5)]}`}>
       {items.map((x, i) => (
-        <li key={`${x.fig}-${i}`} className={tone === 'before' ? 'bg-slate-100 p-4 pb-5 sm:p-5 sm:pb-6' : undefined} style={v({ '--i': i })}>
+        <li key={`${x.fig}-${i}`} className={tone === 'before' ? 'glass rounded-2xl p-4 pb-5 sm:p-5 sm:pb-6' : undefined} style={v({ '--i': i })}>
           <IconBox name={x.icon} tone={tone} />
           <div className="mt-4">
             <Title x={x} tone={tone} />
@@ -92,15 +92,15 @@ function Refs({ items }: { items: readonly SpaceItem[] }) {
   return (
     <Live as="ul" className={`${css.stagger} mt-6 grid gap-8 md:grid-cols-2`}>
       {items.map((x, i) => (
-        <li key={`${x.fig}-${i}`} className="border-t-2 border-slate-900 pt-6" style={v({ '--i': i })}>
+        <li key={`${x.fig}-${i}`} className="glass rounded-2xl p-6" style={v({ '--i': i })}>
           <div className="flex items-start gap-4">
             {x.icon ? (
-              <span className="grid h-14 w-14 shrink-0 place-items-center bg-slate-900 text-white" aria-hidden="true">
+              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-slate-900 text-white" aria-hidden="true">
                 <Glyph name={x.icon} className="h-7 w-7" />
               </span>
             ) : null}
             <div className="min-w-0">
-              <p className="text-2xl font-black tracking-tight text-slate-900 break-keep">
+              <p className="text-2xl font-bold tracking-[-0.03em] text-slate-900 break-keep">
                 <NoBreak>{x.title}</NoBreak>
               </p>
               {x.body ? (
@@ -516,13 +516,13 @@ function Stats({ items }: { items: readonly SpaceItem[] }) {
   return (
     <Live as="ul" className={`${css.stat} mt-6 grid gap-x-8 gap-y-10 ${items.length > 1 ? 'sm:grid-cols-2' : ''} ${items.length > 2 ? 'lg:grid-cols-3' : ''}`}>
       {items.map((x, i) => (
-        <li key={`${x.fig}-${i}`} className="border-t-2 border-slate-900 pt-5" style={v({ '--i': i })}>
-          <p className={`${css.figure} text-5xl md:text-6xl font-black tracking-tight tabular-nums`} style={{ color: 'var(--ink)' }}>
+        <li key={`${x.fig}-${i}`} className="glass rounded-2xl p-6 md:p-7" style={v({ '--i': i })}>
+          <p className={`${css.figure} text-5xl md:text-6xl font-bold tracking-[-0.035em] tabular-nums`} style={{ color: 'var(--ink)' }}>
             {x.title}
           </p>
-          <span aria-hidden="true" className={`${css.statBar} mt-4 block h-1 w-14`} style={{ background: 'var(--dot)' }} />
+          <span aria-hidden="true" className={`${css.statBar} mt-4 block h-1 w-14 rounded-full`} style={{ background: 'var(--dot)' }} />
           {x.body ? (
-            <p className="mt-4 text-[15px] font-bold leading-relaxed text-slate-800 break-keep">
+            <p className="mt-4 text-[15px] font-semibold leading-relaxed text-slate-800 break-keep">
               <NoBreak>{x.body}</NoBreak>
             </p>
           ) : null}
@@ -540,14 +540,14 @@ function Stats({ items }: { items: readonly SpaceItem[] }) {
 /* ── 전 → 후: 앞의 방식에 줄이 그어지고 바뀐 방식이 들어온다 ── */
 function Compare({ items }: { items: readonly SpaceItem[] }) {
   return (
-    <Live as="ul" className={`${css.compare} mt-6 border-t border-slate-200`}>
+    <Live as="ul" className={`${css.compare} mt-6 glass-strong rounded-3xl overflow-hidden divide-y divide-slate-900/[0.07]`}>
       {items.map((x, i) => (
         <li
           key={`${x.fig}-${i}`}
-          className="grid gap-x-6 gap-y-1.5 border-b border-slate-200 py-5 md:grid-cols-[11rem_minmax(0,1fr)_1.5rem_minmax(0,1fr)] md:items-center"
+          className="grid gap-x-6 gap-y-1.5 px-6 py-5 md:px-8 md:grid-cols-[11rem_minmax(0,1fr)_1.5rem_minmax(0,1fr)] md:items-center"
           style={v({ '--i': i })}
         >
-          <p className="font-black text-slate-900 break-keep">
+          <p className="font-semibold text-slate-900 break-keep">
             <NoBreak>{x.title}</NoBreak>
           </p>
           <p className="text-[15px] text-slate-500 break-keep">
@@ -558,7 +558,7 @@ function Compare({ items }: { items: readonly SpaceItem[] }) {
             ) : null}
           </p>
           <ArrowRight className="hidden h-5 w-5 text-slate-400 md:block" />
-          <p className={`${css.after} text-[15px] font-bold break-keep`} style={{ color: 'var(--ink)' }}>
+          <p className={`${css.after} text-[15px] font-semibold break-keep`} style={{ color: 'var(--ink)' }}>
             <NoBreak>{x.body ?? ''}</NoBreak>
           </p>
         </li>
@@ -699,7 +699,7 @@ export default function VizGroup({ g, tone = 'light', first }: { g: SpaceGroup; 
   return (
     <div className={first ? 'mt-8' : 'mt-16'}>
       {g.heading ? (
-        <h3 className={`text-xl md:text-2xl font-black tracking-tight break-keep ${dark ? 'text-white' : 'text-slate-900'}`}>
+        <h3 className={`text-xl md:text-2xl font-bold tracking-[-0.025em] break-keep ${dark ? 'text-white' : 'text-slate-900'}`}>
           <NoBreak>{g.heading}</NoBreak>
         </h3>
       ) : null}
@@ -710,7 +710,7 @@ export default function VizGroup({ g, tone = 'light', first }: { g: SpaceGroup; 
       ) : null}
       {body}
       {g.note ? (
-        <p className={`mt-5 text-sm break-keep ${dark ? 'text-white/55' : 'text-slate-500'}`}>
+        <p className={`mt-5 text-sm break-keep ${dark ? 'text-white/55' : 'text-slate-600'}`}>
           ※ <NoBreak>{g.note}</NoBreak>
         </p>
       ) : null}

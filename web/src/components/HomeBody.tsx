@@ -13,15 +13,18 @@ import { home } from '@/i18n/messages/home';
  * 어두운 히어로 뒤에 흰 문서가 툭 붙어 보였고, 무엇보다 **읽히지 않는 글**이었다.
  * 방문자는 히어로에서 이미 무엇을 하는 회사인지 알았는데 같은 말을 문단으로 다시 읽는다.
  *
- * 다시 짰다. 어두운 바닥을 이어받아 히어로의 연장으로 두고, 문단 대신 **분야 카드**를
- * 세운다. 카드 제목이 곧 이 회사가 잡히고 싶은 검색어다 — 스마트오피스 구축,
- * 커스텀 스마트빌딩, 무인 자동화, AI 빌딩(BMS) 같은 말이 h3로 서면 검색엔진에는
+ * 다시 짰다. 문단 대신 **분야 카드**를 세운다. 카드 제목이 곧 이 회사가 잡히고 싶은
+ * 검색어다 — 스마트오피스 구축, 커스텀 스마트빌딩, 무인 자동화, AI 빌딩(BMS) 같은 말이 h3로 서면 검색엔진에는
  * 문단 속에 묻힌 같은 단어보다 강한 신호가 되고, 사람에게는 훑기 좋은 목록이 된다.
  *
  * 키워드를 숨기지 않는다. 전부 화면에 보이고, 각 문장은 실제로 이 회사가 하는 일이다.
  * 지어낸 수치는 넣지 않는다.
  *
- * 대비(히어로 바닥 #05070c · 카드 바탕 white 4%): 제목 18.9:1 · 본문 9.5:1 · 보조 7.2:1.
+ * 글래스 테마(DESIGN.md '빛이 드는 유리')로 옮기며 어두운 바닥을 걷었다. 판 자체는 투명해 body의
+ * 빛 웅덩이가 비치고, 카드는 glass, 솔루션 목록은 RecordList와 같은 glass-strong 그룹이다.
+ * 시옷 띠만 어두운 판으로 남는다 — 흰 공식 로고와 어두운 대시보드 화면을 그대로 쓰는 문이라서다.
+ * 글자색은 유리 판 위의 사다리를 따른다: 제목 slate-900 · 본문 slate-600 · 링크 gslt-700, slate-500은
+ * 더 불투명한 glass-strong 목록 안에서만(globals.css 유리 판 설명). 시옷 띠(#0a0a0f) 글자는 예전 그대로다.
  *
  * 글자는 그 페이지 언어의 사전(messages/home)에서 — 여섯 분야(제목·설명·주소)도 거기 body.fields에 있다.
  * 링크는 localePath로 그 언어의 주소로 간다.
@@ -32,15 +35,16 @@ export default function HomeBody({ locale }: { locale: Locale }) {
   const solutions = solutionsFor(locale);
   const newWindow = common[locale].header.newWindow;
   return (
-    <section className="bg-[#05070c] text-white px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+    <section className="text-slate-900 px-4 sm:px-6 lg:px-8 py-20 md:py-28">
       <div className="max-w-6xl mx-auto">
-        <p className="text-xs font-bold tracking-[0.2em] text-gslt-400 mb-5">{t.eyebrow}</p>
-        <h2 className="text-[1.75rem] md:text-[2.5rem] font-black tracking-tight leading-[1.2] break-keep">
+        {/* 넓은 자간·대문자 흉내의 라벨 모양은 걷고(DESIGN.md) 글만 남긴다 — 이 판이 무엇인지 말하는 문구다. */}
+        <p className="text-sm font-semibold text-gslt-700 mb-4">{t.eyebrow}</p>
+        <h2 className="text-3xl md:text-5xl font-bold tracking-[-0.03em] leading-[1.15] break-keep">
           {t.title[0]}
           <br />
           {t.title[1]}
         </h2>
-        <p className="mt-5 max-w-[62ch] text-base md:text-lg text-white/70 leading-relaxed break-keep">
+        <p className="mt-5 max-w-[62ch] text-base md:text-lg text-slate-600 leading-relaxed break-keep">
           {t.intro}
         </p>
 
@@ -51,11 +55,11 @@ export default function HomeBody({ locale }: { locale: Locale }) {
             <li key={f.href}>
               <Link
                 href={localePath(locale, f.href)}
-                className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition-colors hover:border-white/25 hover:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gslt-400"
+                className="glass group flex h-full flex-col rounded-2xl p-6 transition-[background-color,scale] duration-300 ease-out hover:bg-white/80 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gslt-600"
               >
-                <h3 className="text-lg font-bold text-white break-keep">{f.title}</h3>
-                <p className="mt-3 text-sm text-white/70 leading-[1.75] break-keep">{f.desc}</p>
-                <span className="mt-auto pt-5 inline-flex items-center gap-1.5 text-sm font-bold text-gslt-400">
+                <h3 className="text-lg font-semibold text-slate-900 break-keep">{f.title}</h3>
+                <p className="mt-3 text-sm text-slate-600 leading-[1.75] break-keep">{f.desc}</p>
+                <span className="mt-auto pt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-gslt-700">
                   {t.more}
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
@@ -67,12 +71,13 @@ export default function HomeBody({ locale }: { locale: Locale }) {
         {/* 시옷으로 잇는 띠. 위 여섯 분야는 모두 시옷으로 운영한다(fields.ts의 product가 전부 시옷) —
             카드를 다 훑은 자리에서 그 공통분모를 로고와 실제 대시보드로 보여 주고 시옷 홈페이지로 보낸다.
             헤더 솔루션 패널의 시옷 카드와 같은 문법(공식 로고·대시보드·siothome 주황 단추)이다.
+            밝은 유리 판들 사이에서 이 띠만 어두운 판으로 둔다 — 흰 로고와 어두운 대시보드가 그대로 산다.
             화면 이미지는 아래쪽이라 기본 지연 로딩으로 스크롤이 닿을 때 받는다. */}
         <a
           href={SIOT_HOME}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative mt-6 block overflow-hidden rounded-3xl border border-white/10 bg-[#0a0a0f] px-6 pt-8 pb-0 sm:px-10 sm:pt-10 lg:min-h-[23rem] lg:pb-10 transition-colors duration-300 hover:border-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gslt-400"
+          className="group relative mt-6 block overflow-hidden rounded-3xl bg-[#0a0a0f] text-white px-6 pt-8 pb-0 sm:px-10 sm:pt-10 lg:min-h-[23rem] lg:pb-10 shadow-[inset_0_1px_0_rgb(255_255_255/0.1),0_24px_48px_-20px_rgb(15_23_42/0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gslt-600"
         >
           <span className="relative z-10 block lg:max-w-[26rem]">
             <Image
@@ -83,14 +88,14 @@ export default function HomeBody({ locale }: { locale: Locale }) {
               sizes="220px"
               className="h-11 md:h-14 w-auto"
             />
-            <h3 className="mt-7 text-2xl md:text-[1.75rem] font-black tracking-tight leading-[1.3] text-white break-keep text-balance">
+            <h3 className="mt-7 text-2xl md:text-[1.75rem] font-bold tracking-[-0.03em] leading-[1.3] text-white break-keep text-balance">
               {t.siot.title}
             </h3>
             <span className="mt-3 block text-base text-white/70 leading-relaxed break-keep">
               {fmt(t.siot.body, { lead: solutions[0].lead })}
             </span>
             <span className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span className="inline-flex items-center gap-2 rounded-full bg-siothome-500 px-6 py-3 text-sm font-bold text-slate-900 transition-colors duration-300 group-hover:bg-siothome-400">
+              <span className="inline-flex items-center gap-2 rounded-full bg-siothome-500 px-6 py-3 text-sm font-semibold text-slate-900 transition-[background-color,scale] duration-300 ease-out group-hover:bg-siothome-400 group-active:scale-[0.97]">
                 {t.siot.cta}
                 <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </span>
@@ -116,23 +121,24 @@ export default function HomeBody({ locale }: { locale: Locale }) {
           </span>
         </a>
 
-        {/* 솔루션으로 가는 내부 링크. 히어로에서 목록을 뺐으므로 여기가 홈의 유일한 경로다. */}
-        <ul className="mt-16 border-t border-white/12">
+        {/* 솔루션으로 가는 내부 링크. 히어로에서 목록을 뺐으므로 여기가 홈의 유일한 경로다.
+            목록은 RecordList와 같은 그룹 문법(흰 유리 한 장 + 가는 괘선 + 행 hover)이다. */}
+        <ul className="mt-16 glass-strong rounded-3xl overflow-hidden divide-y divide-slate-900/[0.07]">
           {solutions.map((s) => (
-            <li key={s.href} className="border-b border-white/12">
+            <li key={s.href}>
               <Link
                 href={localePath(locale, s.href)}
-                className="group grid grid-cols-[1fr_auto] md:grid-cols-[11rem_1fr_auto] gap-x-6 gap-y-1.5 items-start py-5 -mx-4 px-4 transition-colors hover:bg-white/[0.04]"
+                className="group grid grid-cols-[1fr_auto] md:grid-cols-[11rem_1fr_auto] gap-x-6 gap-y-1.5 items-start py-5 px-5 md:px-8 transition-colors duration-300 hover:bg-white/80 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gslt-600"
               >
                 {/* 외국어 판은 이름이 곧 영문 이름(SIOT)이라 옆에 다시 적지 않는다(SolutionsMenu와 같다). */}
-                <span className="font-bold text-white group-hover:text-gslt-400 transition-colors">
+                <span className="font-semibold text-slate-900 group-hover:text-gslt-700 transition-colors">
                   {s.name}
-                  {locale === 'ko' ? <span className="ml-2 text-sm font-medium text-white/55">{s.en}</span> : null}
+                  {locale === 'ko' ? <span className="ml-2 text-sm font-medium text-slate-500">{s.en}</span> : null}
                 </span>
-                <span className="col-span-2 md:col-span-1 md:col-start-2 text-sm text-white/70 leading-relaxed break-keep">
+                <span className="col-span-2 md:col-span-1 md:col-start-2 text-sm text-slate-600 leading-relaxed break-keep">
                   {s.desc}
                 </span>
-                <ArrowUpRight className="col-start-2 md:col-start-3 row-start-1 w-5 h-5 shrink-0 text-white/55 group-hover:text-gslt-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
+                <ArrowUpRight className="col-start-2 md:col-start-3 row-start-1 w-5 h-5 shrink-0 text-slate-400 group-hover:text-gslt-700 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
               </Link>
             </li>
           ))}

@@ -24,31 +24,17 @@ export async function generateMetadata(): Promise<Metadata> {
 const [EMAIL_USER, EMAIL_DOMAIN] = COMPANY.email.split('@');
 
 /**
- * 두 열의 머리. 기록부의 표머리(RecordHead)와 같은 역할이라 같은 라벨 문법을 쓰되,
- * 표머리와 달리 모바일에서도 남는다 — 여기서는 열 이름이 아니라 구획의 제목이기 때문이다.
- */
-function ColumnHead({ id, children }: { id: string; children: ReactNode }) {
-  return (
-    <h2
-      id={id}
-      className="border-b-2 border-slate-900 pb-3 text-[11px] font-bold tracking-[0.14em] text-slate-600"
-    >
-      {children}
-    </h2>
-  );
-}
-
-/**
  * 두 갈래 문의의 머리. 번호는 순서가 아니라 고를 수 있는 길의 이름이라 낭독에서는 뺀다.
  * scroll-margin은 고정 헤더 높이만큼 — 주소의 #으로 바로 와도 머리가 헤더에 가리지 않는다.
+ * 유리 판 안의 첫 줄이라 괘선으로 닫지 않는다 — 판의 모서리가 이미 구획을 말한다.
  */
 function StepHead({ id, n, children }: { id: string; n: string; children: ReactNode }) {
   return (
     <h2
       id={id}
-      className="scroll-mt-32 lg:scroll-mt-24 flex items-baseline gap-3 border-b-2 border-slate-900 pb-3 text-xl md:text-2xl font-black tracking-tight text-slate-900 break-keep"
+      className="scroll-mt-32 lg:scroll-mt-24 flex items-baseline gap-3 text-2xl md:text-[1.75rem] font-bold tracking-[-0.03em] text-slate-900 break-keep"
     >
-      <span className="text-sm font-black tabular-nums text-gslt-700" aria-hidden="true">
+      <span className="text-sm font-semibold tabular-nums text-gslt-700" aria-hidden="true">
         {n}
       </span>
       {children}
@@ -58,8 +44,8 @@ function StepHead({ id, n, children }: { id: string; n: string; children: ReactN
 
 function Line({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="py-6">
-      <dt className="text-[11px] font-bold tracking-[0.14em] text-slate-500 mb-2">{label}</dt>
+    <div className="p-6 md:p-8">
+      <dt className="text-sm font-semibold text-slate-900 mb-3">{label}</dt>
       <dd>{children}</dd>
     </div>
   );
@@ -91,8 +77,9 @@ export default async function ContactPage() {
 
         {/* 문의는 두 갈래다 — ① 지금 바로 묻는 카카오톡, ② 내용을 정리해 남기는 이메일(상담 신청서).
             휴대폰에서는 ①이 첫 화면에 오고 ②가 이어진다. 둘 다 서버에서 그려져 JS 없이도 선다. */}
-        <div className="grid gap-x-16 gap-y-16 lg:grid-cols-[22rem_1fr]">
-          <section aria-labelledby="contact-kakao">
+        {/* 두 갈래는 각자의 유리 판이다. 카카오 판은 짧아서 폼 높이만큼 늘이지 않는다(lg:self-start). */}
+        <div className="grid gap-6 lg:gap-8 lg:grid-cols-[22rem_1fr]">
+          <section aria-labelledby="contact-kakao" className="glass rounded-3xl p-6 md:p-8 lg:self-start">
             <StepHead id="contact-kakao" n="01">
               {t.kakao.heading}
             </StepHead>
@@ -113,11 +100,11 @@ export default async function ContactPage() {
               </p>
             </div>
             {/* 전화번호는 하이픈에서 끊기지 않게 통째로 넘긴다. */}
-            <p className="mt-8 border-t border-slate-200 pt-5 text-sm text-slate-600 break-keep">
+            <p className="mt-8 border-t border-slate-900/[0.07] pt-5 text-sm text-slate-600 break-keep">
               {t.kakao.phone}
               <a
                 href={telHref(locale, `tel:${COMPANY.tel.replace(/-/g, '')}`)}
-                className="whitespace-nowrap text-lg font-black tracking-tight tabular-nums text-slate-900 transition-colors hover:text-gslt-700"
+                className="whitespace-nowrap text-lg font-bold tracking-tight tabular-nums text-slate-900 transition-colors hover:text-gslt-700"
               >
                 {tel}
               </a>
@@ -125,7 +112,7 @@ export default async function ContactPage() {
           </section>
 
           {/* 장면 페이지의 '쇼룸 시연 신청'은 이 머리(#contact-email)로 바로 온다. */}
-          <section aria-labelledby="contact-email">
+          <section aria-labelledby="contact-email" className="glass-strong rounded-3xl p-6 md:p-10">
             <StepHead id="contact-email" n="02">
               {t.email.heading}
             </StepHead>
@@ -145,9 +132,11 @@ export default async function ContactPage() {
         </div>
 
         {/* 문의 다음에 알면 좋은 것 — 찾아오는 곳과 진행 순서. 두 갈래 선택을 흐리지 않게 아래로 뺀다. */}
-        <section aria-labelledby="contact-more" className="mt-20">
-          <ColumnHead id="contact-more">{t.more.heading}</ColumnHead>
-          <dl className="grid md:grid-cols-2 md:gap-x-16 border-b border-slate-200">
+        <section aria-labelledby="contact-more" className="mt-16 md:mt-20">
+          <h2 id="contact-more" className="mb-5 text-2xl md:text-3xl font-bold tracking-[-0.03em] text-slate-900 break-keep">
+            {t.more.heading}
+          </h2>
+          <dl className="glass rounded-3xl grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-900/[0.07]">
             {/* 주소 끝 '3차 501호'는 한 덩어리로 넘긴다 — '3차 / 501호'로 갈라지지 않게. */}
             <Line label={t.more.address}>
               <p className="text-sm text-slate-600 leading-relaxed break-keep">

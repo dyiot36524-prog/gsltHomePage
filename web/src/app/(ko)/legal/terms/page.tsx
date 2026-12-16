@@ -36,12 +36,13 @@ export default async function TermsPage() {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <PageHead title={t.meta.title} lead={t.lead} />
 
-        <article className="max-w-[68ch]">
+        {/* 긴 조문은 흰 유리 한 장에 담는다. 판 폭 48rem에서 안쪽 여백을 빼면 한 줄이 약 42rem — 예전 68ch와 같다. */}
+        <article className="glass-strong rounded-3xl max-w-3xl px-6 py-8 sm:px-10 md:px-12 md:py-12">
           {/* 외국어 판은 참고용 번역이다 — 어긋나면 한국어 원문이 우선한다는 것을 본문보다 먼저 알린다(대표 결정). */}
           {locale !== DEFAULT_LOCALE ? (
             <p
               role="note"
-              className="mb-8 border-l-2 border-gslt-500 bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-700 break-keep"
+              className="mb-8 rounded-2xl bg-gslt-50 px-4 py-3 text-sm leading-relaxed text-slate-700 break-keep"
             >
               {all.notice.text}{' '}
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- 한국어 판은 루트 레이아웃이 달라 어차피 문서를 새로 받는다(LanguageMenu와 같다) */}
@@ -55,8 +56,8 @@ export default async function TermsPage() {
             </p>
           ) : null}
 
-          {/* 시행일은 약관의 효력 범위를 정하는 값이라 본문보다 먼저 온다. 2px 먹선이 문서의 위를 닫는다. */}
-          <p className="border-t-2 border-slate-900 pt-4 text-sm text-slate-500 tabular-nums">{t.updated}</p>
+          {/* 시행일은 약관의 효력 범위를 정하는 값이라 본문보다 먼저 온다. 가는 괘선이 본문과 가른다. */}
+          <p className="border-b border-slate-900/[0.07] pb-6 text-sm text-slate-500 tabular-nums">{t.updated}</p>
 
           <div className="post-body mt-10">
             {t.articles.map((a) => (
@@ -70,7 +71,7 @@ export default async function TermsPage() {
           {/* 원본의 회색(2.56:1) 대신 slate-500(4.76:1) — 연락처는 장식이 아니라 조문의 일부다.
               휴대폰 폭에서 '·'가 줄 첫머리에 오지 않고, 'Tel.'과 번호는 한 덩어리라 번호가
               하이픈에서 갈리거나 'Tel.'만 줄 끝에 남지 않는다. */}
-          <p className="mt-14 pt-6 border-t border-slate-200 text-xs text-slate-500 tabular-nums break-keep">
+          <p className="mt-14 pt-6 border-t border-slate-900/[0.07] text-xs text-slate-500 tabular-nums break-keep">
             {t.contact}
             <a
               href={`mailto:${COMPANY.email}`}

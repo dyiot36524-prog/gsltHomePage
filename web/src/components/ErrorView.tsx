@@ -23,22 +23,23 @@ export default function ErrorView({ error, retry }: { error: Error & { digest?: 
     console.error(error);
   }, [error]);
 
+  // 보조 알약. 유리 판 안이라 유리를 겹치지 않고 옅은 면으로 둔다.
   const linkCls =
-    'text-white/55 hover:text-white underline underline-offset-4 decoration-white/25 hover:decoration-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white';
+    'inline-flex items-center px-6 py-3 rounded-full bg-slate-900/[0.05] hover:bg-slate-900/[0.08] text-slate-700 font-medium transition-[background-color,transform] duration-200 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gslt-700';
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#0a0a0f] text-white px-6 text-center">
-      <div>
-        <h1 className="text-2xl md:text-3xl font-black tracking-tight mb-3">{t.title}</h1>
-        <p className="text-white/55 break-keep mb-10">{t.body}</p>
+    <main className="min-h-screen flex items-center justify-center px-4 py-16 text-center">
+      <div className="glass-strong rounded-3xl w-full max-w-lg px-6 py-12 sm:px-12 sm:py-14">
+        <h1 className="text-2xl md:text-3xl font-bold tracking-[-0.03em] text-slate-900 break-keep text-balance mb-3">{t.title}</h1>
+        <p className="text-slate-500 break-keep mb-10">{t.body}</p>
         <button
           type="button"
           onClick={() => retry()}
-          className="inline-flex items-center px-7 py-3.5 rounded-full bg-gslt-500 hover:bg-gslt-400 text-slate-900 font-bold text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          className="inline-flex items-center px-7 py-3.5 rounded-full bg-gslt-500 hover:bg-gslt-400 text-slate-900 font-semibold text-sm transition-[background-color,transform] duration-200 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gslt-700"
         >
           {t.retry}
         </button>
-        <p className="mt-6 text-sm flex items-center justify-center gap-5">
+        <p className="mt-3 text-sm flex flex-wrap items-center justify-center gap-3">
           <Link href={localePath(locale, '/')} className={linkCls}>
             {t.home}
           </Link>

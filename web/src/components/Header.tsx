@@ -14,7 +14,7 @@ import { SPACE_LABEL } from '@/lib/space-names';
  * 아래 스페이서도 내지 않는다 — 영상이 화면 맨 위부터 차야 하기 때문이다.
  *
  * 배경을 지운 채로 두는 건 히어로 무대가 붙어 있는 동안뿐이다. 무대가 풀리면 Hero가 문서에
- * .hero-ended를 걸고, 그때부터 헤더는 히어로 바닥과 같은 어두운 면(#05070c 90%)을 깐다.
+ * .hero-ended를 걸고, 그때부터 헤더는 히어로 바닥과 같은 어두운 유리(#0c101a 80% + 흐림)를 깐다.
  * 예전에는 끝까지 투명해서 구축 분야 판과 푸터의 글자가 헤더 글자와 그대로 겹쳐 읽혔다
  * (320x568 맨 아래에서 푸터의 '법적 고지'·'서비스 약관'이 메뉴 줄 밑에 깔렸다. 데스크톱도 같다).
  * 다른 페이지의 흰 헤더(overlay 아님)는 이 신호와 상관이 없다.
@@ -54,16 +54,19 @@ export default async function Header({
 
   return (
     <header>
-      {/* overlay의 in-[.hero-ended]: 히어로가 끝난 뒤의 모습. 흰 헤더(흰색 90% + 흐림 + 아래 헤어라인)를
+      {/* overlay의 in-[.hero-ended]: 히어로가 끝난 뒤의 모습. 흰 헤더(흰색 65% 유리 + 아래 헤어라인)를
           어두운 면으로 옮긴 것이라 글자색·로고는 그대로 두고 바탕만 깐다 — 높이도 자리도 바뀌지 않는다.
+          흐림은 nav가 아니라 그 뒤 ::before 층에 건다. nav에 backdrop-filter를 걸면 nav가 '배경 뿌리'가 되어,
+          그 안의 유리 드롭다운(솔루션·언어 메뉴)이 페이지를 못 흐리고 흰 84% 판으로만 보였다(어두운 히어로 위에선
+          히어로 글자가 메뉴를 뚫고 읽혔다).
           헤어라인을 border가 아니라 바깥 그림자로 긋는 건 헤더 높이(lg 미만 105px)를 1px도 늘리지 않기
           위해서다. 히어로의 위 여백(pt-28)이 그 높이에 맞춰져 있다. 그라디언트는 걷지 않는다 —
           background-image는 전환되지 않아 걷는 순간 한 번 밝아진다. 어두운 면 위에서는 거의 보이지 않는다. */}
       <nav
         className={
           overlay
-            ? 'fixed top-0 left-0 w-full z-50 bg-gradient-to-b from-black/45 to-transparent transition-[background-color,box-shadow] duration-300 motion-reduce:transition-none in-[.hero-ended]:bg-[#05070c]/90 in-[.hero-ended]:backdrop-blur-xl in-[.hero-ended]:shadow-[0_1px_0_rgb(255_255_255/0.1)]'
-            : 'fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200/50 shadow-sm'
+            ? 'fixed top-0 left-0 w-full z-50 bg-gradient-to-b from-black/45 to-transparent transition-[background-color,box-shadow] duration-300 motion-reduce:transition-none in-[.hero-ended]:bg-[#0c101a]/80 in-[.hero-ended]:shadow-[0_1px_0_rgb(255_255_255/0.1)] before:absolute before:inset-0 before:-z-10 in-[.hero-ended]:before:backdrop-blur-2xl in-[.hero-ended]:before:backdrop-saturate-150'
+            : 'fixed top-0 left-0 w-full z-50 bg-white/65 shadow-[0_0.5px_0_rgb(15_23_42/0.1)] before:absolute before:inset-0 before:-z-10 before:backdrop-blur-2xl before:backdrop-saturate-200'
         }
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between h-16 relative">
@@ -104,7 +107,7 @@ export default async function Header({
 
         {/* 배경은 nav 한 겹(bg-white/90)만 쓴다. 이 줄에 bg-white/95를 한 겹 더 깔았더니 어두운
             구역 위에서 윗줄은 비쳐 회색, 아랫줄은 흰색으로 색이 갈려 두 줄 사이에 경계가 보였다. */}
-        <div className={overlay ? 'lg:hidden border-t border-white/10' : 'lg:hidden border-t border-slate-100'}>
+        <div className={overlay ? 'lg:hidden border-t border-white/10' : 'lg:hidden border-t border-slate-900/[0.06]'}>
           {/* 세로 여백을 줄이 아니라 링크에 준다. 줄 높이(40px)는 그대로지만 각 링크의
               탭 영역이 20px → 40px가 된다. 손가락으로 누르는 유일한 내비게이션이다.
               간격도 24px로 벌려 WCAG 2.2 2.5.8의 간격 예외를 실제로 만족시킨다. */}

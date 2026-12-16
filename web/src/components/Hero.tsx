@@ -479,8 +479,9 @@ export default function Hero({
             <div className="hero-inner max-w-6xl mx-auto my-auto w-full hero-shadow text-center">
               {/* 결론 두 줄은 320px 폭(글자 자리 288px)에서 한 줄씩 들어가게 언어마다 끊어 둔다(messages/home).
                   Pretendard Black 1.9rem 실측: 한국어 197px · 영어 'spatial intelligence' 266px 이하,
-                  중국어·일본어는 한 줄 9자(265px)까지. */}
-              <h1 className="hero-title font-black break-keep text-white">
+                  중국어·일본어는 한 줄 9자(265px)까지. 글래스 테마에서 Bold로 내렸다(DESIGN.md — 위계는
+                  무게가 아니라 크기로). Bold는 Black보다 좁으므로 위 실측이 그대로 상한이다. */}
+              <h1 className="hero-title font-bold break-keep text-white">
                 <span className="hero-line hero-line-setup">
                   <span className="hero-line-inner hero-title-setup text-white/75" ref={kickerRef}>
                     {t.title.setup}

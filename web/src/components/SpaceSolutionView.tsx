@@ -26,21 +26,24 @@ import { fields } from '@/i18n/messages/fields';
  * 일곱 구역이 같은 차례로 선다: 1 소개·문의(움직이는 장면) → 2 현장 과제 → 3 해결 방식(대표 그림 1) →
  * 4 주요 기능 → 5 화면·구성(대표 그림 2) → 6 도입 효과·사례 → 7 문의·같은 분류. 제안서에 출처가 없는 구역은 그리지 않는다.
  *
- * 지면은 흰 바탕과 어두운 판이 번갈아 선다 — 첫 화면(장면)과 화면·구성은 시옷 페이지처럼 어두운 방에서 켜지고,
- * 해결 방식은 옅은 띠 위에 그린다. 그림은 모두 components/space/의 HTML·SVG라 검색에 잡히고 휴대폰에서 줄이 바뀐다.
+ * 글래스 테마(DESIGN.md '빛이 드는 유리')를 따른다 — 구역은 투명하게 두어 바탕 빛이 비치고, 첫 화면(장면)과 화면·구성은
+ * 시옷 페이지처럼 어두운 방에서 켜지는 rounded-3xl 판으로, 해결 방식은 유리 판 위에 그린다. 목록은 glass-strong 판 한 장에 가는 괘선.
+ * 그림은 모두 components/space/의 HTML·SVG라 검색에 잡히고 휴대폰에서 줄이 바뀐다.
  * 분류색 하나(--dot·--ink·--glow)만 쓴다.
  */
 
-const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gslt-700';
+// 유리 판(overflow-hidden) 안의 행은 바깥으로 그은 포커스 테두리가 잘리므로 안쪽으로 긋는다.
+const FOCUS = 'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gslt-700';
 const WRAP = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
-const SECTION = 'border-t-2 border-slate-900 pt-8';
-const ROW_LINK = `group flex items-baseline justify-between gap-6 py-4 -mx-4 px-4 transition-colors hover:bg-slate-50 ${FOCUS}`;
+const LIST = 'glass-strong rounded-3xl overflow-hidden divide-y divide-slate-900/[0.07]';
+const ROW_LINK = `group flex items-baseline justify-between gap-6 px-6 py-5 md:px-8 transition-colors duration-300 hover:bg-white/80 ${FOCUS}`;
+const PILL = 'inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-[background-color,filter,scale] duration-200 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 
 const inquiryHref = (slug: string) => `/contact?solution=${slug}#contact-email`;
 
 function SectionHead({ id, children, dark }: { id: string; children: ReactNode; dark?: boolean }) {
   return (
-    <h2 id={id} className={`text-3xl md:text-4xl font-black tracking-tight break-keep text-balance ${dark ? 'text-white' : 'text-slate-900'}`}>
+    <h2 id={id} className={`text-3xl md:text-5xl font-bold tracking-[-0.03em] break-keep text-balance ${dark ? 'text-white' : 'text-slate-900'}`}>
       {children}
     </h2>
   );
@@ -80,17 +83,17 @@ export function RelatedSpaceSolutions({ path }: { path: string }) {
   const list = SPACE_SOLUTIONS.filter((s) => s.related.includes(path));
   if (!list.length) return null;
   return (
-    <section aria-labelledby="space-related" className={SECTION}>
+    <section aria-labelledby="space-related">
       {/* 분야·장면 페이지의 다른 구역 제목과 같은 크기로 */}
-      <h2 id="space-related" className="text-2xl md:text-3xl font-black tracking-tight text-slate-900 break-keep">
+      <h2 id="space-related" className="text-3xl md:text-5xl font-bold tracking-[-0.03em] text-slate-900 break-keep text-balance">
         {SPACE_LABEL}
       </h2>
-      <ul className="mt-6 border-t border-slate-200">
+      <ul className={`mt-6 ${LIST}`}>
         {list.map((s) => (
-          <li key={s.slug} className="border-b border-slate-200">
+          <li key={s.slug}>
             <Link href={`/solutions/${s.slug}`} className={ROW_LINK}>
               <span className="min-w-0">
-                <span className="font-bold text-slate-900 group-hover:text-gslt-700 transition-colors">{SPACE_NAMES[s.slug].name}</span>
+                <span className="font-semibold text-slate-900 group-hover:text-gslt-700 transition-colors">{SPACE_NAMES[s.slug].name}</span>
                 <span className="mt-0.5 block text-sm text-slate-500 break-keep"><NoBreak>{s.description}</NoBreak></span>
               </span>
               <ArrowRight className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-gslt-700 transition-colors" />
@@ -146,47 +149,51 @@ export default function SpaceSolutionView({ s }: { s: SpaceSolutionPage }) {
       <Header active="" koOnly />
 
       <main style={accent}>
-        {/* 1 — 소개 · 문의, 그리고 이 솔루션이 하는 일을 한 바퀴 도는 장면 */}
-        <section className="relative overflow-hidden bg-[#0a0a0f] text-white">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-40 -top-40 h-[42rem] w-[42rem] rounded-full"
-            style={{ background: 'radial-gradient(closest-side, color-mix(in srgb, var(--glow) 22%, transparent), transparent)' }}
-          />
-          <div className={`${WRAP} relative grid gap-12 pt-28 pb-16 md:pt-32 md:pb-24 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-center lg:gap-14`}>
-            <div>
-              <p className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold">
-                <span className="inline-flex items-center gap-2" style={{ color: 'var(--glow)' }}>
-                  <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ background: 'var(--glow)' }} />
-                  {s.category.name}
-                </span>
-                <Link href="/siot" className="text-white/70 underline underline-offset-4 decoration-white/30 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                  시옷(SIOT) 플랫폼 기반
+        {/* 1 — 소개 · 문의, 그리고 이 솔루션이 하는 일을 한 바퀴 도는 장면. 장면이 어두운 방에서 켜지는 그림이라
+            판은 어둡게 두고, 화면 끝까지 깔지 않고 페이지 폭 안의 rounded-3xl 판으로 세워 둘레로 바탕 빛이 비치게 한다.
+            위 여백은 고정 헤더 높이를 따른다 — lg 아래에서는 헤더가 두 줄(약 105px)이라 더 띄운다. */}
+        <div className={`${WRAP} pt-[7.5rem] lg:pt-24`}>
+          <section className="relative overflow-hidden rounded-3xl bg-[#0a0a0f] text-white shadow-[0_30px_60px_-30px_rgb(15_23_42/0.5)]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-40 -top-40 h-[42rem] w-[42rem] rounded-full"
+              style={{ background: 'radial-gradient(closest-side, color-mix(in srgb, var(--glow) 22%, transparent), transparent)' }}
+            />
+            <div className="relative grid gap-12 px-5 py-10 sm:px-8 md:px-12 md:py-16 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-center lg:gap-12">
+              <div>
+                <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-semibold">
+                  <span className="glass-dark inline-flex items-center gap-2 rounded-full px-3 py-1.5" style={{ color: 'var(--glow)' }}>
+                    <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: 'var(--glow)' }} />
+                    {s.category.name}
+                  </span>
+                  <Link href="/siot" className="px-1 text-white/70 underline underline-offset-4 decoration-white/30 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                    시옷(SIOT) 플랫폼 기반
+                  </Link>
+                  {s.dev ? <span className="rounded-full border border-white/40 px-2.5 py-1 text-xs text-white">개발 중</span> : null}
+                </p>
+                <h1 className="mt-6 text-4xl md:text-6xl font-bold tracking-[-0.035em] break-keep text-balance">
+                  <NoBreak>{s.name}</NoBreak>
+                </h1>
+                <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-white/75 break-keep">
+                  <NoBreak>{s.lead}</NoBreak>
+                </p>
+                <Link
+                  href={inquiryHref(s.slug)}
+                  className={`mt-9 ${PILL} text-slate-950 hover:brightness-110`}
+                  style={{ background: 'var(--glow)' }}
+                >
+                  {s.name} 문의하기
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
-                {s.dev ? <span className="border border-white/50 px-2 py-0.5 text-xs text-white">개발 중</span> : null}
-              </p>
-              <h1 className="mt-6 text-5xl md:text-6xl font-black tracking-tight break-keep text-balance">
-                <NoBreak>{s.name}</NoBreak>
-              </h1>
-              <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-white/75 break-keep">
-                <NoBreak>{s.lead}</NoBreak>
-              </p>
-              <Link
-                href={inquiryHref(s.slug)}
-                className="mt-9 inline-flex items-center gap-2 px-6 py-3.5 text-sm font-black text-slate-950 transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                style={{ background: 'var(--glow)' }}
-              >
-                {s.name} 문의하기
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              </div>
+              <HeroScene s={s} />
             </div>
-            <HeroScene s={s} />
-          </div>
-        </section>
+          </section>
+        </div>
 
         {slides ? (
           <div className={`${WRAP} pt-20 md:pt-28`}>
-            <section aria-labelledby="sp-slides" className={SECTION}>
+            <section aria-labelledby="sp-slides">
               <SectionHead id="sp-slides">주요 기능 · 화면</SectionHead>
               <div className="mt-12 md:mt-16">
                 <Slides slides={slides} />
@@ -197,10 +204,10 @@ export default function SpaceSolutionView({ s }: { s: SpaceSolutionPage }) {
 
         {!slides && s.problems ? (
           <div className={`${WRAP} pt-20 md:pt-28`}>
-            <section aria-labelledby="sp-problems" className={SECTION}>
+            <section aria-labelledby="sp-problems">
               <SectionHead id="sp-problems">현장 과제</SectionHead>
               {s.problems.heading ? (
-                <p className="mt-3 text-lg font-bold text-slate-500 break-keep">
+                <p className="mt-3 text-lg font-semibold text-slate-500 break-keep">
                   <NoBreak>{s.problems.heading}</NoBreak>
                 </p>
               ) : null}
@@ -211,9 +218,9 @@ export default function SpaceSolutionView({ s }: { s: SpaceSolutionPage }) {
 
         {slides ? null : (
           <>
-            {/* 3 — 해결 방식: 옅은 띠 위의 대표 그림 */}
-            <section aria-labelledby="sp-flow" className="mt-20 bg-slate-50 py-20 md:mt-28 md:py-24">
-              <div className={WRAP}>
+            {/* 3 — 해결 방식: 유리 판 위의 대표 그림 */}
+            <section aria-labelledby="sp-flow" className={`${WRAP} mt-20 md:mt-28`}>
+              <div className="glass rounded-3xl px-5 py-10 sm:px-8 md:px-12 md:py-14">
                 <SectionHead id="sp-flow">
                   <NoBreak>{s.flow.heading}</NoBreak>
                 </SectionHead>
@@ -230,7 +237,7 @@ export default function SpaceSolutionView({ s }: { s: SpaceSolutionPage }) {
             </section>
 
             <div className={`${WRAP} py-20 md:py-28`}>
-              <section aria-labelledby="sp-features" className={SECTION}>
+              <section aria-labelledby="sp-features">
                 <SectionHead id="sp-features">주요 기능 · 시나리오</SectionHead>
                 {s.features.map((g, i) => (
                   <VizGroup key={g.heading} g={g} first={i === 0} />
@@ -238,15 +245,15 @@ export default function SpaceSolutionView({ s }: { s: SpaceSolutionPage }) {
               </section>
             </div>
 
-            {/* 5 — 화면 · 구성: 어두운 방에서 켜지는 제품 화면 */}
+            {/* 5 — 화면 · 구성: 어두운 방에서 켜지는 제품 화면. 페이지 폭 안의 rounded-3xl 판이다(첫 화면과 같은 결) */}
             {s.screen && (s.screen.image || s.screen.items.length) ? (
-              <section aria-labelledby="sp-screen" className="overflow-x-clip bg-[#0a0a0f] py-20 text-white md:py-28">
-                <div className={WRAP}>
+              <section aria-labelledby="sp-screen" className={WRAP}>
+                <div className="overflow-hidden rounded-3xl bg-[#0a0a0f] px-5 py-14 text-white sm:px-8 md:px-12 md:py-20">
                   <SectionHead id="sp-screen" dark>
                     화면 · 구성
                   </SectionHead>
                   {s.screen.heading ? (
-                    <p className="mt-3 text-lg font-bold text-white/60 break-keep">
+                    <p className="mt-3 text-lg font-semibold text-white/60 break-keep">
                       <NoBreak>{s.screen.heading}</NoBreak>
                     </p>
                   ) : null}
@@ -266,7 +273,7 @@ export default function SpaceSolutionView({ s }: { s: SpaceSolutionPage }) {
 
         <div className={`${WRAP} space-y-20 pt-20 md:space-y-28 md:pt-28`}>
           {!slides && s.outcomes ? (
-            <section aria-labelledby="sp-outcomes" className={SECTION}>
+            <section aria-labelledby="sp-outcomes">
               <SectionHead id="sp-outcomes">도입 효과 · 구축 사례</SectionHead>
               <VizGroup g={{ ...s.outcomes, viz: s.outcomes.viz ?? 'refs' }} first />
             </section>
@@ -274,14 +281,14 @@ export default function SpaceSolutionView({ s }: { s: SpaceSolutionPage }) {
 
           {/* 7 — 같은 분류의 다른 솔루션과, 같은 주제를 다른 각도로 다룬 분야·시옷 장면 페이지 */}
           {siblings.length + related.length > 0 && (
-            <section aria-labelledby="sp-more" className={SECTION}>
+            <section aria-labelledby="sp-more">
               <SectionHead id="sp-more">함께 보기</SectionHead>
-              <ul className="mt-6 border-t border-slate-200">
+              <ul className={`mt-6 ${LIST}`}>
                 {siblings.map((x) => (
-                  <li key={x.slug} className="border-b border-slate-200">
+                  <li key={x.slug}>
                     <Link href={`/solutions/${x.slug}`} className={ROW_LINK}>
                       <span className="min-w-0">
-                        <span className="font-bold text-slate-900 group-hover:text-gslt-700 transition-colors">
+                        <span className="font-semibold text-slate-900 group-hover:text-gslt-700 transition-colors">
                           {SPACE_NAMES[x.slug].name}
                           <span className="ml-2 text-sm font-medium" style={{ color: s.category.text }}>{s.category.name}</span>
                         </span>
@@ -292,10 +299,10 @@ export default function SpaceSolutionView({ s }: { s: SpaceSolutionPage }) {
                   </li>
                 ))}
                 {related.map((r) => (
-                  <li key={r.href} className="border-b border-slate-200">
+                  <li key={r.href}>
                     <Link href={r.href} className={ROW_LINK}>
                       <span className="min-w-0">
-                        <span className="font-bold text-slate-900 group-hover:text-gslt-700 transition-colors">{r.name}</span>
+                        <span className="font-semibold text-slate-900 group-hover:text-gslt-700 transition-colors">{r.name}</span>
                         <span className="mt-0.5 block text-sm text-slate-500 break-keep"><NoBreak>{r.desc}</NoBreak></span>
                       </span>
                       <ArrowRight className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-gslt-700 transition-colors" />
@@ -306,13 +313,10 @@ export default function SpaceSolutionView({ s }: { s: SpaceSolutionPage }) {
             </section>
           )}
 
-          <div className="bg-slate-900 text-white p-8 md:p-10">
-            <p className="text-xl md:text-2xl font-black break-keep">{t.cta.title}</p>
+          <div className="rounded-3xl bg-slate-900 text-white p-8 md:p-12">
+            <p className="text-2xl md:text-3xl font-bold tracking-[-0.03em] break-keep">{t.cta.title}</p>
             <p className="mt-3 max-w-[62ch] text-sm md:text-base text-white/70 break-keep leading-relaxed">{t.cta.body}</p>
-            <Link
-              href={inquiryHref(s.slug)}
-              className="mt-6 inline-flex items-center gap-2 bg-gslt-500 hover:bg-gslt-400 text-slate-900 px-6 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
+            <Link href={inquiryHref(s.slug)} className={`mt-7 ${PILL} bg-gslt-500 text-slate-900 hover:bg-gslt-400`}>
               {s.name} 문의하기
               <ArrowRight className="w-4 h-4" />
             </Link>

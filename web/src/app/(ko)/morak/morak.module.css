@@ -8,6 +8,20 @@
   color: #0f172a;
 }
 
+/* 글래스 테마의 바탕 빛(body::before)에 이 페이지에서만 모락 민트를 섞는다.
+   main이 쌓임 맥락을 만들지 않으므로 이 fixed 층은 body::before 바로 위·본문 아래에 깔린다 —
+   main에 transform·filter·z-index를 주면 이 층이 본문 위로 올라오거나 화면 고정이 풀린다. */
+.page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(44rem 32rem at 100% 30%, rgb(0 194 194 / 0.12), transparent 70%),
+    radial-gradient(38rem 28rem at 0% 96%, rgb(0 194 194 / 0.08), transparent 70%);
+}
+
 /* 오빗 비주얼 */
 .orbitRing {
   animation: orbitSpin 26s linear infinite;

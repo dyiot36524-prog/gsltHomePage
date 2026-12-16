@@ -26,21 +26,23 @@ import { ArrowRight } from '@/components/Icon';
 
 type State = 'idle' | 'sending' | 'error';
 
-/* 기록 면 규칙: 직각·그림자 없음. 테두리는 헤어라인보다 한 단계 진한 slate-300.
-   포커스 표시는 사이트 공통 방식(outline-2 + offset)을 따르고, 색만 흰 바탕에서
+/* 포커스 표시는 사이트 공통 방식(outline-2 + offset)을 따르고, 색만 흰 바탕에서
    5.30:1인 gslt-700로 둔다. 브라우저 기본 포커스 표시를 지우는 유틸리티는 쓰지 않는다. */
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gslt-700';
 
 /* 입력란 글자는 휴대폰에서 16px(text-base)이다. iPhone Safari는 16px보다 작은 입력란에 포커스가
    가면 화면을 확대하고, 다 쓴 뒤에도 원래 배율로 돌아오지 않는다. viewport에 maximum-scale을 넣어
    막는 방법은 확대 자체를 빼앗아 접근성 위반이라 쓰지 않는다. md 이상은 원래 크기(15px) 그대로다.
-   break-keep은 textarea 안내 문구 때문이다. 없으면 휴대폰 폭에서 '자유롭/게'처럼 어절 중간이 꺾였다. */
+   break-keep은 textarea 안내 문구 때문이다. 없으면 휴대폰 폭에서 '자유롭/게'처럼 어절 중간이 꺾였다.
+   글래스 테마의 입력칸은 테두리 대신 흰 칸 + 가는 안쪽 괘선(ring)이다. 회색으로 채우면 안내 글자(slate-500)가
+   4.3:1로 내려가 4.5:1을 못 넘어서, 칸은 흰색으로 두고 괘선으로만 칸을 드러낸다. 포커스 때는 괘선 자리에
+   gslt-700 테두리(outline, 간격 0)가 칸에 붙어 선다. */
 const FIELD =
-  'w-full border border-slate-300 bg-white px-4 py-3 text-base md:text-[0.9375rem] text-slate-900 break-keep ' +
-  'placeholder-slate-500 transition-colors hover:border-slate-400 ' +
-  `focus-visible:border-gslt-700 ${FOCUS}`;
+  'w-full rounded-xl bg-white px-4 py-3 text-base md:text-[0.9375rem] text-slate-900 break-keep ' +
+  'ring-1 ring-inset ring-slate-900/10 placeholder-slate-500 transition-[box-shadow] duration-200 hover:ring-slate-900/20 ' +
+  'focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-gslt-700';
 
-const LABEL = 'block text-[11px] font-bold tracking-[0.14em] text-slate-600 mb-2';
+const LABEL = 'block text-sm font-medium text-slate-700 mb-2';
 
 /* 이메일 주소는 @ 뒤에서만 줄을 바꾼다(<wbr/>). break-all은 주소를 아무 글자에서나 잘랐다.
    보이는 글자만 나누고 mailto 주소는 그대로 둔다. */
@@ -111,7 +113,7 @@ function DemoNotice({
 
   if (!slug) return null;
   return (
-    <p role="status" className="mb-6 border-l-4 border-gslt-600 bg-slate-50 px-4 py-3 text-sm text-slate-700 break-keep leading-relaxed">
+    <p role="status" className="mb-6 rounded-2xl bg-gslt-50 px-4 py-3 text-sm text-slate-700 break-keep leading-relaxed">
       <strong className="text-slate-900">{t.title}</strong>
       {fmt(t.notice, { scene: sceneNames[slug] })}
     </p>
@@ -149,7 +151,8 @@ export default function ContactForm({
    * 봇은 폼을 읽자마자 제출한다. 사람은 최소 몇 초는 타이핑한다. 서버가 이 간격을 보고
    * 판단한다. useState가 아니라 ref인 이유는 값이 바뀌어도 다시 그릴 필요가 없기 때문이다.
    */
-  const startedAt = useRef(Date.now());
+  // 첫 렌더에서 한 번만 잰다(지연 초기값) — 다시 그려도 시각은 바뀌지 않는다.
+  const [startedAt] = useState(() => Date.now());
   const router = useRouter();
   const messageRef = useRef<HTMLTextAreaElement>(null);
 
@@ -175,7 +178,7 @@ export default function ContactForm({
           phone: value('phone'),
           message: value('message'),
           website: value('website'),
-          startedAt: startedAt.current,
+          startedAt,
           source: readFirstTouch(),
         }),
       });
@@ -301,16 +304,15 @@ export default function ContactForm({
       </div>
 
       {/* 살아 있는 영역은 항상 DOM에 있어야 상태 변화가 낭독된다.
-          상태 막대는 정보를 나르므로 3:1을 넘겨야 한다 — 필터 밑줄(gslt-500)과 달리
-          gslt-700(slate-50 위 5.06:1)을 쓴다. */}
+          상태·오류는 판 안의 옅은 면(slate-900 4%)에 먹색 굵은 글자로 둔다 — 그 면 위에서도 15:1을 넘는다. */}
       <div role="status" aria-live="polite" className="empty:hidden mt-8">
         {sending ? (
-          <p className="border-l-2 border-slate-900 bg-slate-50 px-5 py-4 text-sm font-bold text-slate-900">
+          <p className="rounded-2xl bg-slate-900/[0.04] px-5 py-4 text-sm font-bold text-slate-900">
             {t.sending}
           </p>
         ) : null}
         {state === 'error' ? (
-          <div className="border-l-2 border-slate-900 bg-slate-50 px-5 py-4">
+          <div className="rounded-2xl bg-slate-900/[0.04] px-5 py-4">
             <p className="text-sm font-bold text-slate-900 break-keep">{error}</p>
             {/* 숨기지 않고 아예 렌더하지 않는다. display:none으로 남기면 화면에서만 사라지고
                 aria-live가 읽어 가는 문자열에는 그대로 남는다. */}
@@ -335,7 +337,7 @@ export default function ContactForm({
         type="submit"
         disabled={sending}
         aria-busy={sending}
-        className={`group mt-8 inline-flex w-full items-center justify-center gap-2 bg-gslt-500 px-6 py-4 text-base font-bold text-slate-900 transition-colors hover:bg-gslt-400 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-700 disabled:hover:bg-slate-200 ${FOCUS}`}
+        className={`group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gslt-500 px-6 py-4 text-base font-semibold text-slate-900 transition-[background-color,scale] duration-200 ease-out hover:bg-gslt-400 active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-700 disabled:hover:bg-slate-200 disabled:active:scale-100 ${FOCUS}`}
       >
         {sending ? t.sending : t.submit}
         {sending ? null : (

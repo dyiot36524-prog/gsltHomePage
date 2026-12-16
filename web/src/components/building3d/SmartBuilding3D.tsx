@@ -13,7 +13,8 @@ import s from './building3d.module.css';
  * 패널 상태는 여기서 들고, 3D 장면에는 update()·play()·pause()로 내려보낸다. 재생 상태는 onStory로 올라온다.
  */
 const SOLS = new Set(FL.flatMap((f) => f.s)).size;
-const TONE = { ok: '#16a34a', warn: '#d97706', alert: '#dc2626', info: '#2563eb' } as const;
+// 알림 카드의 제목 글자·단추 바탕으로 쓰여 흰색과 4.5:1 이상인 값(green-700 · amber-700 · red-600 · blue-600).
+const TONE = { ok: '#15803d', warn: '#b45309', alert: '#dc2626', info: '#2563eb' } as const;
 const DOWN = FL.map((fl, i) => ({ fl, i })).reverse();
 
 export default function SmartBuilding3D() {
@@ -108,13 +109,23 @@ export default function SmartBuilding3D() {
       <aside className={s.side}>
         {f ? (
           <div className={s.head}>
-            <button type="button" className={s.back} onClick={() => go(-1)}>
-              ← 전체 층
-            </button>
+            <div className={s.nav}>
+              <button type="button" className={s.back} onClick={() => go(-1)}>
+                <Ico d="back" />
+                전체 층
+              </button>
+              <button type="button" aria-label="위층" disabled={sel >= FL.length - 1} onClick={() => go(sel + 1)}>
+                <Ico d="up" />
+              </button>
+              <button type="button" aria-label="아래층" disabled={sel <= 0} onClick={() => go(sel - 1)}>
+                <Ico d="down" />
+              </button>
+            </div>
             <h1>
-              {f.lv} {f.nm}
+              <span>{f.lv}</span>
+              {f.nm}
             </h1>
-            <p className={s.chips}>
+            <p className={s.sub}>
               {f.s.map((k) => (
                 <span key={k} style={{ '--c': SOL[k].c } as React.CSSProperties}>
                   <i />
@@ -127,7 +138,6 @@ export default function SmartBuilding3D() {
           </div>
         ) : (
           <div className={s.head}>
-            <p className={s.eyebrow}>구축 예시 · 스마트빌딩</p>
             <h1>솔루션 {SOLS}가지가 층마다 돌아가는 스마트빌딩</h1>
             <p className={s.lead}>
               층을 누르면 그 층 사람들이 솔루션을 쓰는 시나리오가 재생됩니다. 장비를 고르면 카탈로그 실제 크기 모형 앞으로 다가갑니다. 드래그로 돌리고 ⌘/Ctrl+스크롤(모바일은 핀치)로 확대합니다.
@@ -138,22 +148,6 @@ export default function SmartBuilding3D() {
         <div className={s.scroll}>
           {f ? (
             <>
-              <div className={s.lvs} role="group" aria-label="층 바로가기">
-                {DOWN.map(({ fl, i }) => (
-                  <button
-                    key={fl.lv}
-                    type="button"
-                    className={i === sel ? s.on : undefined}
-                    aria-pressed={i === sel}
-                    aria-label={`${fl.lv} ${fl.nm}`}
-                    style={{ '--c': SOL[fl.s[0]].c } as React.CSSProperties}
-                    onClick={() => go(i)}
-                  >
-                    {fl.lv}
-                  </button>
-                ))}
-              </div>
-
               {story && S ? (
                 <>
                   {f.sc.length > 1 ? (
@@ -176,7 +170,7 @@ export default function SmartBuilding3D() {
                           aria-current={k === story.step ? 'step' : undefined}
                           onClick={() => playAt(story.sc, k)}
                         >
-                          <span className={s.no}>{k + 1}</span>
+                          <span className={s.no}>{k < story.step ? <Ico d="check" /> : k + 1}</span>
                           <span>
                             {x.t}
                             {k === story.step && x.d ? <small>{x.d}</small> : null}
@@ -194,9 +188,11 @@ export default function SmartBuilding3D() {
                   </ol>
                   <div className={s.ctl}>
                     <button type="button" onClick={() => api.current?.pause(story.playing)}>
+                      <Ico d={story.playing ? 'pause' : 'play'} fill />
                       {story.playing ? '일시정지' : '재생'}
                     </button>
                     <button type="button" onClick={() => playAt(story.sc, 0)}>
+                      <Ico d="restart" />
                       처음부터
                     </button>
                   </div>
@@ -206,21 +202,22 @@ export default function SmartBuilding3D() {
               <div ref={slot} className={s.scr} />
 
               <details className={s.devs} open={hot !== null ? true : undefined}>
-                <summary>설치 장비 {f.d.length}대 · 시옷 게이트웨이로 묶어 관제</summary>
+                <summary>
+                  설치 장비<span>{f.d.length}대</span>
+                  <Ico d="next" />
+                </summary>
                 <ul>
                   {f.d.map((d, j) => (
                     <li key={j}>
                       <button type="button" className={hot === j ? s.hot : undefined} onClick={() => setHot(hot === j ? null : j)}>
-                        <i style={{ '--c': SOL[d.s].c } as React.CSSProperties} />
-                        <span>
-                          {d.n}
-                          <small>{specLine(d)}</small>
-                        </span>
+                        {d.n}
+                        <small>{specLine(d)}</small>
                       </button>
                     </li>
                   ))}
                 </ul>
               </details>
+              <p className={s.note}>모든 장비를 시옷 게이트웨이로 묶어 관제합니다.</p>
             </>
           ) : (
             <>
@@ -231,13 +228,10 @@ export default function SmartBuilding3D() {
                     <span className={s.lv}>{fl.lv}</span>
                     <span className={s.nm}>
                       {fl.nm}
-                      <small>{fl.s.map((k) => SOL[k].n).join(' · ')}</small>
+                      {/* 층 이름과 솔루션 이름이 같으면 둘째 줄은 생략 */}
+                      {fl.s.map((k) => SOL[k].n).join(' · ') !== fl.nm ? <small>{fl.s.map((k) => SOL[k].n).join(' · ')}</small> : null}
                     </span>
-                    <span className={s.dots}>
-                      {fl.s.map((k) => (
-                        <i key={k} style={{ '--c': SOL[k].c } as React.CSSProperties} />
-                      ))}
-                    </span>
+                    <Ico d="next" />
                   </button>
                 ))}
               </div>
@@ -278,6 +272,25 @@ function UiCard({ ui }: { ui: Ui }) {
       {ui.lines?.map((l, i) => <span key={i}>{l}</span>)}
       {ui.btn ? <em>{ui.btn}</em> : null}
     </div>
+  );
+}
+
+/** SF Symbols처럼 둥근 선 아이콘(16px 격자). fill은 재생·일시정지처럼 속이 찬 기호. */
+const PATH = {
+  back: 'M10 3 5 8l5 5',
+  next: 'M6 3l5 5-5 5',
+  up: 'M3 10l5-5 5 5',
+  down: 'M3 6l5 5 5-5',
+  check: 'M3.5 8.5l3 3 6-7',
+  play: 'M5 3.5v9l7-4.5z',
+  pause: 'M4.5 3.5h2v9h-2zM9.5 3.5h2v9h-2z',
+  restart: 'M3.5 8a4.5 4.5 0 1 0 1.3-3.2M3.3 2.6v2.6h2.6',
+} as const;
+function Ico({ d, fill }: { d: keyof typeof PATH; fill?: boolean }) {
+  return (
+    <svg viewBox="0 0 16 16" fill={fill ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={PATH[d]} />
+    </svg>
   );
 }
 

@@ -58,7 +58,7 @@ export default async function NewsPage() {
   const basePath = localePath(locale, '/news');
 
   const pressNote = (
-    <p className="mt-14 flex items-center gap-2 text-sm text-slate-500 break-keep">
+    <p className="mt-14 flex items-center gap-2 text-sm text-slate-600 break-keep">
       <ArrowUpRight className="w-4 h-4 shrink-0 text-gslt-600" />
       <span className="min-w-0">{t.news.pressNote}</span>
     </p>
@@ -120,7 +120,8 @@ export default async function NewsPage() {
                   action={
                     <Link
                       href={basePath}
-                      className="inline-flex items-center px-6 py-3 border border-slate-300 text-sm font-bold text-slate-700 hover:border-gslt-500 hover:text-gslt-700 transition-colors"
+                      // 빈 목록 안내가 이미 유리 판이라 그 안의 보조 단추는 유리를 겹치지 않고 옅은 면으로 둔다.
+                      className="inline-flex items-center rounded-full bg-slate-900/[0.05] px-6 py-3 text-sm font-semibold text-slate-900 transition-[background-color,transform] duration-200 ease-out hover:bg-slate-900/[0.08] active:scale-[0.97]"
                     >
                       {t.news.showAll}
                     </Link>

@@ -24,6 +24,10 @@ import { SPACE_CATEGORIES, SPACE_LABEL, SPACE_NAMES } from '@/lib/space-names';
  *
  * 한국어 화면에는 판이 넓어지고 아래 줄에 공간별 IoT 솔루션 18종이 분류 네 칸으로 선다(한국어판만 있는 페이지라서).
  * 판이 노트북 화면 높이를 넘을 수 있어 판 안에서 스크롤한다 — 고정 헤더에 매달려 있어 페이지를 내려도 따라 내려오지 않는다.
+ *
+ * 판은 glass-strong 유리 한 장(DESIGN.md '빛이 드는 유리')이다. 판 안에 판을 겹치지 않으므로 안쪽 구획은
+ * 가는 테두리 선(ring)으로만 나누고, 고를 수 있는 줄·카드는 커서가 오면 흰 면이 떠오른다 — 84% 흰 판 위라
+ * 반투명 흰색(bg-white/70)으로는 거의 보이지 않아, 꽉 찬 흰색에 가는 그림자를 함께 준다.
  */
 
 /** 분류 → 그 분류의 솔루션(space-names.ts 차례) */
@@ -121,7 +125,7 @@ export default function SolutionsMenu({ overlay = false, locale, solutions, t, s
         }`}
       >
         <div
-          className={`${ko ? 'w-[min(62rem,calc(100vw-2rem))]' : 'w-[min(46rem,calc(100vw-2rem))]'} max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200/70 bg-white p-3 shadow-xl`}
+          className={`${ko ? 'w-[min(62rem,calc(100vw-2rem))]' : 'w-[min(46rem,calc(100vw-2rem))]'} max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain glass-strong rounded-3xl p-3`}
         >
           {/* 대표 솔루션 = 시옷 홈페이지(siot-home.gslt.kr)로 넘어가는 문. 로고를 크게 세우고, 넘어가서 보게 될
               대시보드 화면을 오른쪽에 걸어 '다른 사이트로 간다'를 그림으로 먼저 말한다. 주황은 GSLT의 siot-500이
@@ -131,7 +135,7 @@ export default function SolutionsMenu({ overlay = false, locale, solutions, t, s
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => close()}
-            className={`group relative block min-h-[16.5rem] overflow-hidden rounded-xl bg-[#0a0a0f] p-7 transition-colors duration-300 hover:bg-[#101017] ${cardFocus}`}
+            className={`group relative block min-h-[16.5rem] overflow-hidden rounded-2xl bg-[#0a0a0f] p-7 transition-colors duration-300 hover:bg-[#101017] ${cardFocus}`}
           >
             {/* 왼쪽 끝은 마스크로 카드 바탕에 녹인다. 오른쪽·아래는 카드 밖으로 잘려 나가 화면이 더 크다는 느낌을 준다. */}
             <span
@@ -191,14 +195,14 @@ export default function SolutionsMenu({ overlay = false, locale, solutions, t, s
           </a>
 
           {/* 시옷 활용 장면. 대표 카드 자체가 링크라 그 안에 링크를 넣을 수 없어 바로 아래 한 줄로 둔다. */}
-          <div className="mt-2 flex flex-wrap items-center gap-1.5 px-1">
-            <span className="mr-1 text-xs font-bold text-slate-500">{t.scenes}</span>
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5 px-1">
+            <span className="mr-1 text-xs font-semibold text-slate-500">{t.scenes}</span>
             {Object.entries(sceneNames).map(([slug, name]) => (
               <Link
                 key={slug}
                 href={localePath(locale, `/siot/${slug}`)}
                 onClick={() => close()}
-                className={`rounded-full border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-siot-500/60 hover:text-siot-700 ${cardFocus}`}
+                className={`rounded-full bg-slate-900/[0.05] px-3 py-1.5 text-xs font-semibold text-slate-700 transition-[background-color,box-shadow,color] duration-200 hover:bg-white hover:shadow-[0_1px_3px_rgb(15_23_42/0.1)] hover:text-siot-700 ${cardFocus}`}
               >
                 {name}
               </Link>
@@ -208,15 +212,15 @@ export default function SolutionsMenu({ overlay = false, locale, solutions, t, s
           {/* 헤더 가운데 묶음의 whitespace-nowrap이 판까지 내려와, 좁은 칸의 글이 판 밖으로 밀려났다. 이 줄부터는 줄을 바꾼다. */}
           <div className={`mt-3 grid gap-3 whitespace-normal ${ko ? 'grid-cols-[minmax(0,1fr)_15rem]' : ''}`}>
             {ko ? (
-              <div className="rounded-xl border border-slate-200/70 p-5">
+              <div className="rounded-2xl p-5 ring-1 ring-inset ring-slate-900/[0.07]">
                 <div className="flex items-baseline justify-between gap-4">
-                  <p className="font-bold text-slate-900">
+                  <p className="font-semibold text-slate-900">
                     {SPACE_LABEL} <span className="text-xs font-medium text-slate-500">{Object.keys(SPACE_NAMES).length}종</span>
                   </p>
                   <Link
                     href="/solutions"
                     onClick={() => close()}
-                    className={`group inline-flex items-center gap-1 text-xs font-bold text-slate-600 transition-colors hover:text-gslt-700 ${cardFocus}`}
+                    className={`group inline-flex items-center gap-1 text-xs font-semibold text-slate-600 transition-colors hover:text-gslt-700 ${cardFocus}`}
                   >
                     전체 보기
                     <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -225,7 +229,7 @@ export default function SolutionsMenu({ overlay = false, locale, solutions, t, s
                 <div className="mt-4 grid grid-cols-4 gap-x-4">
                   {SPACE_GROUPS.map((c) => (
                     <div key={c.key}>
-                      <p className="flex items-center gap-1.5 text-[11px] font-bold break-keep" style={{ color: c.text }}>
+                      <p className="flex items-center gap-1.5 text-[11px] font-semibold break-keep" style={{ color: c.text }}>
                         <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: c.dot }} />
                         {c.name}
                       </p>
@@ -235,7 +239,7 @@ export default function SolutionsMenu({ overlay = false, locale, solutions, t, s
                             <Link
                               href={`/solutions/${slug}`}
                               onClick={() => close()}
-                              className={`-mx-2 block rounded-md px-2 py-1.5 text-[13px] font-bold leading-snug text-slate-700 break-keep transition-colors hover:bg-slate-50 hover:text-slate-950 ${cardFocus}`}
+                              className={`-mx-2 block rounded-lg px-2 py-1.5 text-[13px] font-semibold leading-snug text-slate-700 break-keep transition-[background-color,box-shadow,color] duration-200 hover:bg-white hover:shadow-[0_1px_3px_rgb(15_23_42/0.1)] hover:text-slate-950 ${cardFocus}`}
                             >
                               {v.name}
                               {v.dev ? <span className="ml-1 text-[10px] font-medium text-slate-500">개발 중</span> : null}
@@ -254,18 +258,18 @@ export default function SolutionsMenu({ overlay = false, locale, solutions, t, s
                 key={s.href}
                 href={localePath(locale, s.href)}
                 onClick={() => close()}
-                className={`group block rounded-xl border border-slate-200/70 p-5 transition-colors hover:border-slate-300 hover:bg-slate-50 ${cardFocus}`}
+                className={`group block rounded-2xl p-5 ring-1 ring-inset ring-slate-900/[0.07] transition-[background-color,box-shadow,color] duration-200 hover:bg-white hover:shadow-[0_1px_3px_rgb(15_23_42/0.1)] ${cardFocus}`}
               >
                 <span className="mb-1.5 flex items-center gap-2.5">
                   <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: s.dot }} />
-                  <span className="font-bold text-slate-900">
+                  <span className="font-semibold text-slate-900">
                     {s.name}
                     {/* 외국어에서는 이름이 곧 영문 이름이라 한 번만 쓴다. */}
                     {locale === 'ko' ? <span className="text-xs font-medium text-slate-500"> {s.en}</span> : null}
                   </span>
                   <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-slate-400 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>
-                <span className="block text-[13px] font-bold text-slate-700 break-keep">{s.desc}</span>
+                <span className="block text-[13px] font-semibold text-slate-700 break-keep">{s.desc}</span>
                 <span className="mt-1 block text-xs text-slate-500 break-keep leading-relaxed">{s.lead}</span>
               </Link>
             ))}

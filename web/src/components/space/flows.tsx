@@ -29,13 +29,13 @@ export function RailList({ items }: { items: readonly SpaceItem[] }) {
           <span className={css.railDot} aria-hidden="true" />
           {x.meta ? (
             <p
-              className={big ? 'text-4xl md:text-5xl font-black tabular-nums tracking-tight' : 'text-sm font-bold break-keep'}
+              className={big ? 'text-4xl md:text-5xl font-bold tabular-nums tracking-[-0.035em]' : 'text-sm font-semibold break-keep'}
               style={{ color: 'var(--ink)' }}
             >
               {x.meta}
             </p>
           ) : null}
-          <p className="mt-2 text-xl font-black text-slate-900 break-keep">
+          <p className="mt-2 text-xl font-semibold text-slate-900 break-keep">
             <NoBreak>{x.title}</NoBreak>
           </p>
           {x.body ? (
@@ -68,27 +68,28 @@ export function Cycle({ s }: { s: SpaceSolutionPage }) {
         {items.map((x, i) => (
           <span
             key={`${x.fig}-${i}`}
-            className={`${css.node} absolute grid h-[4.25rem] w-[4.25rem] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 text-center text-[12px] font-black leading-tight sm:h-20 sm:w-20 sm:text-sm break-keep`}
+            className={`${css.node} absolute grid h-[4.25rem] w-[4.25rem] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 text-center text-[12px] font-bold leading-tight sm:h-20 sm:w-20 sm:text-sm break-keep`}
             style={v({ ...at(i), '--i': i })}
           >
             {x.title}
           </span>
         ))}
         <span className="absolute inset-0 grid place-content-center gap-2 text-center">
-          <span className="text-base font-black text-slate-900 sm:text-lg">시옷 인텔리전스</span>
+          <span className="text-base font-bold text-slate-900 sm:text-lg">시옷 인텔리전스</span>
           {s.dev ? (
-            <span className="mx-auto border border-slate-900 px-2 py-0.5 text-xs font-bold text-slate-900">개발 중</span>
+            <span className="mx-auto rounded-full bg-slate-900/[0.07] px-2.5 py-0.5 text-xs font-semibold text-slate-700">개발 중</span>
           ) : null}
         </span>
       </div>
-      <ol className="border-t border-slate-200">
+      {/* 해결 방식 유리 판 안에 서므로 판을 또 겹치지 않고 가는 괘선으로만 나눈다 */}
+      <ol className="divide-y divide-slate-900/[0.07]">
         {items.map((x, i) => (
-          <li key={`${x.fig}-${i}`} className={`${css.cycleItem} border-b border-slate-200 px-4 py-4`} style={v({ '--i': i })}>
+          <li key={`${x.fig}-${i}`} className={`${css.cycleItem} rounded-xl px-4 py-4`} style={v({ '--i': i })}>
             <p className="flex items-baseline gap-3">
-              <span className="w-5 shrink-0 text-sm font-black tabular-nums text-slate-400">{i + 1}</span>
-              <span className="text-lg font-black text-slate-900 break-keep">{x.title}</span>
+              <span className="w-5 shrink-0 text-sm font-semibold tabular-nums text-slate-600">{i + 1}</span>
+              <span className="text-lg font-semibold text-slate-900 break-keep">{x.title}</span>
               {x.meta ? (
-                <span className="border px-1.5 py-0.5 text-xs font-bold" style={{ color: 'var(--ink)', borderColor: 'var(--dot)' }}>
+                <span className="rounded-full border px-2 py-0.5 text-xs font-semibold" style={{ color: 'var(--ink)', borderColor: 'var(--dot)' }}>
                   {x.meta}
                 </span>
               ) : null}
@@ -121,7 +122,7 @@ export function Hub({ s }: { s: SpaceSolutionPage }) {
           <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl" style={{ background: 'var(--glow)', color: '#0f172a' }}>
             <Glyph name="home" className="h-6 w-6" />
           </span>
-          <p className="mt-4 text-lg font-black leading-snug break-keep">
+          <p className="mt-4 text-lg font-bold leading-snug break-keep">
             <NoBreak>{s.flow.hub ?? ''}</NoBreak>
           </p>
         </div>
@@ -130,16 +131,16 @@ export function Hub({ s }: { s: SpaceSolutionPage }) {
         {items.map((x, i) => (
           <li
             key={`${x.fig}-${i}`}
-            className={`${css.spoke} ${i % 2 ? css.spokeR : css.spokeL} ${HUB_PLACE[i]} border border-slate-200 bg-white p-5`}
+            className={`${css.spoke} ${i % 2 ? css.spokeR : css.spokeL} ${HUB_PLACE[i]} rounded-2xl bg-white/60 p-5`}
             style={v({ '--i': i })}
           >
             <p className="flex items-center gap-3">
               {x.icon ? (
-                <span className="grid h-10 w-10 shrink-0 place-items-center" style={{ background: 'color-mix(in srgb, var(--dot) 12%, #fff)', color: 'var(--ink)' }}>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style={{ background: 'color-mix(in srgb, var(--dot) 12%, #fff)', color: 'var(--ink)' }}>
                   <Glyph name={x.icon} className="h-5 w-5" />
                 </span>
               ) : null}
-              <span className="text-lg font-black text-slate-900 break-keep">{x.title}</span>
+              <span className="text-lg font-semibold text-slate-900 break-keep">{x.title}</span>
             </p>
             {x.body ? (
               <p className="mt-3 text-[15px] text-slate-600 leading-relaxed break-keep">

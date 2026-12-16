@@ -91,7 +91,7 @@ export default async function DownloadsPage() {
             action={
               <Link
                 href={localePath(locale, '/contact')}
-                className="inline-flex items-center bg-gslt-500 hover:bg-gslt-400 text-slate-900 px-6 py-3 text-sm font-bold transition-colors"
+                className="inline-flex items-center rounded-full bg-gslt-500 hover:bg-gslt-400 text-slate-900 px-6 py-3 text-sm font-semibold transition-[background-color,transform] duration-200 ease-out active:scale-[0.97]"
               >
                 {t.downloads.empty.action}
               </Link>
