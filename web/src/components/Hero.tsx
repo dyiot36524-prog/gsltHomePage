@@ -393,7 +393,7 @@ export default function Hero({
   }, []);
 
   return (
-    <section id="hero" className="relative bg-[#05070c]">
+    <section id="hero" className="relative">
       <noscript>
         <style>{`
           #hero-track { height: auto; }
@@ -408,7 +408,7 @@ export default function Hero({
         `}</style>
       </noscript>
 
-      <div id="hero-track" ref={trackRef} className="relative">
+      <div id="hero-track" ref={trackRef} className="relative bg-[#05070c]">
         <div className="hero-stage" ref={stageRef}>
           {/*
             poster는 반드시 영상의 '첫 프레임'이어야 한다. 마지막 프레임을 쓰면 로드 직후
@@ -550,6 +550,8 @@ export default function Hero({
           </div>
         </div>
       </div>
+      {/* 무대가 걷히면 어두운 바닥이 본문 바탕으로 서서히 옅어진다 — 칼로 자른 경계 대신(globals.css). */}
+      <div className="hero-fadeout" aria-hidden="true" />
     </section>
   );
 }

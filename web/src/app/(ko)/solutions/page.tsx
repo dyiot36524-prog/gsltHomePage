@@ -10,12 +10,12 @@ import { pageSeo } from '@/lib/seo';
 import { jsonLd, breadcrumbSchema } from '@/lib/schema';
 import { NoBreak } from '@/lib/nobreak';
 import { SPACE_SOLUTIONS } from '@/lib/space-solutions';
-import { SPACE_SLIDES } from '@/lib/space-solutions/slides';
 import { SPACE_CATEGORIES, SPACE_LABEL, SPACE_NAMES } from '@/lib/space-names';
 
 /**
  * 공간별 IoT 솔루션 모아 보기(/solutions) — 한국어 전용. 헤더 솔루션 판의 '전체 보기'와 휴대폰 메뉴 줄이 여기로 온다.
- * 분류 넷으로 묶고, 카드마다 그 솔루션의 첫 장표를 미리 보기로 건다. 장표가 아직 없는 솔루션은 분류색 판으로 둔다.
+ * 분류 넷으로 묶고, 카드마다 그 솔루션 상세 페이지 첫 화면의 장면 그림을 미리 보기로 건다(scripts/solution-thumbs.mjs로 만든다).
+ * 장면마다 비율이 달라(1.25~2.3) 자르지 않고 장면 바탕색 칸에 통째로 담는다.
  * 글래스 테마(DESIGN.md '빛이 드는 유리')를 따른다 — 구역은 투명하게 두어 바탕 빛이 비치고, 카드는 유리 판이며
  * 썸네일은 판 위쪽 모서리에 맞춰 잘린다. 떠오르는 그림자는 유리 판이 아니라 감싸는 li가 진다(유리 클래스에 shadow를 덧대지 않는다).
  */
@@ -54,7 +54,7 @@ export default function SpaceSolutionsPage() {
               <section
                 key={c.key}
                 aria-labelledby={`sp-${c.key}`}
-                style={{ '--dot': c.dot, '--glow': c.glow } as CSSProperties}
+                style={{ '--dot': c.dot } as CSSProperties}
               >
                 <h2 id={`sp-${c.key}`} className="flex items-center gap-3 text-2xl md:text-4xl font-bold tracking-[-0.03em] text-slate-900 break-keep">
                   <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full" style={{ background: 'var(--dot)' }} />
@@ -64,7 +64,6 @@ export default function SpaceSolutionsPage() {
                 <ul className="mt-6 md:mt-8 grid gap-5 md:gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {list.map((s) => {
                     const meta = SPACE_NAMES[s.slug];
-                    const thumb = SPACE_SLIDES[s.slug]?.[0];
                     return (
                       <li
                         key={s.slug}
@@ -74,22 +73,14 @@ export default function SpaceSolutionsPage() {
                           href={`/solutions/${s.slug}`}
                           className="glass block h-full overflow-hidden rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gslt-700"
                         >
-                          <span className="relative block aspect-[2/1] overflow-hidden border-b border-slate-900/[0.06] bg-[#0a0a0f]">
-                            {thumb ? (
-                              <Image
-                                src={thumb.src}
-                                alt=""
-                                fill
-                                sizes="(min-width: 1024px) 352px, (min-width: 640px) 50vw, 100vw"
-                                className="bg-white object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
-                              />
-                            ) : (
-                              <span
-                                aria-hidden="true"
-                                className="absolute inset-0"
-                                style={{ background: 'radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--glow) 35%, transparent), transparent 60%)' }}
-                              />
-                            )}
+                          <span className="relative block aspect-[16/10] overflow-hidden bg-[#0c0e15]">
+                            <Image
+                              src={`/img/solutions/thumbs/${s.slug}.webp`}
+                              alt=""
+                              fill
+                              sizes="(min-width: 1024px) 352px, (min-width: 640px) 50vw, 100vw"
+                              className="object-contain transition-[scale] duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+                            />
                           </span>
                           <span className="flex items-center gap-2 px-5 pt-5 md:px-6">
                             <span className="text-lg font-semibold tracking-[-0.01em] text-slate-900 break-keep transition-colors duration-300 group-hover:text-gslt-700">{meta.name}</span>

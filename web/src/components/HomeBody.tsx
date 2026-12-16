@@ -35,7 +35,7 @@ export default function HomeBody({ locale }: { locale: Locale }) {
   const solutions = solutionsFor(locale);
   const newWindow = common[locale].header.newWindow;
   return (
-    <section className="text-slate-900 px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+    <section className="text-slate-900 px-4 sm:px-6 lg:px-8 pt-4 pb-20 md:pt-6 md:pb-28">
       <div className="max-w-6xl mx-auto">
         {/* 넓은 자간·대문자 흉내의 라벨 모양은 걷고(DESIGN.md) 글만 남긴다 — 이 판이 무엇인지 말하는 문구다. */}
         <p className="text-sm font-semibold text-gslt-700 mb-4">{t.eyebrow}</p>

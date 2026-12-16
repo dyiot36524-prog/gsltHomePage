@@ -225,6 +225,18 @@ body::before {
   will-change: opacity;
 }
 
+/* 히어로가 끝나는 경계. 무대가 걷힐 때 바닥은 암막(hero-veil·hero-dim)으로 거의 #05070c다.
+   그 색에서 시작해 본문 바탕으로 서서히 옅어진다. 끝은 투명이라 body의 빛 웅덩이가 그대로 이어진다.
+   알파를 고르게 내리면 가운데에 회색 띠가 뭉쳐 보여, 처음과 끝을 완만하게 굽힌다(ease-in-out). */
+.hero-fadeout {
+  height: clamp(8rem, 24vh, 15rem);
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+      rgb(5 7 12) 0%, rgb(5 7 12 / .95) 10%, rgb(5 7 12 / .84) 22%, rgb(5 7 12 / .66) 35%,
+      rgb(5 7 12 / .46) 48%, rgb(5 7 12 / .28) 61%, rgb(5 7 12 / .14) 74%, rgb(5 7 12 / .05) 87%,
+      rgb(5 7 12 / 0) 100%);
+}
+
 /* ── 입력창 테두리의 빛 물결 ──
    테두리를 직접 칠하지 않는다. 캡슐보다 한 겹 큰 판에 GSLT 청록·파랑 원뿔 그라디언트를
    깔고, 가운데를 마스크로 도려내 테두리 두께만 남긴다. 그 판이 천천히 돌면 빛이
