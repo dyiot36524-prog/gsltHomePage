@@ -199,7 +199,8 @@ export default function SmartBuilding3D() {
                 </>
               ) : null}
 
-              <div ref={slot} className={s.scr} />
+              {/* key: 층 목록으로 돌아갈 때 React가 이 div를 목록 div로 재사용하면 붙여 둔 캔버스가 목록에 남는다 */}
+              <div key="scr" ref={slot} className={s.scr} />
 
               <details className={s.devs} open={hot !== null ? true : undefined}>
                 <summary>
