@@ -244,7 +244,7 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     c.prop('car', 0, (v) => {
       vis.visible = v > 0.02;
       const [cv, u] = v <= 1 ? [a, v] : [b, v - 1];
-      cv.getPointAt(Math.min(1, u), vis.position);
+      cv.getPointAt(Math.min(1, Math.max(0, u)), vis.position);
       cv.getTangentAt(Math.min(1, Math.max(0.001, u)), tan);
       vis.rotation.y = Math.atan2(tan.x, tan.z);
     }, 0.28);

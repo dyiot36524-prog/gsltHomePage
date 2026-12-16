@@ -646,10 +646,27 @@ export function createBuildingScene(o: SceneOpts): BuildingScene {
     el.style.opacity = show && p.z < 1 ? '1' : '0';
   };
 
+  let failed = false;
   function frame(now: number) {
     raf = 0;
     if (!visible) return;
-    const dt = Math.min((now - last) / 1000, 0.05);
+    try {
+      step(now);
+    } catch (e) {
+      // 한 프레임의 오류로 장면 전체(와 로딩 화면)가 멈추지 않게 — 처음 한 번만 남긴다.
+      if (!failed) console.error(e);
+      failed = true;
+    }
+    if (!ready) {
+      ready = true;
+      o.onReady();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function step(now: number) {
+    // rAF 시각이 직전에 잰 performance.now()보다 앞설 수 있다(첫 프레임) — 음수면 문·차량이 거꾸로 움직여 경로 밖으로 나간다.
+    const dt = Math.max(0, Math.min((now - last) / 1000, 0.05));
     last = now;
     t += dt;
     const k = reduce ? 1 : 1 - Math.pow(0.002, dt);
@@ -773,11 +790,6 @@ export function createBuildingScene(o: SceneOpts): BuildingScene {
       if (b.p) place(b.el, crowd.head(b.p, v), 'calc(-100% - 10px)', b.p.vis && !hotDev);
       else place(b.el, b.o!.mk.getWorldPosition(v), 'calc(-100% - 16px)', !hotDev);
     }
-    if (!ready) {
-      ready = true;
-      o.onReady();
-    }
-    raf = requestAnimationFrame(frame);
   }
 
   // 셰이더를 먼저 다 만들어 두고 시작한다(첫 회전 때 버벅임 방지).
