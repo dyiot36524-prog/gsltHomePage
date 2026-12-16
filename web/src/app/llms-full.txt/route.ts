@@ -107,6 +107,7 @@ export async function GET() {
     section(
       SPACE_LABEL,
       `공간 유형별 구성 안내(한국어) — 모아 보기 ${SITE.url}/solutions\n\n` +
+        `3D 스마트빌딩(구축 예시) — ${SITE.url}/showcase\n아래 솔루션 18가지를 한 건물의 층마다 하나씩 담아, 로비 출입부터 회의실·주차장까지 사람이 쓰는 장면으로 보여 주는 3D 화면(한국어).\n\n` +
         SPACE_SOLUTIONS.map((s) => `### ${SPACE_NAMES[s.slug].name}${SPACE_NAMES[s.slug].dev ? ' (개발 중)' : ''} — ${SITE.url}/solutions/${s.slug}\n\n${s.lead}`).join('\n\n'),
     ),
   );

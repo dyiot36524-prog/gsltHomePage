@@ -4,14 +4,16 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { SOL, spec, type Device, type Face } from '@/lib/smart-building';
 import { FL } from '@/lib/smart-building-floors';
 import { createDeviceFactory } from './devices';
 import {
-  W, D, H, WALL, GRADE, CORE, rng, geoCache, boxGeo, planeGeo, blobGeo, scaleUV, mesh, B, R, C, bake,
+  W, D, H, WALL, GRADE, CORE, rng, geoCache, boxGeo, planeGeo, mesh, B, bake,
   makeTextures, makeMats, facade, car, type Mat,
 } from './kit';
+import { createEnvironment } from './environment';
 import { makeCtx, buildInterior, FLOOR_TOP } from './interiors';
 import { createCrowd, type Person } from './people';
 import { createPlayer, type Prop, type StoryView } from './story';
@@ -56,8 +58,9 @@ export function createBuildingScene(o: SceneOpts): BuildingScene {
 
   const R3 = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   R3.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.5 : 1.75));
-  R3.toneMapping = THREE.ACESFilmicToneMapping;
-  R3.toneMappingExposure = 1.0;
+  // AgX — 밝은 유리·하늘이 ACES처럼 노랗게 타지 않고, 하이라이트가 부드럽게 흰색으로 눕는다.
+  R3.toneMapping = THREE.AgXToneMapping;
+  R3.toneMappingExposure = 1.25;
   R3.shadowMap.enabled = true;
   R3.shadowMap.type = THREE.PCFShadowMap;
   R3.shadowMap.autoUpdate = false; // 층이 움직이거나 단계가 바뀔 때만 다시 굽는다(frame)
@@ -94,140 +97,59 @@ export function createBuildingScene(o: SceneOpts): BuildingScene {
   const envSky = skyParams(new Sky());
   envSky.material.uniforms.showSunDisc.value = 0;
   envScene.add(envSky);
-  const envGround = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshBasicMaterial({ color: 0x4e5148 }));
+  const envGround = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), new THREE.MeshBasicMaterial({ color: 0x55575a }));
   envGround.rotation.x = -Math.PI / 2;
   envGround.position.y = -2;
   envScene.add(envGround);
+  // 반사용 스카이라인 — 유리에 하늘만 비치면 비어 보인다. 둘레에 회색 덩어리를 세워 지평선에 도시를 비춘다.
+  const envBox = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
+  const envBoxMats = [0x6d737a, 0x868b90, 0x5b6168].map((c) => new THREE.MeshBasicMaterial({ color: c }));
+  {
+    const r = rng(17);
+    for (let k = 0; k < 48; k++) {
+      const a = (k / 48) * Math.PI * 2 + r() * 0.1, d = 160 + r() * 260;
+      const b = new THREE.Mesh(envBox, envBoxMats[k % 3]);
+      b.scale.set(20 + r() * 30, 25 + r() * r() * 140, 20 + r() * 30);
+      b.position.set(Math.cos(a) * d, -2, Math.sin(a) * d);
+      b.rotation.y = -a;
+      envScene.add(b);
+    }
+  }
   const envRT = pmrem.fromScene(envScene, 0, 0.1, 1000);
   scene.environment = envRT.texture;
-  scene.environmentIntensity = 1.6;
+  scene.environmentIntensity = 1.0;
   envSky.geometry.dispose();
   envSky.material.dispose();
   envGround.geometry.dispose();
   (envGround.material as THREE.Material).dispose();
-  scene.fog = new THREE.Fog(0xc3ced8, 150, 750);
+  envBox.dispose();
+  envBoxMats.forEach((m) => m.dispose());
+  scene.fog = new THREE.Fog(0xc6d1db, 140, 820);
 
-  const sun = new THREE.DirectionalLight(0xfff0de, 3.1);
-  sun.position.copy(sunDir).multiplyScalar(130).add(new THREE.Vector3(0, 28, 0));
-  sun.target.position.set(0, 28, 0);
+  const sun = new THREE.DirectionalLight(0xfff0de, 3.4);
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(coarse ? 2048 : 4096);
-  Object.assign(sun.shadow.camera, { left: -50, right: 50, top: 50, bottom: -50, near: 10, far: 280 });
-  sun.shadow.camera.updateProjectionMatrix();
-  sun.shadow.bias = -0.0004;
-  sun.shadow.normalBias = 0.03;
+  sun.shadow.bias = -0.0003;
+  sun.shadow.normalBias = 0.04;
+  /** 그림자 범위를 보는 곳에 맞춘다 — 전경은 둘레 도시까지 넓게, 층을 고르면 그 층 둘레만 촘촘하게. */
+  const fitShadow = (y: number, half: number) => {
+    sun.target.position.set(0, y, 0);
+    sun.position.copy(sunDir).multiplyScalar(260).add(sun.target.position);
+    Object.assign(sun.shadow.camera, { left: -half, right: half, top: half, bottom: -half, near: 120, far: 460 });
+    sun.shadow.camera.updateProjectionMatrix();
+    // 같은 하드웨어 PCF라도 텍셀이 작으면 반지름을 키워야 반그림자가 보인다.
+    sun.shadow.radius = half > 60 ? 2 : 4;
+    R3.shadowMap.needsUpdate = true;
+  };
+  fitShadow(GRADE + 20, 110);
   scene.add(sun, sun.target);
-  scene.add(new THREE.HemisphereLight(0xcfe2ff, 0x6b604f, 0.35));
+  scene.add(new THREE.HemisphereLight(0xcfe2ff, 0x5e5a52, 0.3));
 
   const noAO: THREE.Object3D[] = [sky];
 
-  // ---------- 주변: 광장 · 터파기 · 도로 · 가로수 · 주변 건물 ----------
-  const E = {
-    paving: new THREE.MeshStandardMaterial({ map: T.paving, roughness: 0.85 }),
-    grass: new THREE.MeshStandardMaterial({ map: T.grass, roughness: 1 }),
-    asphalt: new THREE.MeshStandardMaterial({ map: T.asphalt, roughness: 0.88 }),
-    concrete: new THREE.MeshStandardMaterial({ map: T.concrete, roughness: 0.9 }),
-    curb: new THREE.MeshStandardMaterial({ map: T.concrete, color: 0xdedbd4, roughness: 0.85 }),
-    line: new THREE.MeshStandardMaterial({ color: 0xf0f0ea, roughness: 0.7 }),
-    bark: new THREE.MeshStandardMaterial({ color: 0x55463a, roughness: 0.95 }),
-    leaves: [0x4a7437, 0x5b843b, 0x3e6634, 0x6a8a3f].map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 })),
-    pole: new THREE.MeshStandardMaterial({ color: 0x353a40, roughness: 0.4, metalness: 0.7 }),
-    lamp: new THREE.MeshStandardMaterial({ color: 0x222222, emissive: 0xfff2dc, emissiveIntensity: 0.4 }),
-    bldg: new THREE.MeshStandardMaterial({ map: T.windows, roughness: 0.42, metalness: 0.2 }),
-    bldg2: new THREE.MeshStandardMaterial({ map: T.windows, color: 0xd8cfc2, roughness: 0.55, metalness: 0.1 }),
-    roofTop: new THREE.MeshStandardMaterial({ color: 0x8f8e88, roughness: 0.9 }),
-  };
-  const env = new THREE.Group();
-  const envSrc = new THREE.Group();
-  {
-    // 터파기 구멍 = 건물 바닥 + 코어
-    const e = 0.04, cx0 = CORE.x - CORE.w / 2, cz0 = CORE.z - CORE.d / 2, cz1 = CORE.z + CORE.d / 2;
-    const hole: [number, number][] = [
-      [-W / 2 - e, -D / 2 - e], [W / 2 + e, -D / 2 - e], [W / 2 + e, D / 2 + e], [-W / 2 - e, D / 2 + e],
-      [-W / 2 - e, cz1 + e], [cx0 - e, cz1 + e], [cx0 - e, cz0 - e], [-W / 2 - e, cz0 - e],
-    ];
-    const toPath = (pts: [number, number][], P: THREE.Path) => {
-      pts.forEach(([x, z], i) => (i ? P.lineTo(x, -z) : P.moveTo(x, -z)));
-      return P;
-    };
-    const PX0 = -32, PX1 = 32, PZ0 = -22, PZ1 = 11;
-    const plaza = toPath([[PX0, PZ0], [PX1, PZ0], [PX1, PZ1], [PX0, PZ1]], new THREE.Shape()) as THREE.Shape;
-    plaza.holes.push(toPath(hole, new THREE.Path()));
-    const pg = scaleUV(new THREE.ShapeGeometry(plaza), 1 / 2.4);
-    pg.rotateX(-Math.PI / 2);
-    mesh(env, pg, E.paving, 0, GRADE, 0, false);
-    const outer = toPath([[-600, -600], [600, -600], [600, 600], [-600, 600]], new THREE.Shape()) as THREE.Shape;
-    outer.holes.push(toPath([[PX0, PZ0], [PX1, PZ0], [PX1, PZ1], [PX0, PZ1]], new THREE.Path()));
-    const og = scaleUV(new THREE.ShapeGeometry(outer), 1 / 3);
-    og.rotateX(-Math.PI / 2);
-    mesh(env, og, E.grass, 0, GRADE - 0.01, 0, false);
-    // 터파기 옹벽
-    for (let i = 0; i < hole.length; i++) {
-      const [ax, az] = hole[i], [bx, bz] = hole[(i + 1) % hole.length];
-      const len = Math.hypot(bx - ax, bz - az), mx = (ax + bx) / 2, mz = (az + bz) / 2;
-      const alongX = az === bz;
-      const n = alongX ? [0, 1] : [1, 0];
-      const inside = (x: number, z: number) =>
-        (Math.abs(x) < W / 2 && Math.abs(z) < D / 2) || (x > cx0 && x < -W / 2 && z > cz0 && z < cz1);
-      const sgn = inside(mx + n[0] * 0.5, mz + n[1] * 0.5) ? -1 : 1;
-      B(envSrc, alongX ? len + 0.6 : 0.3, GRADE + 0.29, alongX ? 0.3 : len + 0.6, E.concrete, mx + sgn * n[0] * 0.15, -0.31, mz + sgn * n[1] * 0.15);
-    }
-    B(envSrc, W + 4, 0.3, D + 4, E.concrete, -1, -0.62, 0);
-    // 도로 · 경계석 · 차선 · 횡단보도
-    const rg = scaleUV(new THREE.PlaneGeometry(1200, 8), 0.25);
-    rg.rotateX(-Math.PI / 2);
-    mesh(env, rg, E.asphalt, 0, GRADE + 0.005, 15.3, false);
-    B(envSrc, 1200, 0.15, 0.3, E.curb, 0, GRADE - 0.03, PZ1 + 0.15);
-    B(envSrc, 1200, 0.15, 4, E.paving, 0, GRADE - 0.03, 21.3, 2.4);
-    for (let x = -240; x < 240; x += 6) if (Math.abs(x + 1) > 4) B(envSrc, 3, 0.01, 0.14, E.line, x, GRADE + 0.005, 15.3);
-    for (const z of [11.75, 18.85]) B(envSrc, 1200, 0.01, 0.12, E.line, 0, GRADE + 0.005, z);
-    for (let k = 0; k < 8; k++) B(envSrc, 4, 0.01, 0.45, E.line, -1, GRADE + 0.006, 12.2 + k * 0.9);
-    // 가로수
-    const r = rng(3);
-    const tree = (x: number, z: number, s = 1) => {
-      C(envSrc, 0.11 * s, 0.18 * s, 3.4 * s, E.bark, x, GRADE, z, 10);
-      const leaf = E.leaves[Math.floor(r() * E.leaves.length)];
-      for (let k = 0; k < 4; k++) {
-        const m = mesh(envSrc, blobGeo(k + Math.floor(r() * 3)), leaf, x + (r() - 0.5) * 1.6 * s, GRADE + (3.6 + r() * 1.8) * s, z + (r() - 0.5) * 1.6 * s);
-        m.scale.set((1.2 + r() * 0.7) * s, (1.0 + r() * 0.6) * s, (1.2 + r() * 0.7) * s);
-      }
-    };
-    for (let x = -28; x <= 28; x += 6.5) if (Math.abs(x + 1) > 5) {
-      B(envSrc, 1.8, 0.45, 1.8, E.curb, x, GRADE, 9.4);
-      tree(x, 9.4, 0.95 + r() * 0.2);
-    }
-    for (let x = -120; x <= 120; x += 9) tree(x + r() * 2, 21.6, 0.9 + r() * 0.3);
-    for (let z = -18; z <= 6; z += 6) {
-      tree(-29, z + r(), 1 + r() * 0.2);
-      tree(29, z + r(), 1 + r() * 0.2);
-    }
-    for (let x = -22; x <= 22; x += 7) tree(x + r(), -19.5, 1 + r() * 0.25);
-    for (let k = 0; k < 60; k++) {
-      const a = r() * Math.PI * 2, d = 40 + r() * 60, x = Math.cos(a) * d, z = Math.sin(a) * d;
-      if (z > 8 && z < 24) continue;
-      tree(x, z, 0.9 + r() * 0.5);
-    }
-    // 가로등
-    for (let x = -42; x <= 42; x += 14) {
-      for (const [z, dir] of [[10.6, 1], [19.8, -1]] as const) {
-        C(envSrc, 0.07, 0.1, 6.2, E.pole, x, GRADE, z, 10);
-        B(envSrc, 0.08, 0.08, 1.4, E.pole, x, GRADE + 6.1, z + dir * 0.65);
-        R(envSrc, 0.28, 0.12, 0.55, 0.04, E.lamp, x, GRADE + 6.02, z + dir * 1.3);
-      }
-    }
-    // 주변 건물(안개에 흐려지는 거리)
-    for (let k = 0; k < 34; k++) {
-      const a = r() * Math.PI * 2, d = 85 + r() * 120;
-      const x = Math.cos(a) * d, z = Math.sin(a) * d;
-      const w = 4 * Math.round(3 + r() * 4), dd = 4 * Math.round(3 + r() * 4), h = 3.5 * Math.round(4 + r() * 10);
-      if (z + dd / 2 > 7 && z - dd / 2 < 27) continue;
-      const m = r() > 0.4 ? E.bldg : E.bldg2;
-      B(envSrc, w, h, dd, m, x, GRADE, z, 4);
-      B(envSrc, w + 0.4, 0.6, dd + 0.4, E.roofTop, x, GRADE + h, z);
-    }
-  }
-  bake(envSrc, env, noAO);
-  scene.add(env);
+  // ---------- 주변: 도시 블록 · 광장 조경 · 나무 · 스카이라인(environment.ts) ----------
+  const env = createEnvironment(T, R3.capabilities.getMaxAnisotropy(), coarse, noAO);
+  scene.add(env.group);
 
   // 도로 위 차량 — 천천히 오간다
   const traffic: { g: THREE.Group; v: number }[] = [];
@@ -240,7 +162,7 @@ export function createBuildingScene(o: SceneOpts): BuildingScene {
       car(src, trafficMats, trafficMats.paints[k % 5], 0, 0, east ? Math.PI / 2 : -Math.PI / 2);
       const g = new THREE.Group();
       bake(src, g, noAO);
-      g.position.set(-120 + r() * 240, GRADE + 0.005, east ? 17.2 : 13.4);
+      g.position.set(-120 + r() * 240, GRADE - 0.12, east ? 17.2 : 13.4);
       scene.add(g);
       traffic.push({ g, v: (east ? 1 : -1) * (7 + r() * 4) });
     }
@@ -285,31 +207,54 @@ export function createBuildingScene(o: SceneOpts): BuildingScene {
 
     // 껍데기 — 슬래브 · 커튼월 · 코어 · 기둥 · 천장. 흐려진 층에서도 보인다.
     const shell = new THREE.Group();
-    B(shell, W, 0.29, D, M.spandrel, 0, -0.3, 0);
+    const under = f.kind === 'parking', roof = f.kind === 'roof', base = f.kind === 'lobby';
+    B(shell, W, 0.29, D, M.concrete, 0, -0.3, 0);
     mesh(shell, planeGeo(W, D), M.ceiling, 0, -0.302, 0, false).rotation.x = Math.PI / 2;
-    if (f.kind !== 'parking' && f.kind !== 'roof') {
-      facade(shell, M, true, -D / 2, -W / 2, W / 2);
-      if (f.kind === 'lobby') {
+    if (!under) {
+      // 커튼월은 슬래브 앞까지 층 높이 전체를 덮는다 — 쌓으면 멀리언 · 핀이 끊김 없이 이어지고, 떼어 놓아도 층마다 완결된다.
+      const kind = roof ? 'roof' : base ? 'base' : 'floor';
+      facade(shell, M, true, -D / 2, -W / 2, W / 2, kind);
+      if (base) {
         // 공동현관 자리(x -2.31 ~ 0.31)는 비운다 — 문틀·유리문은 로비가 짓는다.
-        facade(shell, M, true, D / 2, -W / 2, -2.31);
-        facade(shell, M, true, D / 2, 0.31, W / 2);
-        B(shell, 2.62, 0.5, 0.1, M.spandrel, -1, WALL - 0.5, D / 2);
-      } else facade(shell, M, true, D / 2, -W / 2, W / 2);
-      facade(shell, M, false, W / 2, -D / 2, D / 2);
-      facade(shell, M, false, -W / 2, -D / 2, CORE.z - CORE.d / 2);
-      facade(shell, M, false, -W / 2, CORE.z + CORE.d / 2, D / 2);
+        facade(shell, M, true, D / 2, -W / 2, -2.31, kind);
+        facade(shell, M, true, D / 2, 0.31, W / 2, kind);
+        B(shell, 2.62, 0.5, 0.06, M.fin, -1, WALL - 0.5, D / 2 + 0.035);
+      } else facade(shell, M, true, D / 2, -W / 2, W / 2, kind);
+      facade(shell, M, false, W / 2, -D / 2, D / 2, kind);
+      facade(shell, M, false, -W / 2, -D / 2, CORE.z - CORE.d / 2, kind);
+      facade(shell, M, false, -W / 2, CORE.z + CORE.d / 2, D / 2, kind);
+      // 모서리 — 로비는 석재 기둥(기단), 위층은 금속 모서리 기둥, 옥상은 핀과 같은 높이까지
+      for (const sx of [-1, 1])
+        for (const sz of [-1, 1])
+          if (base) B(shell, 0.62, H, 0.62, M.clad, (sx * W) / 2, -0.3, (sz * D) / 2, 3.2);
+          else B(shell, 0.16, roof ? 2.4 : H, 0.16, M.fin, sx * (W / 2 + 0.05), -0.3, sz * (D / 2 + 0.05));
     }
-    if (f.kind !== 'roof') {
-      // 코어 — 층마다 한 토막씩, 쌓으면 이어진다. 엘리베이터 문 둘(E1 z -1.95 · E2 z -0.25).
-      B(shell, CORE.w, H, CORE.d, M.concrete, CORE.x, -0.3, CORE.z);
-      B(shell, 0.03, H - 0.9, 0.6, M.spandrel, CORE.x - CORE.w / 2 - 0.01, 0.2, CORE.z + 1);
+    // 코어 — 층마다 한 토막(슬래브 밑 ~ 윗층 슬래브)이라 쌓으면 한 덩어리 탑. 패널 줄눈이 층 높이로 되풀이된다. 옥상은 기계실 높이.
+    const ch = roof ? 3.9 : H;
+    B(shell, CORE.w, ch, CORE.d, under ? M.concrete : M.clad, CORE.x, -0.3, CORE.z, 3.2);
+    if (!under) {
+      // 계단실 세로 창 띠 · 바깥 모서리 금속 마감 — 층을 건너 이어져 코어가 하나로 읽힌다.
+      B(shell, 0.04, roof ? ch - 0.6 : ch, 0.8, M.spandrel, CORE.x - CORE.w / 2 - 0.01, -0.3, CORE.z + 1);
+      for (const z of [CORE.z - CORE.d / 2, CORE.z + CORE.d / 2]) B(shell, 0.14, ch, 0.14, M.fin, CORE.x - CORE.w / 2, -0.3, z);
+      if (roof) B(shell, CORE.w + 0.3, 0.16, CORE.d + 0.3, M.fin, CORE.x, ch - 0.3, CORE.z);
+    }
+    if (!roof) {
+      // 엘리베이터 홀 벽(코어 안쪽 면) — 석재 패널 + 스테인리스 문(문틀보다 들어가 있다) · 호출 버튼
+      B(shell, 0.02, WALL, CORE.d, M.stone, -W / 2 + 0.01, 0, CORE.z, 1.2);
       for (const z of [-1.95, -0.25]) {
-        B(shell, 0.04, 2.25, 1.1, M.steel, -W / 2 + 0.03, 0, z);
-        B(shell, 0.05, 2.35, 1.3, M.dark, -W / 2 + 0.01, 0, z);
+        for (const e of [-1, 1]) B(shell, 0.08, 2.38, 0.12, M.mullion, -W / 2 + 0.04, 0, z + e * 0.61);
+        B(shell, 0.08, 0.13, 1.34, M.mullion, -W / 2 + 0.04, 2.25, z);
+        B(shell, 0.04, 2.25, 1.1, M.steel, -W / 2 + 0.02, 0, z);
+        B(shell, 0.042, 2.25, 0.01, M.dark, -W / 2 + 0.02, 0, z);
       }
-      // 천장면 — 아래를 향한 한 면이라 위에서 내려다볼 땐 안 보이고, 천장 장비를 올려다볼 때만 보인다.
-      mesh(shell, planeGeo(W, D), M.ceiling, 0, WALL, 0, false).rotation.x = Math.PI / 2;
-      if (f.kind !== 'sports') for (const x of [-2.6, 1.0]) B(shell, 0.45, WALL, 0.45, M.concrete, x, 0, 0.4);
+      B(shell, 0.03, 0.22, 0.09, M.steel, -W / 2 + 0.03, 1.0, -1.1);
+      // 천장면 — 아래를 향한 한 면이라 위에서 내려다볼 땐 안 보이고, 천장 장비를 올려다볼 때만 보인다. 주차장은 노출 슬래브.
+      mesh(shell, planeGeo(W, D), under ? M.soffit : M.ceiling, 0, WALL, 0, false).rotation.x = Math.PI / 2;
+      if (f.kind !== 'sports')
+        for (const x of [-2.6, 1.0]) {
+          B(shell, 0.45, WALL, 0.45, under ? M.concrete : M.white, x, 0, 0.4);
+          if (!under) B(shell, 0.47, 0.08, 0.47, M.dark, x, 0, 0.4);
+        }
     }
     bake(shell, g, noAO);
 
@@ -485,7 +430,7 @@ export function createBuildingScene(o: SceneOpts): BuildingScene {
   /** 층을 고르면 앞(도로 쪽) 왼편 위에서 내려다본다 — 엘리베이터 홀(왼쪽)에서 시작하는 동선이 보이게. */
   const floorView = () => ({
     th: sph.th + Math.atan2(Math.sin(-0.4 - sph.th), Math.cos(-0.4 - sph.th)),
-    ph: FL[st.sel]?.kind === 'parking' ? 0.5 : 0.8, // 지하는 앞 광장의 가로수에 가리지 않게 더 위에서
+    ph: FL[st.sel]?.kind === 'parking' ? 0.55 : 0.8, // 지하는 앞 광장 화분의 느티나무에 경비실이 가리지 않게 더 위에서
     r: mobile() ? 50 : 30,
   });
   const MAX_R = 300;
@@ -605,9 +550,26 @@ export function createBuildingScene(o: SceneOpts): BuildingScene {
     ao.blendIntensity = 0.9;
     composer.addPass(ao);
   }
-  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.45, 0.55, 1.8);
+  // 문턱을 넘은 만큼만 서서히 번지게(smoothWidth) — 조명 띠(휘도 ~3)는 살짝, 일하는 장비 표시(4~5)만 또렷이 빛난다.
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.38, 0.4, 2.2);
+  (bloom.highPassUniforms as Record<string, THREE.IUniform>).smoothWidth.value = 2.4;
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
+  // 마지막 보정 — 가장자리를 살짝 눌러(비네트) 시선을 가운데 건물로 모은다.
+  const grade = new ShaderPass({
+    uniforms: { tDiffuse: { value: null } },
+    vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv;
+      void main() {
+        vec4 c = texture2D(tDiffuse, vUv);
+        vec2 d = vUv - 0.5;
+        c.rgb *= 1.0 - 0.32 * smoothstep(0.25, 0.85, dot(d, d) * 2.2);
+        // AgX는 중간톤이 납작하다 — 살짝 S자로 대비를 세운다.
+        c.rgb = mix(c.rgb, c.rgb * c.rgb * (3.0 - 2.0 * c.rgb), 0.22);
+        gl_FragColor = c;
+      }`,
+  });
+  composer.addPass(grade);
 
   function size() {
     vw = Math.max(1, wrap.clientWidth);
@@ -676,7 +638,8 @@ export function createBuildingScene(o: SceneOpts): BuildingScene {
     let shift = false;
     floors.forEach((F, i) => {
       let y = i * (H + gap);
-      if (st.sel >= 0 && i > st.sel) y += st.exploded ? 3.5 : 6;
+      // 지하를 고르면 위층을 시선 밖까지 더 높이 올린다 — 흐려진 17개 층 바닥·천장이 겹쳐 뿌옇게 덮지 않게.
+      if (st.sel >= 0 && i > st.sel) y += FL[st.sel].kind === 'parking' ? 14 : st.exploded ? 3.5 : 6;
       if (Math.abs(y - F.g.position.y) > 0.002) {
         F.g.position.y += (y - F.g.position.y) * k;
         shift = true;
@@ -821,6 +784,10 @@ export function createBuildingScene(o: SceneOpts): BuildingScene {
       const next = s.sel >= 0 && s.hot != null ? floors[s.sel].devs[s.hot] : null;
       if (next !== hotDev || selChanged) {
         hotDev = next;
+        if (selChanged) {
+          env.cutaway(FL[s.sel]?.kind === 'parking');
+          fitShadow(s.sel >= 0 ? s.sel * H + 1.5 : GRADE + 20, s.sel >= 0 ? 36 : 110);
+        }
         camGoal = hotDev ? focusGoal(hotDev) : s.sel >= 0 ? floorView() : { th: sph.th, ph: 1.08, r: baseR() };
         // 손톱만 한 장비에 30cm까지 붙으려면 가까운 면을 당겨야 한다.
         cam.near = hotDev ? 0.02 : 0.5;
@@ -863,7 +830,8 @@ export function createBuildingScene(o: SceneOpts): BuildingScene {
       mats.forEach((m) => m.dispose());
       floors.forEach((F) => F.screens.forEach((s) => s.tex.dispose()));
       crowd.dispose();
-      Object.values(E).flat().forEach((m) => m.dispose());
+      env.dispose();
+      grade.dispose();
       Object.values(T).forEach((t) => t.dispose());
       geoCache.forEach((g) => g.dispose());
       geoCache.clear();

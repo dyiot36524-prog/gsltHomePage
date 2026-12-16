@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import type { FloorKind } from '@/lib/smart-building';
 import {
-  B, C, R, D, W, WALL, CORE, mesh, bake, planeGeo, cylGeo, boxGeo, group, rng,
-  chair, monitor, plant, sofa, massageChair, roundTable, partition, car,
+  B, C, R, D, W, WALL, mesh, bake, planeGeo, cylGeo, boxGeo, blobGeo, group, rng,
+  chair, monitor, plant, sofa, massageChair, roundTable, partition, car, pendant,
   wall, desk, bed, hospBed, tv, treadmill, bike, shelf, freezer, claw, classRow, lounger,
+  art, sign, rug, cabinet, bookcase, floorLamp,
   type Mats, type Tex, type Mat,
 } from './kit';
 import type { Prop } from './story';
@@ -51,14 +52,23 @@ export function makeCtx(inner: THREE.Group, M: Mats, T: Tex) {
     /** 여닫이문 — 경첩 (x0,z0)에서 (x1,z1)까지. sw = 여는 쪽(+1 / -1). */
     door(name: string, x0: number, z0: number, x1: number, z1: number, sw = 1, mat: Mat = M.oak, h = 2.1, init = 0) {
       const len = Math.hypot(x1 - x0, z1 - z0), a0 = Math.atan2(-(z1 - z0), x1 - x0);
+      c.frame(x0, z0, x1, z1, h, mat === M.glassPart);
       const d = c.dyn(x0, 0, z0, a0);
       B(d, len - 0.03, h, 0.045, mat, len / 2, 0, 0);
       B(d, 0.025, 0.03, 0.14, M.steel, len - 0.12, 1.0, 0);
       c.prop(name, init, (v) => (d.rotation.y = a0 + sw * v * 1.45), 2.2);
     },
     /** 미닫이(유리)문 — (x0,z0)→(x1,z1) 판이 그 방향으로 밀려 열린다. */
-    slide(name: string, x0: number, z0: number, x1: number, z1: number, mat: Mat = M.glassPart, h = 2.3, init = 0) {
+    /** 문틀 + 문 위 벽(유리문이면 유리 상부창) — 문짝만 벽 구멍에 떠 보이지 않게. top까지 채운다. */
+    frame(x0: number, z0: number, x1: number, z1: number, h: number, glass: boolean, top = WALL) {
+      const len = Math.hypot(x1 - x0, z1 - z0), f = group(s, (x0 + x1) / 2, (z0 + z1) / 2, Math.atan2(-(z1 - z0), x1 - x0)), t = glass ? 0.06 : 0.15;
+      for (const e of [-1, 1]) B(f, 0.05, h + 0.05, t, glass ? M.mullion : M.dark, e * (len / 2 + 0.01), 0, 0);
+      B(f, len + 0.07, 0.05, t, glass ? M.mullion : M.dark, 0, h, 0);
+      if (top > h + 0.1) B(f, len, top - h - 0.05, glass ? 0.024 : 0.12, glass ? M.glassPart : M.white, 0, h + 0.05, 0);
+    },
+    slide(name: string, x0: number, z0: number, x1: number, z1: number, mat: Mat = M.glassPart, h = 2.3, init = 0, top = WALL) {
       const len = Math.hypot(x1 - x0, z1 - z0), ux = (x1 - x0) / len, uz = (z1 - z0) / len;
+      if (top) c.frame(x0, z0, x1, z1, h, mat === M.glassPart, top);
       const d = c.dyn((x0 + x1) / 2, 0, (z0 + z1) / 2, Math.atan2(-uz, ux));
       const src = new THREE.Group();
       B(src, len, h, 0.04, mat, 0, 0, 0);
@@ -175,10 +185,16 @@ const PI = Math.PI;
 function hallFloor(c: Ctx, x0: number, mat: Mat) {
   B(c.s, x0 + W / 2, 0.012, D, mat, (-W / 2 + x0) / 2, 0, 0);
 }
-function desksCluster(c: Ctx, x: number, z: number, n = 2) {
+function desksCluster(c: Ctx, x: number, z: number, n = 2, light = true) {
   const { s, M } = c;
   R(s, n * 1.5, 0.05, 1.5, 0.02, M.whiteGloss, x, 0.72, z);
-  for (const e of [-1, 1]) B(s, 0.05, 0.72, 1.4, M.mullion, x + e * (n * 0.75 - 0.05), 0, z);
+  for (const e of [-1, 1]) {
+    for (const t of [-1, 1]) B(s, 0.05, 0.7, 0.05, M.mullion, x + e * (n * 0.75 - 0.08), 0.02, z + t * 0.66);
+    B(s, 0.05, 0.05, 1.36, M.mullion, x + e * (n * 0.75 - 0.08), 0.66, z);
+  }
+  B(s, n * 1.5 - 0.3, 0.06, 0.16, M.dark, x, 0.6, z);
+  // 책상 위 선형 조명 — 천장 장비 바로 아래인 자리는 light = false로 뺀다.
+  if (light) pendant(s, M, x, z, n * 1.5 - 0.6);
   R(s, n * 1.5 - 0.1, 0.38, 0.04, 0.015, M.fabricC, x, 0.77, z);
   for (const side of [-1, 1])
     for (let k = 0; k < n; k++) {
@@ -226,7 +242,7 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     R(s, 0.9, 1.9, 0.45, 0.03, M.white, -7.5, 0, 3.0);
     // 램프 입구(오른쪽 벽의 어두운 개구부) · 줄무늬 머리
     B(s, 0.04, 2.6, 3.6, M.dark, 7.98, 0, 2.6);
-    for (let k = 0; k < 7; k++) B(s, 0.06, 0.22, 0.5, k % 2 ? M.lineYellow : M.dark, 7.9, 2.6, 0.95 + k * 0.52);
+    B(s, 0.06, 0.3, 3.64, M.hazard, 7.9, 2.55, 2.6);
     // 차단기 기둥(팔은 따로 움직인다) · 도어폰 기둥
     R(s, 0.34, 1.0, 0.34, 0.03, M.lineYellow, 3.8, 0, 4.45);
     B(s, 0.12, 1.45, 0.12, M.steel, 6.0, 0, 4.44);
@@ -248,10 +264,45 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
       cv.getTangentAt(Math.min(1, Math.max(0.001, u)), tan);
       vis.rotation.y = Math.atan2(tan.x, tan.z);
     }, 0.28);
-    // 천장 배관 · 조명
+    // 천장 설비 — 스프링클러 주관 · 가지관 · 헤드, 케이블 트레이, 환기 덕트(플랜지). 천장 장비 자리는 비운다.
     mesh(s, cylGeo(0.09, 0.09, 15.5, 12), M.pipeRed, -0.2, 2.62, -0.6).rotation.z = PI / 2;
     B(s, 15.4, 0.06, 0.4, M.steel, -0.2, 2.7, 1.2);
-    for (let k = 0; k < 5; k++) B(s, 2.0, 0.04, 0.12, M.light, -6.4 + k * 3.2, 2.82, -0.6);
+    for (const x of [-6, -2, 2, 6]) {
+      mesh(s, cylGeo(0.025, 0.025, 9.4, 8), M.pipeRed, x, 2.74, 0).rotation.x = PI / 2;
+      for (const z of [-3.4, -1.2, 1.0, 3.2]) {
+        C(s, 0.012, 0.012, 0.07, M.steel, x, 2.64, z, 6);
+        C(s, 0.035, 0.035, 0.008, M.steel, x, 2.635, z, 10);
+      }
+    }
+    B(s, 15.4, 0.4, 0.5, M.pipeGrey, 0, 2.44, -4.5);
+    for (let k = 0; k < 10; k++) B(s, 0.04, 0.46, 0.56, M.pipeGrey, -7.2 + k * 1.6, 2.41, -4.5);
+    // LED 등 — 위는 흰 몸체, 빛나는 면은 아래로만(위에서 내려다볼 땐 번지지 않는다)
+    for (const [x, z] of [[-6.3, -2.6], [-3.7, -2.6], [1.5, -2.6], [4.1, -2.6], [-6.2, 1.7], [-3, 1.7], [0.2, 1.7], [3, 1.7], [6.4, 1.7]] as const) {
+      B(s, 1.5, 0.06, 0.12, M.white, x, 2.76, z);
+      mesh(s, planeGeo(1.44, 0.08), M.light, x, 2.758, z, false).rotation.x = PI / 2;
+    }
+    // 기둥 아랫단 경계 띠 · 기둥 번호, 칸 번호 · EV 표지, 차막이, 벽 아랫단 도장, 주행 화살표
+    for (const [i, x] of [-2.6, 1.0].entries()) {
+      B(s, 0.47, 1.0, 0.47, M.hazard, x, 0, 0.4);
+      sign(s, M, x, 2.0, 0.16, PI, 0.3, 0.3, 5 + i);
+    }
+    for (const [i, x] of [-6.3, -3.7, -1.1, 1.5].entries()) {
+      sign(s, M, x, 2.22, -4.97, 0, 0.3, 0.3, 7 + i);
+      B(s, 1.4, 0.1, 0.14, M.concrete, x, 0, -4.4);
+      for (const e of [-1, 1]) B(s, 0.18, 0.102, 0.142, M.lineYellow, x + e * 0.6, 0, -4.4);
+    }
+    for (const x of [-6.3, -3.7]) sign(s, M, x, 1.82, -4.97, 0, 0.3, 0.3, 2);
+    sign(s, M, -7.97, 1.7, 0.7, PI / 2, 0.36, 0.36, 0);
+    sign(s, M, 2.0, 2.3, 1.2, 0, 0.6, 0.3, 4);
+    B(s, 0.012, 0.42, 0.012, M.steel, 2.0, 2.45, 1.2);
+    for (const [w, d, x, z] of [[16, 0.02, 0, -4.99], [0.02, 2, -7.99, -4], [12.4, 0.02, 1.8, 4.99], [0.02, 5.8, 7.99, -2.1]] as const) {
+      B(s, w, 1.1, d, M.courtGreen, x, 0, z);
+      B(s, w + 0.002, 0.08, d + 0.002, M.lineYellow, x, 1.1, z);
+    }
+    for (const x of [-2.5, 4.0]) {
+      B(s, 1.1, 0.006, 0.14, M.lineWhite, x + 0.25, 0, 2.7);
+      for (const e of [-1, 1]) B(s, 0.5, 0.006, 0.14, M.lineWhite, x - 0.15, 0, 2.7 + e * 0.13).rotation.y = e * 0.6;
+    }
     // 화재 경보 — 전기차 아래 열·불꽃, 층 전체 붉은 경광
     c.glow('heat', -3.7, -2.6, 3.4, 5.4, 0xff4a1a);
     c.flame('fire', -3.7, 0.25, -1.4);
@@ -263,14 +314,17 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
   lobby(c) {
     const { s, M } = c;
     // 출입 캐노피 · 인터콤 기둥 둘(왼쪽 S535 얼굴 인식, 오른쪽 X915 호출)
-    B(s, 6.2, 0.22, 2.6, M.spandrel, -1, WALL - 0.3, D / 2 + 1.3);
-    for (const x of [-3.9, 1.9]) C(s, 0.06, 0.06, WALL - 0.3, M.steel, x, 0, D / 2 + 2.4, 12);
+    R(s, 6.4, 0.14, 2.7, 0.02, M.fin, -1, WALL - 0.28, D / 2 + 1.38);
+    for (const x of [-3.4, -1, 1.4])
+      for (const z of [D / 2 + 0.8, D / 2 + 1.9]) mesh(s, planeGeo(0.18, 0.18), M.light, x, WALL - 0.282, z, false).rotation.x = PI / 2;
+    for (const x of [-3.9, 1.9]) C(s, 0.07, 0.07, WALL - 0.28, M.fin, x, 0, D / 2 + 2.4, 12);
+    B(s, 2.2, 0.008, 1.2, M.rubberMat, -1.0, 0, 4.3);
     for (const x of [-3.4, 1.1]) B(s, 0.24, 1.75, 0.12, M.spandrel, x, 0, 5.5);
     // 공동현관 문틀 + 미닫이 유리문 두 짝
     for (const x of [-2.25, 0.25]) B(s, 0.12, 2.45, 0.2, M.dark, x, 0, D / 2);
     B(s, 2.6, 0.14, 0.2, M.dark, -1, 2.35, D / 2);
-    c.slide('door', -1.0, D / 2 - 0.06, -2.2, D / 2 - 0.06, M.glassPart, 2.32);
-    c.slide('door2', -1.0, D / 2 - 0.11, 0.2, D / 2 - 0.11, M.glassPart, 2.32);
+    c.slide('door', -1.0, D / 2 - 0.06, -2.2, D / 2 - 0.06, M.glassPart, 2.32, 0, 0);
+    c.slide('door2', -1.0, D / 2 - 0.11, 0.2, D / 2 - 0.11, M.glassPart, 2.32, 0, 0);
     c.props.get('door')!.apply = ((f) => (v: number) => {
       f(v);
       c.props.get('door2')?.apply(v);
@@ -280,10 +334,11 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     R(s, 3.2, 1.02, 0.8, 0.08, M.oak, -1.0, 0, -2.2);
     R(s, 3.3, 0.05, 0.9, 0.02, M.whiteGloss, -1.0, 1.02, -2.2);
     chair(s, M, -1.0, -3.0, 0);
-    B(s, 5.6, WALL, 0.14, M.walnut, -1.0, 0, -4.0);
+    B(s, 5.6, WALL, 0.14, M.slat, -1.0, 0, -4.0);
     B(s, 1.8, 0.22, 0.03, M.brand, -1.0, 1.7, -3.92);
     // 라운지
-    B(s, 3.0, 0.01, 2.6, M.rug, -5.8, 0, 3.0);
+    rug(s, M, -5.8, 3.0, 3.0, 2.6);
+    floorLamp(s, M, -7.4, 4.4);
     sofa(s, M, -7.1, 3.0, PI / 2, 2.2);
     sofa(s, M, -5.6, 4.3, PI, 1.6);
     roundTable(s, M, -5.7, 3.0, 0.42, 0.42, M.oak);
@@ -291,6 +346,7 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     partition(s, M, 3.4, -5, 3.4, -2.1);
     partition(s, M, 3.4, -1.0, 8, -1.0);
     c.door('mdoor', 3.4, -2.05, 3.4, -1.05, 1, M.glassPart);
+    cabinet(s, M, 7.6, -2.0, -PI / 2, 1.6, 0.9, 0.45);
     R(s, 3.6, 0.05, 0.9, 0.02, M.whiteGloss, 5.7, 0.72, -3.4);
     B(s, 3.5, 0.66, 0.05, M.dark, 5.7, 0.06, -3.0);
     for (const dx of [-1, 0, 1]) monitor(s, M, 5.7 + dx * 0.72, 0.77, -3.6, 0);
@@ -301,6 +357,7 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
       R(s, 0.55, 1.9, 0.8, 0.02, M.white, 7.6, 0, 1.0 + k * 0.82);
       for (let j = 0; j < 4; j++) B(s, 0.01, 0.01, 0.74, M.mullion, 7.32, 0.45 + j * 0.45, 1.0 + k * 0.82);
     }
+    mesh(s, planeGeo(0.5, 0.32), M.monitor, 7.318, 1.3, 1.82, false).rotation.y = -PI / 2;
     plant(s, M, -7.4, 0.9, 1.1);
     plant(s, M, 2.8, -3.4, 1.3);
     c.zone('ll', -1, 1, 9, 6);
@@ -375,6 +432,9 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     }
     R(s, 2.2, 1.0, 0.6, 0.04, M.oak, 6.2, 0, 2.8);
     plant(s, M, 7.4, 4.4, 1.0);
+    // 말랑한 블록 놀이 구역
+    for (const [w, h, x, z, m] of [[0.6, 0.45, 3.0, 3.9, M.kidA], [0.5, 0.3, 3.6, 3.3, M.kidC], [0.45, 0.6, 2.4, 3.3, M.kidD], [0.9, 0.25, 3.2, 4.5, M.kidB]] as const)
+      R(s, w, h, w, 0.08, m, x, 0.03, z);
     c.zone('lk', 1.5, 0, 12, 9);
   },
 
@@ -397,6 +457,9 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     c.zone('la', -2.0, 0, 6, 9, 0);
     c.zone('lb', 4.6, 0, 6, 9, 0);
     sofa(s, M, -7.2, 3.6, PI / 2, 1.8);
+    R(s, 0.34, 1.1, 0.34, 0.04, M.white, -6.2, 0, 4.6);
+    C(s, 0.12, 0.12, 0.3, M.glassPart, -6.2, 1.1, 4.6, 14);
+    plant(s, M, -7.4, -4.4, 1.2);
   },
 
   // 5F 커뮤니티센터(07) — GX룸 + 피트니스
@@ -415,7 +478,17 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     B(s, 8.2, 0.012, 9.8, M.rubberMat, 3.9, 0, 0);
     for (const x of [1.0, 2.3, 3.6, 4.9]) treadmill(s, M, x, -3.6, PI);
     for (const x of [1.4, 2.6, 3.8]) bike(s, M, x, 3.4, 0);
-    for (const z of [-1.2, 0.6]) R(s, 1.6, 0.45, 0.6, 0.04, M.dark, 6.6, 0, z);
+    for (const z of [-1.2, 0.6]) {
+      R(s, 1.6, 0.45, 0.6, 0.04, M.dark, 6.6, 0, z);
+      // 덤벨 — 양 끝 원판 + 손잡이
+      for (let k = 0; k < 5; k++) {
+        const g = group(s, 6.0 + k * 0.3, z, 0, 0.51);
+        mesh(g, cylGeo(0.012, 0.012, 0.26, 6), M.steel, 0, 0, 0).rotation.x = PI / 2;
+        for (const e of [-1, 1]) mesh(g, cylGeo(0.05 + k * 0.006, 0.05 + k * 0.006, 0.05, 12), M.rubber, 0, 0, e * 0.12).rotation.x = PI / 2;
+      }
+    }
+    for (const x of [-5.6, -4.4, -3.2, -2.0]) B(s, 0.6, 0.006, 1.7, M.fabricC, x, 0.012, -2.2);
+    art(s, M, -0.23, 1.6, -1.4, PI / 2, 1.0, 0.7, 2);
     // 안내 · 라운지
     R(s, 2.2, 1.0, 0.6, 0.04, M.oak, -5.2, 0, 2.0);
     sofa(s, M, -3.2, 4.3, PI, 2.0);
@@ -450,6 +523,14 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     }
     desk(s, M, 6.5, -3.0, 0, 1.4);
     chair(s, M, 6.5, -3.7, 0);
+    cabinet(s, M, 6.8, -4.72, 0, 1.6, 1.0, 0.4, M.oak);
+    // 칠판 · 복도 그림 · 창가 수납장 · 화분
+    B(s, 1.6, 1.1, 0.02, M.whiteGloss, 1.9, 0.9, -0.075);
+    B(s, 1.64, 0.03, 0.06, M.steel, 1.9, 0.88, -0.09);
+    art(s, M, -5.0, 1.6, 0.07, 0, 1.1, 0.75, 0);
+    art(s, M, -1.2, 1.6, 0.07, 0, 0.8, 0.8, 1);
+    cabinet(s, M, -5.0, 4.72, PI, 2.4, 0.85, 0.4, M.oak);
+    plant(s, M, 4.6, 4.4, 1.1);
     sofa(s, M, 6.5, -0.9, PI, 1.8);
     c.zone('lc1', -3.0, -1.3, 10, 2.4);
     c.zone('lc2', -3.0, -3.8, 10, 2.4);
@@ -467,6 +548,9 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     c.slide('df', -4.82, 1.0, -4.82, 2.2);
     R(s, 1.8, 1.05, 0.6, 0.04, M.walnut, -6.6, 0, 3.6);
     sofa(s, M, -7.2, -3.4, PI / 2, 1.8);
+    art(s, M, -4.87, 1.6, 3.9, -PI / 2, 1.0, 0.7, 3);
+    cabinet(s, M, 1.0, 4.72, PI, 3.0, 0.75, 0.4);
+    B(s, 2.9, 0.06, 0.3, M.steel, 6.45, 2.5, -4.2);
     // 서버실 — 오른쪽 뒤
     wall(s, M, 4.6, -5, 4.6, -2.9);
     wall(s, M, 4.6, -1.8, 8, -1.8);
@@ -488,12 +572,12 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
   // 8F 전력관제(03) — 구역별 조명 · 전력 대시보드
   power(c) {
     const { s, M } = c;
-    for (const [x, z] of [[-4.4, -2.4], [-0.8, -2.4], [2.8, -2.4], [-4.4, 2.6], [-0.8, 2.6], [2.8, 2.6]] as const) desksCluster(c, x, z);
+    for (const [x, z] of [[-4.4, -2.4], [-0.8, -2.4], [2.8, -2.4], [-4.4, 2.6], [-0.8, 2.6], [2.8, 2.6]] as const) desksCluster(c, x, z, 2, !(x === 2.8 && z < 0));
     // 분전반 · 대시보드 벽
     wall(s, M, 6.0, -5, 6.0, -1.5);
     B(s, 1.6, 2.0, 0.45, M.panel, 7.1, 0, -4.7);
     B(s, 0.01, 1.8, 0.01, M.dark, 7.1, 0.1, -4.47);
-    wall(s, M, 7.9, -1.2, 7.9, 4.2, M.walnut, WALL, 0.1);
+    wall(s, M, 7.9, -1.2, 7.9, 4.2, M.slat, WALL, 0.1);
     c.screen('pw', makeScreen(1230, 710, paintPower(() => ({ kw: c.get('kw'), peak: c.get('peak'), zones: [c.get('lw'), c.get('la'), c.get('lb')] })), ''));
     c.main = 'pw';
     c.val('kw', 312);
@@ -527,6 +611,8 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     B(s, 3.6, 0.7, 0.4, M.dark, -1.8, 0.02, -2.6);
     for (let k = 0; k < 5; k++) for (const side of [-1, 1]) chair(s, M, -3.8 + k * 1.0, -2.6 + side * 1.05, side > 0 ? PI : 0);
     tv(s, M, -5.32, 0.9, -2.6, PI / 2, 1.6);
+    cabinet(s, M, -5.13, -2.6, PI / 2, 1.6, 0.6, 0.4, M.walnut);
+    art(s, M, 1.73, 1.6, -0.9, -PI / 2, 0.8, 0.6, 0);
     // 공기청정기 · 산소발생기 · 전열교환기 디퓨저
     R(s, 0.38, 1.0, 0.38, 0.06, M.white, 1.4, 0, -4.5);
     C(s, 0.13, 0.13, 0.01, M.dark, 1.4, 1.0, -4.5, 24);
@@ -565,7 +651,7 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     ];
     ROOMS.forEach((r, i) => {
       partition(s, M, r.x0, 0.7, r.pier[0], 0.7);
-      wall(s, M, r.pier[0], 0.7, r.pier[1], 0.7, M.walnut, WALL, 0.16);
+      wall(s, M, r.pier[0], 0.7, r.pier[1], 0.7, M.slat, WALL, 0.16);
       partition(s, M, r.door[1], 0.7, r.x1, 0.7);
       if (i) wall(s, M, r.x0, -5, r.x0, 0.7);
       c.door(`d${i + 1}`, r.door[1], 0.72, r.door[0], 0.72, -1, M.glassPart, 2.3);
@@ -601,6 +687,9 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     for (const x of [-3.0, 0.6]) desksCluster(c, x, 3.6);
     sofa(s, M, 6.4, 4.2, PI, 2.2);
     plant(s, M, 7.4, 2.0, 1.1);
+    art(s, M, 1.33, 1.6, -2.2, -PI / 2, 1.2, 0.8, 0);
+    art(s, M, -5.07, 1.6, -2.0, -PI / 2, 0.9, 0.9, 1);
+    pendant(s, M, -1.7, -2.2, 2.0);
     plant(s, M, -4.4, 4.4, 1.0);
     c.zone('l1', -1.8, -2.2, 5.6, 4.6, 0.1);
     c.zone('l2', 3.1, -2.2, 2.8, 4.4, 1);
@@ -668,6 +757,7 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     for (const x of [1.6, 3.2, 4.8]) bed(s, M, x, 3.6, PI, 1.0, 2.0, M.blanket2);
     for (const x of [6.4, 7.4]) lounger(s, M, x, 3.4, 0);
     plant(s, M, 7.5, 1.5, 1.0);
+    art(s, M, -6.07, 1.6, 3.0, -PI / 2, 1.0, 0.7, 2);
     // 엘리베이터 홀 벽의 55" DID — 재실 현황판
     c.screen('relax', makeScreen(1280, 720, paintRelax(() => ({
       men: [1, 2, 3, 4].map((k) => Math.round(c.get(`m${k}`))),
@@ -709,7 +799,11 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     R(s, 2.4, 0.06, 1.1, 0.03, M.walnut, 5.0, 0.72, 3.4);
     for (const x of [4.2, 5.0, 5.8]) for (const z of [2.6, 4.2]) chair(s, M, x, z, z < 3.4 ? 0 : PI);
     sofa(s, M, -6.2, 3.8, PI, 2.4);
+    rug(s, M, -6.2, 3.0, 3.0, 2.2, M.rug2);
+    roundTable(s, M, -6.2, 2.8, 0.45, 0.42, M.oak);
+    bookcase(s, M, -7.78, 1.6, PI / 2, 1.4, 1.9);
     plant(s, M, -7.4, -4.4, 1.2);
+    for (const z of [-2.0, -0.2]) pendant(s, M, 0.1, z - 0.3, 5.4);
     c.zone('lc', 0.6, -1.0, 9, 5, 0.55, 0xcfe4ff);
   },
 
@@ -721,7 +815,7 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     wall(s, M, -6, -5, -6, -1.0);
     wall(s, M, -6, 1.5, -6, 5);
     c.slide('exit', -6.02, 0.25, -6.02, -1.0);
-    c.slide('exit2', -6.07, 0.25, -6.07, 1.5);
+    c.slide('exit2', -6.07, 0.25, -6.07, 1.5, M.glassPart, 2.3, 0, 0);
     const ex = c.props.get('exit')!, f = ex.apply;
     ex.apply = (v) => {
       f(v);
@@ -737,7 +831,14 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
       for (const k of [0, 1]) hospBed(s, M, x0 + 1.1 + k * (x1 - x0 - 2.2), -3.6, 0);
       B(s, 0.4, 0.6, 0.4, M.white, (x0 + x1) / 2, 0, -4.6);
     });
-    for (const [x0] of back) c.door(`dr${x0}`, x0 + 0.8, -1.0, x0 + 1.7, -1.0, -1, M.oak, 2.1, 0.9);
+    for (const [x0, x1] of back) {
+      c.door(`dr${x0}`, x0 + 0.8, -1.0, x0 + 1.7, -1.0, -1, M.oak, 2.1, 0.9);
+      cabinet(s, M, x1 - 0.5, -1.35, PI, 0.8, 2.0, 0.5, M.oak);
+      // 복도 안전 손잡이
+      for (const [a, b] of [[x0, x0 + 0.8], [x0 + 1.7, x1]]) B(s, b - a - 0.1, 0.04, 0.05, M.oak, (a + b) / 2, 0.84, -0.9);
+    }
+    for (const [a, b] of [[2.8, 5], [6, 8]]) B(s, b - a - 0.1, 0.04, 0.05, M.oak, (a + b) / 2, 0.84, 1.41);
+    art(s, M, 1.73, 1.6, 3.2, -PI / 2, 1.0, 0.7, 2);
     // 앞쪽 — 간호사실 · 휴게 공간 · 병실 305 · 306
     wall(s, M, 1.8, 1.5, 1.8, 5);
     wall(s, M, 5, 1.5, 5, 5);
@@ -768,7 +869,7 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
   hotel(c) {
     const { s, M } = c;
     hallFloor(c, -6, M.stone);
-    B(s, 14, 0.012, 10, M.carpet, 1, 0, 0);
+    B(s, 14, 0.012, 10, M.carpet2, 1, 0, 0);
     // 복도 z -0.5 ~ 1.2 · 뒤 객실 셋 · 앞 객실 둘
     wall(s, M, -6, -5, -6, -0.5);
     wall(s, M, -6, 1.2, -6, 5);
@@ -777,7 +878,13 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
       wall(s, M, x1 - 0.1, -0.5, x1, -0.5);
       if (x0 > -6) wall(s, M, x0, -5, x0, -0.5);
       bed(s, M, (x0 + x1) / 2, -3.6, 0, 1.6);
+      // 닫힌 객실 문(문틀 · 위 벽 포함)
+      c.frame(x1 - 1.0, -0.5, x1 - 0.1, -0.5, 2.1, false);
+      B(s, 0.86, 2.1, 0.045, M.walnut, x1 - 0.55, 0, -0.5);
     }
+    c.frame(1.4, 1.2, 2.3, 1.2, 2.1, false);
+    B(s, 0.86, 2.1, 0.045, M.walnut, 1.85, 0, 1.2);
+    for (const x of [-4.0, 1.0, 5.5]) art(s, M, x, 1.6, -0.43, 0, 0.7, 0.5, (x > 0 ? 1 : 0) + (x > 3 ? 2 : 0));
     wall(s, M, -6, 1.2, -2.0, 1.2);
     wall(s, M, -1.1, 1.2, 1.4, 1.2);
     wall(s, M, 2.3, 1.2, 8, 1.2);
@@ -785,7 +892,13 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     // 1405호(앞 왼쪽) — 시나리오 객실
     c.door('door', -1.1, 1.2, -2.0, 1.2, -1);
     bed(s, M, -4.95, 3.2, PI / 2, 1.6, 2.05);
-    B(s, 0.45, 0.5, 0.4, M.walnut, -5.7, 0, 1.95);
+    B(s, 0.03, WALL - 0.1, 1.9, M.slat, -5.925, 0, 3.2);
+    for (const z of [1.95, 4.45]) {
+      B(s, 0.45, 0.5, 0.4, M.walnut, -5.7, 0, z);
+      C(s, 0.1, 0.12, 0.18, M.shade, -5.7, 0.62, z, 16);
+      C(s, 0.012, 0.012, 0.12, M.dark, -5.7, 0.5, z, 6);
+    }
+    R(s, 0.4, 0.45, 1.2, 0.04, M.fabricA, -3.5, 0, 3.2);
     tv(s, M, -0.08, 1.0, 3.2, -PI / 2, 1.1);
     desk(s, M, -2.2, 4.45, 0, 1.2, 0.55, M.walnut);
     chair(s, M, -2.2, 3.85, 0);
@@ -800,6 +913,7 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     }), 0.5);
     // 1406호
     bed(s, M, 4.0, 3.4, PI / 2, 1.6);
+    for (const z of [2.25, 4.55]) B(s, 0.45, 0.5, 0.4, M.walnut, 3.2, 0, z);
     tv(s, M, 7.92, 1.0, 3.4, -PI / 2, 1.1);
     // 하우스키핑 카트
     R(s, 0.5, 1.0, 1.0, 0.03, M.white, 5.4, 0, 0.4);
@@ -825,9 +939,22 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     // 주방
     R(s, 4.6, 0.9, 0.62, 0.02, M.white, -0.3, 0, -4.65);
     R(s, 2.2, 0.92, 0.9, 0.03, M.stone, -0.5, 0, -2.6);
+    R(s, 0.75, 1.85, 0.68, 0.02, M.steel, 2.4, 0, -4.6);
+    B(s, 0.6, 0.01, 0.5, M.carGlass, 0.8, 0.9, -4.65);
+    B(s, 0.6, 0.012, 0.42, M.steel, -1.4, 0.9, -4.65);
+    pendant(s, M, -0.5, -2.6, 1.6);
+    // 욕실 — 변기 · 세면대 · 거울
+    R(s, 0.38, 0.4, 0.55, 0.12, M.whiteGloss, -3.45, 0, -4.5);
+    R(s, 0.42, 0.36, 0.18, 0.04, M.whiteGloss, -3.45, 0.4, -4.85);
+    B(s, 0.5, 0.82, 0.9, M.walnut, -3.3, 0, -2.4);
+    C(s, 0.17, 0.14, 0.04, M.whiteGloss, -3.3, 0.82, -2.4, 18);
+    B(s, 0.02, 0.8, 0.8, M.mirror, -3.07, 1.15, -2.4);
+    art(s, M, -5.3, 1.6, -1.43, 0, 0.6, 0.45, 3);
     for (const x of [-1.1, 0.1]) chair(s, M, x, -1.8, PI);
     // 거실
-    B(s, 3.4, 0.01, 2.4, M.rug, -0.6, 0, 3.0);
+    rug(s, M, -0.6, 3.0, 3.4, 2.4);
+    floorLamp(s, M, -2.4, 4.5);
+    bookcase(s, M, 2.56, 3.0, -PI / 2, 1.6, 1.9);
     sofa(s, M, -0.6, 4.3, PI, 2.8);
     roundTable(s, M, -0.6, 3.0, 0.5, 0.4, M.walnut);
     tv(s, M, -0.6, 0.9, 1.55, 0, 1.6);
@@ -837,11 +964,17 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     wall(s, M, 2.8, 0.6, 3.6, 0.6);
     wall(s, M, 4.6, 0.6, 8, 0.6);
     bed(s, M, 5.6, 3.6, PI, 1.6, 2.05);
+    for (const x of [4.45, 6.75]) {
+      B(s, 0.42, 0.5, 0.4, M.walnut, x, 0, 4.6);
+      C(s, 0.1, 0.12, 0.18, M.shade, x, 0.62, 4.6, 16);
+    }
+    cabinet(s, M, 3.15, 2.4, PI / 2, 1.6, 2.1, 0.55, M.oak);
     wall(s, M, 2.8, -5, 2.8, -0.4);
     wall(s, M, 2.8, -0.4, 5.6, -0.4);
     wall(s, M, 6.6, -0.4, 8, -0.4);
     bed(s, M, 6.8, -3.2, -PI / 2, 1.0, 1.95, M.blanket2);
     desk(s, M, 4.2, -4.3, PI, 1.2, 0.55);
+    bookcase(s, M, 3.05, -2.6, PI / 2, 1.2, 1.9);
     // 커튼(거실 창)
     B(s, 5.6, 0.03, 0.05, M.mullion, -0.2, 2.84, 4.85);
     const L = c.dyn(-0.2, 0.04, 4.85);
@@ -860,19 +993,13 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
   // RF 스마트 쉼터(15) — 옥상 유리 쉼터 + 설비
   roof(c) {
     const { s, M, fans } = c;
-    const par = (w: number, d: number, x: number, z: number) => {
-      B(s, w, 1, d, M.concrete, x, 0, z);
-      B(s, w + 0.04, 0.05, d + 0.04, M.mullion, x, 1, z);
-    };
-    par(W, 0.2, 0, -D / 2 + 0.1);
-    par(W, 0.2, 0, D / 2 - 0.1);
-    par(0.2, D - 0.4, W / 2 - 0.1, 0);
-    par(0.2, CORE.z - CORE.d / 2 + D / 2 - 0.2, -W / 2 + 0.1, (-D / 2 + 0.2 + CORE.z - CORE.d / 2) / 2);
-    par(0.2, D / 2 - (CORE.z + CORE.d / 2) - 0.2, -W / 2 + 0.1, (D / 2 - 0.2 + CORE.z + CORE.d / 2) / 2);
-    // 계단실 탑 · 문
-    B(s, CORE.w, 2.8, CORE.d, M.concrete, CORE.x, -0.3, CORE.z);
-    B(s, CORE.w + 0.2, 0.12, CORE.d + 0.2, M.mullion, CORE.x, 2.5, CORE.z);
+    // 난간 · 계단실 탑은 껍데기(scene.ts)가 짓는다 — 흐려진 층에서도 건물 윤곽이 남게. 여기선 계단실 문 · 화단만.
+    c.frame(-W / 2 + 0.03, -0.7, -W / 2 + 0.03, -1.7, 2.1, false, 0);
     B(s, 0.05, 2.1, 1.0, M.dark, -W / 2 + 0.03, 0, -1.2);
+    for (const x of [-6.4, -3.6]) {
+      B(s, 2.4, 0.5, 0.6, M.clad, x, 0, 4.4);
+      for (let k = 0; k < 4; k++) mesh(s, blobGeo(k), k % 2 ? M.leaf2 : M.leaf, x - 0.9 + k * 0.6, 0.62, 4.4).scale.set(0.34, 0.22, 0.28);
+    }
     // 태양광(뒤 왼쪽)
     for (let k = 0; k < 4; k++) {
       const x = -6.2 + k * 1.85, z = -3.2;
@@ -904,7 +1031,7 @@ const BUILD: Record<FloorKind, (c: Ctx) => void> = {
     G(x0, z0, x0, 1.6);
     G(x0, 2.7, x0, z1);
     for (const [x, z] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1], [x0, 1.6], [x0, 2.7]]) B(s, 0.08, 2.6, 0.08, M.mullion, x, 0, z);
-    c.slide('door', x0, 1.6, x0, 2.7, M.glassPart, 2.4);
+    c.slide('door', x0, 1.6, x0, 2.7, M.glassPart, 2.4, 0, 2.6);
     for (const z of [1.0, 3.6]) R(s, 3.6, 0.48, 0.5, 0.04, M.oak, 3.9, 0.04, z);
     R(s, 1.0, 0.34, 0.3, 0.05, M.white, 6.2, 2.1, 2.3);
     R(s, 0.36, 0.9, 0.36, 0.06, M.white, 6.2, 0.1, 3.8);
