@@ -1,0 +1,254 @@
+/* 구축 예시 3D 섹션. 색·서체는 DESIGN.md(먹 #0f172a, 괘선 #e2e8f0, GSLT 청록 #28b8c5)를 따른다. */
+.wrap {
+  --ink: #0f172a;
+  --mut: #64748b;
+  --line: #e2e8f0;
+  --panel: #fff;
+  --fill: #f1f5f9;
+  --acc: #28b8c5;
+  position: relative;
+  height: calc(100svh - 6.5rem);
+  min-height: 560px;
+  overflow: hidden;
+  background: #b9c6d2;
+  color: var(--ink);
+  isolation: isolate;
+}
+@media (min-width: 1024px) {
+  .wrap { height: calc(100svh - 4rem); }
+}
+.wrap button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.wrap button:focus-visible { outline: 2px solid #1c7682; outline-offset: 2px; }
+
+.gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.gl:active { cursor: grabbing; }
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+.lb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: rgb(255 255 255 / 0.94);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--c);
+  padding: 3px 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgb(15 23 42 / 0.14);
+  transition: opacity 0.2s;
+  will-change: transform;
+}
+.lb.hot { background: var(--ink); color: #fff; border-color: var(--ink); border-left-color: var(--c); z-index: 2; }
+.lb small { display: none; font-weight: 500; opacity: 0.75; }
+.lb.hot small { display: block; }
+
+.tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: var(--ink);
+  color: #fff;
+  padding: 6px 10px;
+  font-size: 13px;
+  max-width: 240px;
+}
+.tip small { display: block; opacity: 0.7; }
+
+.side {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  bottom: 16px;
+  width: 344px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgb(15 23 42 / 0.12);
+}
+.head { padding: 18px 18px 14px; border-bottom: 1px solid var(--line); }
+.eyebrow { margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #1c7682; }
+.head h1 { margin: 0; font-size: 21px; line-height: 1.25; font-weight: 900; letter-spacing: -0.025em; }
+.lead { margin: 8px 0 0; color: var(--mut); font-size: 13.5px; line-height: 1.6; }
+.scroll { overflow: auto; padding: 14px 18px 18px; flex: 1; overscroll-behavior: contain; }
+.scroll h2 { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; margin: 4px 0 8px; color: var(--mut); }
+
+.floors { display: grid; gap: 2px; margin-bottom: 18px; border-top: 2px solid var(--ink); }
+.floors button {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  min-height: 46px;
+}
+.floors button:hover { background: var(--fill); }
+.floors button.on { background: var(--ink); color: #fff; }
+.lv { font-weight: 900; font-size: 17px; font-variant-numeric: tabular-nums; }
+.nm { font-size: 14px; font-weight: 700; }
+.nm small { display: block; font-weight: 500; font-size: 12px; color: var(--mut); margin-top: 1px; }
+.dots { display: flex; gap: 3px; flex-wrap: wrap; justify-content: flex-end; max-width: 92px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.floors .on .dots i { box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.85); }
+
+.back { font-size: 13px !important; font-weight: 700; color: #1c7682 !important; margin: 0 0 6px; min-height: 28px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.chips span { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border-radius: 9999px; background: var(--fill); font-size: 13px; font-weight: 700; }
+.chips i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.chips small { font-weight: 500; font-size: 11.5px; color: var(--mut); }
+
+.lvs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; }
+.lvs button { min-width: 36px; min-height: 30px; padding: 0 6px; font-size: 12px !important; font-weight: 800; font-variant-numeric: tabular-nums; border: 1px solid var(--line) !important; box-shadow: inset 0 -2px 0 var(--c); }
+.lvs button:hover { background: var(--fill) !important; }
+.lvs button.on { background: var(--ink) !important; color: #fff !important; border-color: var(--ink) !important; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.tabs button { padding: 7px 12px; min-height: 36px; border-radius: 9999px; border: 1px solid var(--line) !important; font-size: 13px !important; font-weight: 700; }
+.tabs button[aria-pressed='true'] { background: var(--ink) !important; color: #fff !important; border-color: var(--ink) !important; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.steps button { position: relative; overflow: hidden; width: 100%; display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 8px 8px 10px; font-size: 14px; color: var(--mut) !important; }
+.steps button:hover { background: var(--fill) !important; }
+.steps button.done { color: var(--ink) !important; }
+.steps button.cur { background: var(--fill) !important; color: var(--ink) !important; font-weight: 700; }
+.steps small { display: block; font-weight: 500; font-size: 12.5px; color: var(--mut); margin-top: 2px; line-height: 1.5; }
+.no { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; border: 1.5px solid currentColor; font-variant-numeric: tabular-nums; }
+.done .no { background: var(--ink); border-color: var(--ink); color: #fff; }
+.cur .no { background: var(--acc); border-color: var(--acc); color: var(--ink); }
+.bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--acc); transform-origin: left; animation: fill linear forwards; }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.ctl { display: flex; gap: 6px; margin: 10px 0 14px; }
+.ctl button { flex: 1; min-height: 40px; border: 1px solid var(--line) !important; font-size: 14px !important; font-weight: 700; }
+.ctl button:first-child { background: var(--ink) !important; color: #fff !important; border-color: var(--ink) !important; }
+.ctl button:hover { opacity: 0.88; }
+
+.scr { margin-bottom: 14px; }
+.scr:empty { display: none; }
+.scr canvas { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 10px rgb(15 23 42 / 0.14); }
+
+.devs summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--mut); padding: 6px 0; min-height: 32px; }
+.devs ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 2px; }
+.devs li button { width: 100%; display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 7px 8px; font-size: 14px; }
+.devs li button:hover,
+.devs li .hot { background: var(--fill); }
+.devs li button.hot { box-shadow: inset 3px 0 0 var(--ink); }
+.devs li i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-top: 6px; }
+.devs li small { display: block; color: var(--mut); font-size: 12.5px; }
+
+/* 3D 위: 단계 자막 · 앱 알림 카드 · 말풍선 */
+.cap {
+  position: absolute;
+  left: calc(50% + 190px);
+  bottom: 24px;
+  transform: translateX(-50%);
+  margin: 0;
+  max-width: min(560px, calc(100% - 420px));
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: rgb(15 23 42 / 0.86);
+  color: #fff;
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 6px 24px rgb(15 23 42 / 0.25);
+  pointer-events: none;
+}
+.cap b { color: var(--acc); font-variant-numeric: tabular-nums; font-size: 13px; }
+.ui {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 280px;
+  display: grid;
+  gap: 2px;
+  background: #fff;
+  border-radius: 14px;
+  border-left: 4px solid var(--t);
+  padding: 12px 14px;
+  box-shadow: 0 10px 32px rgb(15 23 42 / 0.2);
+  font-size: 13px;
+  pointer-events: none;
+  animation: pop 0.35s ease-out;
+}
+.ui small { font-size: 11.5px; font-weight: 700; color: var(--mut); }
+.ui b { font-size: 15px; color: var(--t); margin-bottom: 2px; }
+.ui span { color: var(--ink); line-height: 1.45; }
+.ui em { justify-self: start; margin-top: 6px; font-style: normal; font-weight: 700; font-size: 12.5px; color: #fff; background: var(--t); padding: 4px 12px; border-radius: 9999px; }
+@keyframes pop { from { opacity: 0; transform: translateY(-8px); } }
+.say {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 5px 11px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgb(15 23 42 / 0.2);
+  will-change: transform;
+}
+.say::after { content: ''; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: #fff; }
+.say[data-dev] { background: var(--c); color: #fff; }
+.say[data-dev]::after { border-top-color: var(--c); }
+.foot { margin: 0; padding: 10px 18px; border-top: 1px solid var(--line); font-size: 12px; color: var(--mut); }
+
+.tools { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.tools button {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 44px;
+  box-shadow: 0 4px 16px rgb(15 23 42 / 0.12);
+}
+.tools button:hover { color: #1c7682; }
+.tools button.main { background: var(--acc); border-color: var(--acc); }
+.tools button.main:hover { background: #4cc3d2; color: var(--ink); }
+
+.load {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: #e8edf2;
+  font-weight: 700;
+  transition: opacity 0.7s;
+}
+.gone { opacity: 0; pointer-events: none; }
+
+@media (max-width: 760px) {
+  .side { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; height: 46%; }
+  .head { padding: 12px 14px 8px; }
+  .head h1 { font-size: 17px; }
+  .lead, .eyebrow, .foot { display: none; }
+  .scroll { padding: 10px 14px; }
+  .tools { top: 10px; right: 10px; bottom: auto; }
+  .tools button { padding: 8px 12px; font-size: 13px; min-height: 40px; }
+  .cap { left: 8px; right: 8px; top: 60px; bottom: auto; transform: none; max-width: none; font-size: 13.5px; padding: 8px 12px; }
+  .ui { display: none; }
+  .scr { max-width: 360px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .load, .lb { transition: none; }
+  .ui { animation: none; }
+}
