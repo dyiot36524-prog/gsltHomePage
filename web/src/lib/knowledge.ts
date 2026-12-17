@@ -1,4 +1,5 @@
 import { KNOWLEDGE_SEED } from './knowledge-seed';
+import { undashText } from './posts';
 
 /**
  * 챗봇이 답변 근거로 쓰는 회사 지식.
@@ -98,9 +99,9 @@ async function fetchKnowledge(): Promise<KnowledgeDoc[]> {
         const f = r.document!.fields || {};
         return {
           id: r.document!.name.split('/').pop()!,
-          title: str(f.title),
+          title: undashText(str(f.title)),
           category: str(f.category),
-          body: str(f.body),
+          body: undashText(str(f.body)),
           priority: num(f.priority),
         };
       })

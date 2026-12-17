@@ -14,12 +14,12 @@ export const en: typeof ko = {
     body: 'Selected by Forbes Korea on 2026-02-27 and reported by Korea Economic TV on 2026-04-21. The award recognized our ability to integrate wireless IoT that turns existing spaces into smart spaces without rewiring.',
     press: 'Read the press coverage',
     photoAlt:
-      'The Forbes Korea 2026 Consumers’ Choice Best Brand Grand Prize ceremony. CEO Kwangsu Choi stands on stage holding a certificate and a plaque bearing the GSLT name. The screen behind him shows “2026 Consumers’ Choice Best Brand Grand Prize — Korea Best Brand Awards,” the date and time Friday, February 27, 2026, 10:20 a.m., and the logos of JoongAng Ilbo, the Ministry of Science and ICT, the Ministry of Trade, Industry and Energy, and Forbes Korea.',
+      'The Forbes Korea 2026 Consumers’ Choice Best Brand Grand Prize ceremony. CEO Kwangsu Choi stands on stage holding a certificate and a plaque bearing the GSLT name. The screen behind him shows “2026 Consumers’ Choice Best Brand Grand Prize, Korea Best Brand Awards,” the date and time Friday, February 27, 2026, 10:20 a.m., and the logos of JoongAng Ilbo, the Ministry of Science and ICT, the Ministry of Trade, Industry and Energy, and Forbes Korea.',
     photoCaption: 'At the award ceremony · CEO Kwangsu Choi · 2026-02-27',
   },
   hero: {
     title: ['Integration specialists', 'who build spaces with IoT'],
-    lead: 'GSLT turns offices, homes and buildings into smart spaces with wireless IoT — no rewiring required. From the first consultation to maintenance, we take responsibility for the entire build.',
+    lead: 'GSLT turns offices, homes and buildings into smart spaces with wireless IoT, no rewiring required. From the first consultation to maintenance, we take responsibility for the entire build.',
   },
   facts: {
     founded: { label: 'Founded', value: '2023' },
@@ -28,7 +28,7 @@ export const en: typeof ko = {
   },
   process: {
     title: 'How an IoT project runs',
-    lead: 'Because it’s wireless IoT, there’s no major construction. Your space stays as it is — five steps make it a smart space.',
+    lead: 'Because it’s wireless IoT, there’s no major construction. Your space stays as it is. Five steps make it a smart space.',
     steps: [
       {
         no: '01',
@@ -79,7 +79,7 @@ export const en: typeof ko = {
       {
         title: 'Selected for a Didimdol R&D national project',
         by: 'Ministry of SMEs and Startups · 2026',
-        desc: 'Startup Growth Technology Development Program — advancing wireless IoT smart-space technology',
+        desc: 'Startup Growth Technology Development Program: advancing wireless IoT smart-space technology',
         alt: 'A national R&D program agreement. Project details and agreement terms are laid out in tables, with signature fields at the bottom.',
       },
       {
@@ -115,7 +115,7 @@ export const en: typeof ko = {
     },
     bizmoa: {
       name: 'BizMoa',
-      desc: 'From placing devices on floor plans to quotes, contracts and delivery — all-in-one SaaS for IoT installers.',
+      desc: 'All-in-one SaaS for IoT installers, from placing devices on floor plans to quotes, contracts and delivery.',
     },
   },
   visit: {

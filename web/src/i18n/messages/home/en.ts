@@ -9,7 +9,7 @@ export const en: typeof ko = {
         { pre: '', accent: 'tailored', post: ' to you.' },
       ],
     },
-    desc: 'GSLT is an IoT integration specialist that turns any space — office, home or building — into a smart space, without rewiring.',
+    desc: 'GSLT is an IoT integration specialist that turns any space (office, home or building) into a smart space, without rewiring.',
     scroll: 'Scroll',
   },
   body: {
@@ -31,7 +31,7 @@ export const en: typeof ko = {
       {
         href: '/solutions/smart-building',
         title: 'Custom smart building',
-        desc: 'Access control, energy management and safety systems come together on one platform. No new build needed — it layers onto your existing building as is.',
+        desc: 'Access control, energy management and safety systems come together on one platform. No new build needed: it layers onto your existing building as is.',
       },
       {
         href: '/solutions/unmanned-automation',
@@ -41,7 +41,7 @@ export const en: typeof ko = {
       {
         href: '/solutions/ai-building-bms',
         title: 'AI building · BMS',
-        desc: 'Equipment data is gathered to predict anomalies. AI building control doesn’t stop at an alarm — it carries through to response procedures and work orders.',
+        desc: 'Equipment data is gathered to predict anomalies. AI building control doesn’t stop at an alarm; it carries through to response procedures and work orders.',
       },
       {
         href: '/solutions/ai-office',

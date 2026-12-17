@@ -2,7 +2,7 @@ import type { ko } from './ko';
 
 export const zh: typeof ko = {
   meta: {
-    title: 'Morak — 期数制社群应用',
+    title: 'Morak：期数制社群应用',
     description:
       '面向校友会、同学会的移动社群应用。数字名片扫码交换、期数与职务管理、活动日程与出席，一站式搞定。',
   },
@@ -22,7 +22,7 @@ export const zh: typeof ko = {
     platforms: '支持网页 · 可安装应用（PWA） · Google Play，核心功能免费',
     logoAlt: 'Morak 标志',
   },
-  featureImageAlt: 'Morak——以名片相识，因期数相连',
+  featureImageAlt: 'Morak：以名片相识，因期数相连',
   features: {
     title: '社群运营所需的一切',
     lead: '从名片交换到名录管理，兼顾运营团队与会员的功能。',
@@ -35,7 +35,7 @@ export const zh: typeof ko = {
       {
         tag: 'COHORT',
         title: '期数 · 职务管理',
-        desc: '“第12期 总务”“第7期 会员”——期数与职务一同显示在名片上，初次见面也能立刻了解彼此关系。',
+        desc: '“第12期 总务”“第7期 会员”，期数与职务一同显示在名片上，初次见面也能立刻了解彼此关系。',
       },
       {
         tag: 'EVENT',
@@ -90,11 +90,11 @@ export const zh: typeof ko = {
     title: '界面预览',
     hint: '左右滑动查看',
     shotAlts: [
-      'Morak 首页——我们这一期的线上据点',
-      '我的社群——因兴趣相聚，因期数相连',
-      '社群空间——成员、日程、公告板一应俱全',
-      '成员管理——从一张名片开始的人脉拓展',
-      '聊天——相遇化作对话，对话结成缘分',
+      'Morak 首页：我们这一期的线上据点',
+      '我的社群：因兴趣相聚，因期数相连',
+      '社群空间：成员、日程、公告板一应俱全',
+      '成员管理：从一张名片开始的人脉拓展',
+      '聊天：相遇化作对话，对话结成缘分',
     ],
   },
   privacy: {

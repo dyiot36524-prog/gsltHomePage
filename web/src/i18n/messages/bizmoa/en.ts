@@ -2,7 +2,7 @@ import type { ko } from './ko';
 
 export const en: typeof ko = {
   meta: {
-    title: 'BizMoa — Quote Automation',
+    title: 'BizMoa: Quote Automation',
     description:
       'Place devices on a floor plan and get quotes, contracts and delivery confirmations automatically. B2B SaaS for IoT and electrical installation contractors.',
   },
@@ -16,7 +16,7 @@ export const en: typeof ko = {
     eyebrow: 'BizMoa · Quotation Automation',
     title: 'From floor plan to quote,',
     accent: 'in one go.',
-    lead: 'The moment you place devices on a floor plan, the quote is ready — and the contract and delivery confirmation follow automatically. An all-in-one SaaS for IoT and smart home installation contractors.',
+    lead: 'The moment you place devices on a floor plan, the quote is ready, and the contract and delivery confirmation follow automatically. An all-in-one SaaS for IoT and smart home installation contractors.',
     contact: 'Contact us',
     home: 'Explore on our home page',
     flow: ['Place', 'Quote', 'Contract', 'Manage', 'Operate'],
@@ -37,7 +37,7 @@ export const en: typeof ko = {
         { name: 'Device category tree', desc: 'Pick devices from a tree organized by item and drop them straight onto the plan' },
       ],
       punch: 'One drag, and it’s placed.',
-      shotAlts: ['BizMoa floor plan editor — IoT devices placed as color markers on an architectural floor plan'],
+      shotAlts: ['BizMoa floor plan editor: IoT devices placed as color markers on an architectural floor plan'],
     },
     {
       title: 'Device + labor quotes, generated automatically',
@@ -48,7 +48,7 @@ export const en: typeof ko = {
         { name: 'Excel · PDF export', desc: 'Send the finished quote to your customer right away' },
       ],
       punch: 'Quotes, ready the moment you place.',
-      shotAlts: ['BizMoa quote screen — an itemized quote totaling device unit prices and labor costs'],
+      shotAlts: ['BizMoa quote screen: an itemized quote totaling device unit prices and labor costs'],
     },
     {
       title: 'From contract to delivery, generated in one click',
@@ -60,8 +60,8 @@ export const en: typeof ko = {
       ],
       punch: 'Contract and delivery paperwork, in one click.',
       shotAlts: [
-        'BizMoa contract screen — a formal contract form filled in from quote data',
-        'BizMoa delivery confirmation screen — an item-by-item delivery checklist',
+        'BizMoa contract screen: a formal contract form filled in from quote data',
+        'BizMoa delivery confirmation screen: an item-by-item delivery checklist',
       ],
     },
     {
@@ -74,8 +74,8 @@ export const en: typeof ko = {
       ],
       punch: 'Every project, one screen.',
       shotAlts: [
-        'BizMoa project cards — a dashboard summarizing each site’s progress and amount on cards',
-        'BizMoa quote history — a chronological list of quote revisions',
+        'BizMoa project cards: a dashboard summarizing each site’s progress and amount on cards',
+        'BizMoa quote history: a chronological list of quote revisions',
       ],
     },
     {
@@ -88,8 +88,8 @@ export const en: typeof ko = {
       ],
       punch: 'Three permission tiers. Data kept safe.',
       shotAlts: [
-        'BizMoa labor rate table — hourly, daily and monthly rates set by position',
-        'BizMoa user management — permission settings for Admin, Manager and Coordinator',
+        'BizMoa labor rate table: hourly, daily and monthly rates set by position',
+        'BizMoa user management: permission settings for Admin, Manager and Coordinator',
       ],
     },
   ],

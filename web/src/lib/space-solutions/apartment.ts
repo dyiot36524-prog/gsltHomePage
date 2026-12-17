@@ -4,7 +4,7 @@ import type { SpaceSolution } from './types';
 export const APARTMENT: readonly SpaceSolution[] = [
   {
     slug: 'apartment-smart-home',
-    title: '공동주택 스마트홈 — 입주민 앱 하나로',
+    title: '공동주택 스마트홈: 입주민 앱 하나로',
     description:
       '커뮤니티 시설 예약·관리비·세대 기기 제어·공동현관 출입까지 입주민 앱 하나로 연결하는 공동주택 스마트홈. Entry부터 단계적으로 확장합니다.',
     lead: '단지 커뮤니티와 세대를 하나의 앱으로. 커뮤니티 시설 예약·관리비·세대 기기 제어·출입까지 입주민 앱 하나로 연결해, 관리사무소에 묻던 일을 앱에서 해결합니다.',
@@ -33,7 +33,7 @@ export const APARTMENT: readonly SpaceSolution[] = [
       {
         heading: '세대 안: 방마다 필요한 기기만',
         viz: 'floorplan',
-        lead: '33평형(115㎡) 한 세대 구축 예시 — 침실 3 · 거실 1 · 욕실 2 · 주방 1 · 발코니 기준.',
+        lead: '33평형(115㎡) 한 세대 구축 예시: 침실 3 · 거실 1 · 욕실 2 · 주방 1 · 발코니 기준.',
         items: [
           { title: '스마트 조명', body: 'HCL LED 조명 · 스마트 스위치 · 디밍', fig: '197:6845', icon: 'lamp' },
           { title: '커튼 · 블라인드', body: '조도·태양 주기 연동 자동 개폐', fig: '197:6849', icon: 'curtain' },
@@ -61,7 +61,7 @@ export const APARTMENT: readonly SpaceSolution[] = [
         src: '/img/solutions/apartment-smart-home-screen.png',
         width: 468,
         height: 1012,
-        alt: '입주민 앱 첫 화면 — 커뮤니티, 방문차량, 공동현관문, 아파트민원, 일정, 선거, 관리비 아이콘과 관리비 안내 카드',
+        alt: '입주민 앱 첫 화면: 커뮤니티, 방문차량, 공동현관문, 아파트민원, 일정, 선거, 관리비 아이콘과 관리비 안내 카드',
         phone: true,
       },
       items: [],
@@ -87,7 +87,7 @@ export const APARTMENT: readonly SpaceSolution[] = [
   },
   {
     slug: 'community-center',
-    title: '커뮤니티센터 시설관리 — 한 앱으로',
+    title: '커뮤니티센터 시설관리: 한 앱으로',
     description:
       'GX·피트니스·골프연습장·수영장 등 시설별 전등·냉난방·전자제품을 유선 공사 없이 스마트폰·PC로 원격 제어하는 커뮤니티센터 솔루션.',
     lead: '시설마다 다른 설비를, 한 앱에서. 관리사무소에서 커뮤니티센터까지 유선 공사 없이, 스마트폰 · PC로 모든 시설의 전등 · 냉난방 · 전자제품을 제어합니다.',
@@ -173,7 +173,7 @@ export const APARTMENT: readonly SpaceSolution[] = [
   },
   {
     slug: 'cloud-lobby-phone',
-    title: '클라우드 로비폰 — 어디서든 받는 호출',
+    title: '클라우드 로비폰: 어디서든 받는 호출',
     description:
       '공동현관 로비폰을 클라우드에 연결해 세대 월패드·입주민 스마트폰·관리실이 같은 방문자 호출을 받는 교체형 솔루션입니다.',
     lead: '어디서든 받는 공동현관 호출. 공동현관 로비폰을 클라우드에 연결해, 세대 월패드 · 입주민 스마트폰 · 관리실이 같은 호출을 받습니다.',
@@ -229,7 +229,7 @@ export const APARTMENT: readonly SpaceSolution[] = [
   },
   {
     slug: 'guard-phone-parking',
-    title: '경비폰·주차관제 — 관리실 한 곳으로',
+    title: '경비폰·주차관제: 관리실 한 곳으로',
     description:
       '호출벨·경비폰을 인터넷에 연결하면 바로 사용합니다. 주간엔 모든 경비실이, 야간엔 경비실 한 곳이 모든 게이트 호출에 응대합니다.',
     lead: '초소 세 곳의 일을 관리실 한 곳에서. 호출벨 · 경비폰을 인터넷에 연결하면 바로 사용합니다.',
@@ -301,7 +301,7 @@ export const APARTMENT: readonly SpaceSolution[] = [
         src: '/img/solutions/guard-phone-parking-screen.png',
         width: 1920,
         height: 1010,
-        alt: '경비폰 운영 구조 — 정문·북문·남문 도어폰과 차단기, 관리사무실, 스마트폰이 클라우드로 연결된 구성도',
+        alt: '경비폰 운영 구조: 정문·북문·남문 도어폰과 차단기, 관리사무실, 스마트폰이 클라우드로 연결된 구성도',
       },
       items: [],
     },

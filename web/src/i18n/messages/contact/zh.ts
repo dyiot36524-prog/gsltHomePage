@@ -54,7 +54,7 @@ export const zh: typeof ko = {
     },
     demo: {
       title: '展厅演示申请',
-      notice: ' — {scene}。请填写您希望的日期和时间，负责人会安排日程并与您联系。',
+      notice: '：{scene}。请填写您希望的日期和时间，负责人会安排日程并与您联系。',
       message: '{mark} {scene}\n希望在城南展厅观看此场景的演示。\n希望日期与时间：\n来访人数：\n我们的空间（楼层、房间数等）：',
     },
   },

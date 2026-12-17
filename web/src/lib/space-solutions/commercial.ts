@@ -4,7 +4,7 @@ import type { SpaceSolution } from './types';
 export const COMMERCIAL: readonly SpaceSolution[] = [
   {
     slug: 'unmanned-shop',
-    title: '무인샵 — 문 열기부터 마감까지',
+    title: '무인샵: 문 열기부터 마감까지',
     description:
       '출입·결제·냉동고·보안을 게이트웨이 1대에 묶어 공사 없이 하루에 설치하는 무인샵 솔루션. 문제가 생기면 점주 앱이 먼저 압니다.',
     lead: '문 여는 순간부터 마감까지, 매장이 스스로 운영됩니다. 출입 · 결제 · 냉동고 · 보안을 게이트웨이 1대에 묶어 공사 없이 하루에 설치합니다. 문제가 생기면 점주 앱이 먼저 압니다.',
@@ -95,7 +95,7 @@ export const COMMERCIAL: readonly SpaceSolution[] = [
   },
   {
     slug: 'sports-facility',
-    title: '스포츠시설 — 예약 한 건으로',
+    title: '스포츠시설: 예약 한 건으로',
     description:
       '예약 한 건으로 코트·타석의 조명·냉난방·장비 전원이 켜지고 꺼지며, 알림톡 QR로 입장하는 스포츠시설 무인화 솔루션.',
     lead: '관리자 화면의 예약 한 건으로 켜지고 꺼지는 코트 · 타석. 화면에서 정한 기준대로 현장 장비가 저절로 움직입니다.',
@@ -162,7 +162,7 @@ export const COMMERCIAL: readonly SpaceSolution[] = [
         src: '/img/solutions/sports-facility-screen.png',
         width: 1920,
         height: 1123,
-        alt: '시옷 통합 관제 대시보드 예시 화면 — 전력 사용량, 디바이스 연결, 환경 센서, 재실·출입, 자동화 로그',
+        alt: '시옷 통합 관제 대시보드 예시 화면: 전력 사용량, 디바이스 연결, 환경 센서, 재실·출입, 자동화 로그',
       },
       heading: '한 플랫폼에서 보는 회원 이력과 현장 상태',
       lead: '회원 관리에 방문 · 노쇼가 쌓이고, 시옷 통합 관제 · 도면 화면에서 코트별 전력과 장비 상태를 확인합니다. 직원이 없어도 누가 언제 썼는지, 지금 어디가 켜져 있는지 압니다.',
@@ -188,7 +188,7 @@ export const COMMERCIAL: readonly SpaceSolution[] = [
   },
   {
     slug: 'relax-room',
-    title: '릴렉스룸 — 빈자리가 보이는 휴게실',
+    title: '릴렉스룸: 빈자리가 보이는 휴게실',
     description:
       '안마의자는 전력으로, 수면 베드는 레이더로 자리별 재실을 판단해 빈자리 · 남은 시간 · 빈 방 에너지 · 예약을 한 번에 관리합니다.',
     lead: '문을 열어 보지 않아도, 빈자리와 남은 시간이 보입니다. 자리별 재실 데이터 하나로 빈자리 · 이용 시간 · 빈 방 에너지 · 예약을 한 번에 관리합니다.',
@@ -268,7 +268,7 @@ export const COMMERCIAL: readonly SpaceSolution[] = [
         src: '/img/solutions/relax-room-screen.png',
         width: 1920,
         height: 1080,
-        alt: '휴게 공간 현황판 예시 화면 — 화장실 칸별 사용 여부, 안마의자 남은 시간, 릴렉스룸 혼잡도와 실내 환경',
+        alt: '휴게 공간 현황판 예시 화면: 화장실 칸별 사용 여부, 안마의자 남은 시간, 릴렉스룸 혼잡도와 실내 환경',
       },
       heading: '이용자 앱 하나로 확인 · 예약 · 연장까지',
       lead: '문을 열어 보지 않아도: 빈자리는 앱에서, 남은 시간은 알림으로. 시옷 통합관제: 휴게 공간과 건물 설비를 같은 계정으로 관리합니다.',
@@ -286,7 +286,7 @@ export const COMMERCIAL: readonly SpaceSolution[] = [
   },
   {
     slug: 'hotel-smart-room',
-    title: '호텔 스마트룸 — 빈 객실이 스스로 절전',
+    title: '호텔 스마트룸: 빈 객실이 스스로 절전',
     description:
       '레이더 재실센서가 잠든 사람까지 감지해 빈 객실을 절전하고, 호텔은 한 화면으로 보고 투숙객은 앱으로 객실을 제어합니다.',
     lead: '사람이 조작하지 않아도 스스로 움직이는 객실. 레이더 재실센서가 잠든 사람까지 감지해, 카드키가 꽂혀 있어도 빈 객실이면 절전합니다. 호텔은 한 화면으로 보고, 투숙객은 앱으로 제어합니다.',
@@ -355,7 +355,7 @@ export const COMMERCIAL: readonly SpaceSolution[] = [
         src: '/img/solutions/hotel-smart-room-screen.png',
         width: 1920,
         height: 1175,
-        alt: '호텔 관제 대시보드 예시 화면 — 층별 객실 현황(재실·공실·청소·요청)과 실시간 알림',
+        alt: '호텔 관제 대시보드 예시 화면: 층별 객실 현황(재실·공실·청소·요청)과 실시간 알림',
       },
       heading: '한 화면으로 보는 호텔, 간편하게 제어하는 투숙객',
       lead: '휴대폰 접속은 하루 단위로 관리해 이전 투숙객 접근을 차단합니다. 매일 15:00 세션 자동 초기화.',

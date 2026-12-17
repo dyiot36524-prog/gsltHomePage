@@ -20,7 +20,7 @@ export const en: typeof ko = {
         'When you request a consultation (the Contact us form, or “Talk to our team” in the AI consultation): name, email address and inquiry details (required); company name and phone number (optional). If you select “Include this conversation” in the AI consultation, we also receive that conversation.',
         'When you use the AI consultation: the conversation you enter. It is processed only while a response is being generated, and only conversations you choose to send with a consultation request are retained.',
         'When you contact us through our KakaoTalk Channel: your KakaoTalk profile name and profile photo (depending on your settings), the conversation, and any name, contact details or company name you share during the conversation',
-        'Information generated and collected automatically: IP address (used briefly to prevent abuse and not stored), visit statistics (pages visited, referral source, device and browser type, country/region — collected without cookies), and initial referral source (cleared when you close the browser tab)',
+        'Information generated and collected automatically: IP address (used briefly to prevent abuse and not stored), visit statistics (pages visited, referral source, device and browser type, country/region; collected without cookies), and initial referral source (cleared when you close the browser tab)',
       ],
     },
     purpose: {

@@ -29,7 +29,7 @@ export const en: typeof ko = {
     siot: {
       name: 'SIOT',
       desc: 'Building control · Space booking · Automation',
-      lead: 'Booking and access, lighting and HVAC, energy and records — all on one platform.',
+      lead: 'Booking and access, lighting and HVAC, energy and records, all on one platform.',
       pillars: ['Integrated control', 'Space booking', 'Access integration', 'Automation', 'Energy'],
     },
     bizmoa: {
@@ -51,7 +51,7 @@ export const en: typeof ko = {
   footer: {
     intro: [
       'A wireless IoT integration company.',
-      'We turn offices, homes and buildings into smart spaces — without rewiring.',
+      'We turn offices, homes and buildings into smart spaces, without rewiring.',
     ],
     colSolutions: 'Solutions',
     colNews: 'Updates',

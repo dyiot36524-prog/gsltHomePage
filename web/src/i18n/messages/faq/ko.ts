@@ -10,7 +10,7 @@ import { FAQ_GROUPS } from '@/lib/faq';
 export const ko = {
   meta: {
     title: '자주 묻는 질문',
-    description: '배선 공사 없이 되는지, 임대 사무실도 가능한지, 비용은 어떻게 산정되는지 — 자주 받는 질문을 모았습니다.',
+    description: '배선 공사 없이 되는지, 임대 사무실도 가능한지, 비용은 어떻게 산정되는지 등 자주 받는 질문을 모았습니다.',
   },
   title: '자주 묻는 질문',
   lead: '무선 IoT 구축을 검토하실 때 가장 많이 받는 질문입니다.',

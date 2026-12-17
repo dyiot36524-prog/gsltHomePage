@@ -2,9 +2,9 @@ import type { ko } from './ko';
 
 export const en: typeof ko = {
   meta: {
-    title: 'Morak — App for Cohort-Based Groups',
+    title: 'Morak: App for Cohort-Based Groups',
     description:
-      'A mobile community app for alumni and cohort associations. QR business card exchange, cohort and role management, events and attendance — all in one place.',
+      'A mobile community app for alumni and cohort associations. QR business card exchange, cohort and role management, events and attendance, all in one place.',
   },
   ld: {
     name: 'Morak',
@@ -19,13 +19,13 @@ export const en: typeof ko = {
     lead: 'Alumni and cohort associations used to run on scattered group chats, Excel rosters and paper business cards. With digital business cards and cohort management, Morak brings all of your group’s operations together.',
     start: 'Get started with Morak',
     contact: 'Contact us',
-    platforms: 'Web · installable app (PWA) · Google Play — core features are free',
+    platforms: 'Web · installable app (PWA) · Google Play, core features are free',
     logoAlt: 'Morak logo',
   },
-  featureImageAlt: 'Morak — meet through business cards, stay connected through your cohort',
+  featureImageAlt: 'Morak: meet through business cards, stay connected through your cohort',
   features: {
     title: 'Everything you need to run a group',
-    lead: 'From exchanging cards to managing the directory — features for organizers and members alike.',
+    lead: 'Features for organizers and members alike, from exchanging cards to managing the directory.',
     items: [
       {
         tag: 'CARD · QR',
@@ -35,7 +35,7 @@ export const en: typeof ko = {
       {
         tag: 'COHORT',
         title: 'Cohorts · roles',
-        desc: '“Cohort 12, Secretary,” “Cohort 7, Member” — cohort and role appear right on the card, so you know how you’re connected even at a first meeting.',
+        desc: '“Cohort 12, Secretary,” “Cohort 7, Member”: cohort and role appear right on the card, so you know how you’re connected even at a first meeting.',
       },
       {
         tag: 'EVENT',
@@ -90,11 +90,11 @@ export const en: typeof ko = {
     title: 'Screen preview',
     hint: 'Scroll sideways to see more',
     shotAlts: [
-      'Morak home — an online hangout for your cohort',
-      'My groups — gather around interests, connect through cohorts',
-      'Group space — members, events and boards, all in one',
-      'Member management — networking that starts with a single card',
-      'Chat — meetings become conversations, conversations become connections',
+      'Morak home: an online hangout for your cohort',
+      'My groups: gather around interests, connect through cohorts',
+      'Group space: members, events and boards, all in one',
+      'Member management: networking that starts with a single card',
+      'Chat: meetings become conversations, conversations become connections',
     ],
   },
   privacy: {

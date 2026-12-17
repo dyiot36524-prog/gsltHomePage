@@ -113,7 +113,7 @@ function relatedLink(href: string) {
     return f && { href, name: f.keyword, desc: f.lead };
   }
   const sc = sceneBySlug(slug);
-  return sc && { href, name: `${sc.keyword} — 쇼룸 시연`, desc: sc.description };
+  return sc && { href, name: `${sc.keyword}: 쇼룸 시연`, desc: sc.description };
 }
 
 export default function SpaceSolutionView({ s }: { s: SpaceSolutionPage }) {

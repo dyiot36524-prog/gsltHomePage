@@ -63,7 +63,7 @@ export const ko = {
     category: { news: '뉴스', portfolio: '포트폴리오', downloads: '자료실' },
     categoryFallback: '소식',
     /** 요약도 본문도 없을 때의 검색 설명. {title} 글 제목, {site} 상호, {category} 분류. */
-    describe: '{title} — {site} {category}',
+    describe: '{title} | {site} {category}',
     imageAlt: '{title} 대표 이미지',
     views: '조회 {n}',
     pressSummary: 'GSLT가 정리한 요약입니다.',

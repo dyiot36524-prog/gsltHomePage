@@ -2,9 +2,9 @@ import type { ko } from './ko';
 
 export const en: typeof ko = {
   meta: {
-    title: 'SIOT — Space Operating Platform',
+    title: 'SIOT: Space Operating Platform',
     description:
-      'Booking and access, lighting and HVAC, energy and records — all on one platform. SIOT is an intelligent space operations solution that monitors an entire building from one screen.',
+      'Booking and access, lighting and HVAC, energy and records, all on one platform. SIOT is an intelligent space operations solution that monitors an entire building from one screen.',
   },
   ld: {
     name: 'SIOT',
@@ -14,12 +14,12 @@ export const en: typeof ko = {
       'controls equipment in real time on the actual floor plan, and links everything from space booking to QR access pass issuance ' +
       'and lighting and HVAC control in a single flow. It supports multi-layer automation with overlapping conditions.',
     featureList: [
-      'Integrated monitoring and control — real-time view of power, environment, occupancy and device status on one screen',
-      'Space booking — timelines and booking registration by floor, meeting room and bay',
-      'Access integration — mobile QR access passes valid only during the booked time; lighting and HVAC start as the door opens',
-      'Automation — multi-layer automation with overlapping time, occupancy and zone conditions',
-      'Floor plan control — place devices on the actual floor plan and control them from tablets, PCs, touch DIDs and mobile',
-      'Energy — per-device power metering, usage trends and air quality sensing',
+      'Integrated monitoring and control: real-time view of power, environment, occupancy and device status on one screen',
+      'Space booking: timelines and booking registration by floor, meeting room and bay',
+      'Access integration: mobile QR access passes valid only during the booked time; lighting and HVAC start as the door opens',
+      'Automation: multi-layer automation with overlapping time, occupancy and zone conditions',
+      'Floor plan control: place devices on the actual floor plan and control them from tablets, PCs, touch DIDs and mobile',
+      'Energy: per-device power metering, usage trends and air quality sensing',
     ],
   },
   hero: {
@@ -29,7 +29,7 @@ export const en: typeof ko = {
     titleLine: 'The premium solution for',
     titleAccent: 'intelligent space operations',
     lead:
-      'See, open and switch off — all from one screen. Booking and access, lighting and HVAC, energy and records sit on a single platform, ' +
+      'See, open and switch off, all from one screen. Booking and access, lighting and HVAC, energy and records sit on a single platform, ' +
       'added to the space you already have without rewiring.',
     contact: 'Contact us',
     process: 'See how we build',
@@ -54,19 +54,19 @@ export const en: typeof ko = {
         ['Energy', 'Meter power use per device and follow the trends.'],
       ],
       alt:
-        'SIOT introduction slide. SPACE OPERATING PLATFORM — a premium solution for intelligent space operations. ' +
+        'SIOT introduction slide. SPACE OPERATING PLATFORM: a premium solution for intelligent space operations. ' +
         'A laptop shows the integrated dashboard and a phone shows a booking QR access pass, with five items listed: integrated control, space booking, access integration, automation and energy.',
     },
     {
       key: 'booking',
-      title: ['From space booking', 'to HVAC, lighting and access — in one flow'],
+      title: ['From space booking', 'to HVAC, lighting and access, in one flow'],
       lead:
-        'Drawing on our experience building booking systems, SIOT connects schedule data with physical equipment — ' +
+        'Drawing on our experience building booking systems, SIOT connects schedule data with physical equipment, ' +
         'from booking through device control and access control.',
       specs: [],
       alt:
-        'SIOT space booking slide. Four steps — admin booking registration, booking status and timeline, mobile QR access pass, ' +
-        'and access control — shown in sequence with photos of a monitor, laptop, phone and access terminal.',
+        'SIOT space booking slide. Four steps (admin booking registration, booking status and timeline, mobile QR access pass, ' +
+        'and access control) shown in sequence with photos of a monitor, laptop, phone and access terminal.',
     },
     {
       key: 'control',
@@ -91,7 +91,7 @@ export const en: typeof ko = {
         'Granular IoT devices and mixed-vendor equipment on each floor are placed on the actual floor plan, ' +
         'so you can see and control them all on one screen.',
       specs: [
-        ['On the floor plan', 'See what is switched off where — by location, not in a list.'],
+        ['On the floor plan', 'See what is switched off where, by location, not in a list.'],
         [
           'Any device',
           'Tablets, PCs, large touch DIDs and mobile. Fine-grained permissions keep every device in sync in real time.',
@@ -113,7 +113,7 @@ export const en: typeof ko = {
         'equipment on each floor, showing and controlling them on one screen.',
       specs: [],
       alt:
-        'SIOT automation slide. Two tablets show a grid of device cards — lighting, sensors, plugs, remotes — ' +
+        'SIOT automation slide. Two tablets show a grid of device cards (lighting, sensors, plugs, remotes) ' +
         'alongside automation cards for virtual devices, modes and a projector.',
     },
   ],
@@ -127,7 +127,7 @@ export const en: typeof ko = {
   rules: [
     'At 8 a.m., set the indoor temperature on every floor to 23℃.',
     'If motion is detected before then, set the temperature of that zone to 23℃.',
-    'At 10 p.m., turn off the lights and EHP power in every zone except common areas — but not where someone is still present.',
+    'At 10 p.m., turn off the lights and EHP power in every zone except common areas, but not where someone is still present.',
     'From 10 p.m. to 8 a.m., if there is no motion for 5 minutes, turn off all power.',
   ],
   screensTitle: 'Screens in real operation',
@@ -135,7 +135,7 @@ export const en: typeof ko = {
     'These are the admin screens running in our Seongnam showroom. Together with the systems of three screen golf companies ' +
     '(Kakao VX Friends Screen · Golfzon Park · GDR Academy), we are validating per-bay ' +
     'check-in and check-out automation in practice.',
-  screenAlt: 'SIOT {cap} screen — {desc}',
+  screenAlt: 'SIOT {cap} screen: {desc}',
   screens: [
     { key: 'reservations', cap: 'Booking status', desc: 'Place bookings on a timetable and see an operations summary' },
     { key: 'spaces', cap: 'Space management', desc: 'Link access terminals and check-in/check-out automations to each space' },
@@ -149,7 +149,7 @@ export const en: typeof ko = {
     {
       key: 'office2',
       title: 'The disappearing control panel',
-      desc: 'Lighting, blinds and HVAC from a single smartphone. Change your space anytime, anywhere — no complicated switches.',
+      desc: 'Lighting, blinds and HVAC from a single smartphone. Change your space anytime, anywhere. No complicated switches.',
     },
     {
       key: 'office4',
@@ -179,7 +179,7 @@ export const en: typeof ko = {
   spaces: ['Meeting rooms', 'Tennis courts', 'Golf bays', 'Bowling alleys', 'Billiard halls', 'Study rooms', 'Practice rooms', 'Shared offices'],
   scenesTitle: 'Use cases',
   scenesLead:
-    'Meeting rooms, break spaces and restrooms are not managed separately — you see them all on a single SIOT monitoring screen. ' +
+    'Meeting rooms, break spaces and restrooms are not managed separately; you see them all on a single SIOT monitoring screen. ' +
     'Each use case below covers how it works and what administrators see. You can see them in person at our Seongnam showroom.',
   sceneMore: 'Learn more',
   processTitle: 'From consultation to maintenance, in 5 steps',

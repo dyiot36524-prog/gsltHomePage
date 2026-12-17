@@ -799,7 +799,7 @@ function TempSlide() {
           </h4>
           <div className="mt-[20.5px]">
             <Wide minWidth={480}>
-              <svg viewBox="34 76 640 200" className="block h-auto w-full" role="img" aria-label="온도 눈금: 과냉방 설정 예 18°C, 자동 롤백 하한 23°C, 외출 시 기본 25°C — 외출 중에는 18°C에서 25°C로 +7°C 자동 상향">
+              <svg viewBox="34 76 640 200" className="block h-auto w-full" role="img" aria-label="온도 눈금: 과냉방 설정 예 18°C, 자동 롤백 하한 23°C, 외출 시 기본 25°C. 외출 중에는 18°C에서 25°C로 +7°C 자동 상향">
                 <defs>
                   <linearGradient id="hs-temp-bar">
                     <stop offset="0" stopColor="#8ec3e6" />

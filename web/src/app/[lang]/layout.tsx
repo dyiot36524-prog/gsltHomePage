@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Omit<Props, 'children'>): Pro
       siteName: t.name,
       locale: OG_LOCALE[lang],
       url: localeUrl(lang, '/'),
-      images: [ogImage('/', `${t.name} — ${HOME_OG_TITLE}`)],
+      images: [ogImage('/', `${t.name}: ${HOME_OG_TITLE}`)],
     },
     twitter: { card: 'summary_large_image' },
     robots: {

@@ -10,7 +10,7 @@ import { SITE } from '@/lib/site';
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${SITE.nameKo}(${SITE.name}) — 무선 IoT 구축`,
+    name: `${SITE.nameKo}(${SITE.name}): 무선 IoT 구축`,
     short_name: SITE.name,
     description: SITE.description,
     start_url: '/',

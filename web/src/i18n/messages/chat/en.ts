@@ -50,7 +50,7 @@ export const en: typeof ko = {
     unreadable: 'We couldn’t read your request. Please try again.',
     invalid: 'The request format is invalid.',
     empty: 'There’s nothing to send.',
-    tooLong: 'This conversation has gotten long. Our team can help you faster from here — please leave an inquiry.',
+    tooLong: 'This conversation has gotten long. Our team can help you faster from here. Please leave an inquiry.',
     blank: 'You can’t send an empty message.',
     maxChars: 'You can send up to {n} characters at a time.',
     rateLimited: 'Too many requests right now. Please try again shortly.',

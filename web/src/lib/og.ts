@@ -71,9 +71,9 @@ export function ogImage(path: string, alt: string) {
 const STATIC_TITLES: Record<string, string> = {
   '/': HOME_OG_TITLE,
   '/about': '회사소개',
-  '/siot': '시옷 — 공간 운영 플랫폼',
-  '/bizmoa': '비즈모아 — 견적 자동화',
-  '/morak': '모락 — 기수제 모임 앱',
+  '/siot': '시옷: 공간 운영 플랫폼',
+  '/bizmoa': '비즈모아: 견적 자동화',
+  '/morak': '모락: 기수제 모임 앱',
   '/news': '소식',
   '/downloads': '자료실',
   '/portfolio': '시공사례',

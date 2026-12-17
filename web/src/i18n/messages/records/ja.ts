@@ -55,7 +55,7 @@ export const ja: typeof ko = {
     kind: { article: 'お知らせ', press: 'メディア掲載', portfolio: '導入事例', downloads: '資料' },
     category: { news: 'ニュース', portfolio: '導入事例', downloads: '資料' },
     categoryFallback: 'ニュース',
-    describe: '{title} — {site} {category}',
+    describe: '{title}：{site} {category}',
     imageAlt: '{title}のメイン画像',
     views: '閲覧数 {n}',
     pressSummary: 'GSLTがまとめた要約です。',

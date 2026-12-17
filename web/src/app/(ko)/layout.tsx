@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     // 홈 그림은 먹색 바탕 가운데 로고 하나뿐이다(app/og 라우트의 LogoOnly).
     // 하위 페이지는 pageSeo가 자기 제목 그림으로 덮는다. 직접 metadata를 쓰는 페이지가
     // openGraph를 빠뜨리면 이 홈 그림을 물려받는다.
-    images: [ogImage('/', `${SITE.siteName} — ${HOME_OG_TITLE}`)],
+    images: [ogImage('/', `${SITE.siteName}: ${HOME_OG_TITLE}`)],
   },
   twitter: { card: 'summary_large_image' },
   // 검색엔진이 이 사이트를 어떻게 다뤄야 하는지. max-image-preview:large 가 있어야

@@ -4,7 +4,7 @@ import type { SpaceSolution } from './types';
 export const OFFICE: readonly SpaceSolution[] = [
   {
     slug: 'ai-copilot-building',
-    title: 'AI 코파일럿 빌딩 — 말로 묻는 관제',
+    title: 'AI 코파일럿 빌딩: 말로 묻는 관제',
     description:
       '관리자 웹과 시옷 앱에서 말로 묻고 목소리로 듣는 빌딩 관제. 이상 징후와 자동화는 빌딩이 먼저 제안하고, 승인은 담당자가 합니다(개발 중).',
     lead: '말로 묻고, 목소리로 듣고, 빌딩이 먼저 제안합니다. 관리자 웹과 시옷 앱 어디서나 시옷 인텔리전스를 불러 조회·제어·자동화·보고를 말 한 마디로 끝냅니다.',
@@ -54,7 +54,7 @@ export const OFFICE: readonly SpaceSolution[] = [
         src: '/img/solutions/ai-copilot-building-screen.png',
         width: 1059,
         height: 738,
-        alt: '노트북에 띄운 시옷 관리자 웹 통합 관제 화면 — 전력 사용량, 디바이스 연결, 환경센서, 자동화 로그 위젯',
+        alt: '노트북에 띄운 시옷 관리자 웹 통합 관제 화면: 전력 사용량, 디바이스 연결, 환경센서, 자동화 로그 위젯',
       },
       items: [
         { title: '우선순위 정렬', body: '안전, 고장 징후, 에너지 순으로 급한 제안부터 보여줍니다.', fig: '539:24599', icon: 'sort' },
@@ -68,7 +68,7 @@ export const OFFICE: readonly SpaceSolution[] = [
   },
   {
     slug: 'smart-meeting-room',
-    title: '스마트회의실 — 예약·IoT 제어 통합',
+    title: '스마트회의실: 예약·IoT 제어 통합',
     description:
       '회의실 예약과 문·조명·냉난방·화면 제어를 하나로. 예약한 시간에만 내 폰이 열쇠이자 리모컨이 되고, 퇴실하면 기기가 자동으로 꺼집니다.',
     lead: '예약한 시간 동안, 내 폰이 회의실 열쇠이자 리모컨. 회의실 예약과 공간 IoT 제어를 하나로 묶은 솔루션입니다.',
@@ -88,7 +88,7 @@ export const OFFICE: readonly SpaceSolution[] = [
       items: [
         { title: '예약', meta: '13:00', body: '앱에서 빈 회의실을 골라 예약', fig: '867:41805' },
         { title: '입실', meta: '14:00', body: 'QR을 찍으면 문이 열리고 조명·냉난방 ON', fig: '867:41894' },
-        { title: '발표', meta: '14:05', body: '버튼 하나로 발표 모드 — 커튼·조명·화면', fig: '867:41978' },
+        { title: '발표', meta: '14:05', body: '버튼 하나로 발표 모드: 커튼·조명·화면', fig: '867:41978' },
         { title: '퇴실', meta: '15:00', body: '퇴실하면 자동으로 조명·냉난방·콘센트 OFF', fig: '867:42061' },
       ],
       note: '시각은 예시이고, 자동화 내용은 현장 설정에 따라 다릅니다.',
@@ -120,7 +120,7 @@ export const OFFICE: readonly SpaceSolution[] = [
         src: '/img/solutions/smart-meeting-room-screen.png',
         width: 1576,
         height: 992,
-        alt: '관리자 웹 회의실 예약 보드 — 회의실별로 시간대 예약이 가로 막대로 놓인 화면',
+        alt: '관리자 웹 회의실 예약 보드: 회의실별로 시간대 예약이 가로 막대로 놓인 화면',
       },
       items: [
         { title: '예약 관리', body: '등록 · 30분 연장 · 강제 취소', fig: '870:42084', icon: 'calendar' },
@@ -150,7 +150,7 @@ export const OFFICE: readonly SpaceSolution[] = [
     related: ['/siot/meeting-room', '/solutions/smart-office'],
   },  {
     slug: 'power-monitoring',
-    title: '전력관제 — 회로별 계측·자동 절감',
+    title: '전력관제: 회로별 계측·자동 절감',
     description:
       '분전반부터 콘센트까지 전력을 계측하고 재실·조도·시간에 맞춰 자동 절감합니다. BEMS가 부담스러운 중소 공간을 위한 무선 에너지 관리입니다.',
     lead: '고지서 한 장 대신, 회로별로 보고 자동으로 줄입니다. 분전반부터 콘센트까지 계측하고, 재실·조도·시간에 맞춰 자동 절감합니다.',
@@ -198,7 +198,7 @@ export const OFFICE: readonly SpaceSolution[] = [
         heading: '무엇이 달라지나',
         viz: 'compare',
         items: [
-          { title: '전기 사용량', meta: '월말 고지서로 보는 전기 — 총액만 알고 새는 곳은 모름', body: '회로·기기별 사용량 실시간 확인', fig: '1158:63166' },
+          { title: '전기 사용량', meta: '월말 고지서로 보는 전기: 총액만 알고 새는 곳은 모름', body: '회로·기기별 사용량 실시간 확인', fig: '1158:63166' },
           { title: '소등·절감', meta: '사람이 돌며 소등, 놓치면 밤새 점등', body: '재실·스케줄 기반 자동 차단·절감', fig: '1158:63168' },
           { title: '절감 기록', meta: '절감 노력이 기록으로 남지 않음', body: '월간 리포트로 개선 효과 확인', fig: '1158:63170' },
         ],
@@ -226,7 +226,7 @@ export const OFFICE: readonly SpaceSolution[] = [
   },
   {
     slug: 'access-control',
-    title: '출입관제 — 단말 3안, 운영은 하나',
+    title: '출입관제: 단말 3안, 운영은 하나',
     description:
       '카드·PIN·얼굴·휴대폰 인증 단말 3종 중 문에 맞게 고르면, 권한·기록·자동화는 시옷이 맡습니다. 방문객은 QR 하나로 출입합니다.',
     lead: '문에 맞는 단말을 고르면, 권한·기록·자동화는 시옷이 맡습니다. 카드·PIN·얼굴·휴대폰 인증 단말 3종 중 현장에 맞게 고릅니다.',
@@ -256,9 +256,9 @@ export const OFFICE: readonly SpaceSolution[] = [
       {
         heading: '어떤 문에 어떤 단말: A08 · S535 · A05',
         items: [
-          { title: 'A08 — 기존 카드 그대로', body: '카드·PIN·QR·모바일 키로 사무실·회의실·실별 문에. 사원증 교체 없이 도입하고, 동의서·얼굴 등록이 없습니다.', fig: '415:11622', icon: 'card' },
-          { title: 'S535 — 로비 한 대로 인증과 방문객 응대', body: '얼굴·카드·QR·폰 인증에 방문객 호출까지. 영상 응대 후 관리실·담당자 스마트폰에서 개방합니다.', fig: '415:11678', icon: 'gate' },
-          { title: 'A05 — 손 안 대고 열리는 실내 문', body: '얼굴(핸즈프리)·카드·QR·폰. 얼굴은 빌려줄 수 없어 보안구역에 적합하고, 미등록자는 QR·카드로 같은 문을 씁니다.', fig: '415:11734', icon: 'face' },
+          { title: 'A08: 기존 카드 그대로', body: '카드·PIN·QR·모바일 키로 사무실·회의실·실별 문에. 사원증 교체 없이 도입하고, 동의서·얼굴 등록이 없습니다.', fig: '415:11622', icon: 'card' },
+          { title: 'S535: 로비 한 대로 인증과 방문객 응대', body: '얼굴·카드·QR·폰 인증에 방문객 호출까지. 영상 응대 후 관리실·담당자 스마트폰에서 개방합니다.', fig: '415:11678', icon: 'gate' },
+          { title: 'A05: 손 안 대고 열리는 실내 문', body: '얼굴(핸즈프리)·카드·QR·폰. 얼굴은 빌려줄 수 없어 보안구역에 적합하고, 미등록자는 QR·카드로 같은 문을 씁니다.', fig: '415:11734', icon: 'face' },
         ],
         note: '혼합 구성을 권장합니다: 로비는 S535, 실별 문은 A08·A05.',
       },
@@ -290,7 +290,7 @@ export const OFFICE: readonly SpaceSolution[] = [
   },
   {
     slug: 'indoor-air-quality',
-    title: '실내 공기질 — 측정이 곧 제어',
+    title: '실내 공기질: 측정이 곧 제어',
     description:
       '벽부형 측정기 하나로 CO₂·미세먼지·온습도를 재고, 기준을 넘으면 환기·산소·청정 장비를 자동으로 켭니다. 답답해지기 전에 공기가 바뀝니다.',
     lead: '측정기 하나가 환기·산소·청정 장비를 움직입니다. CO₂·미세먼지·온습도를 실시간으로 측정하고, 기준을 넘으면 환기·공조를 자동으로 가동합니다.',
@@ -358,7 +358,7 @@ export const OFFICE: readonly SpaceSolution[] = [
         src: '/img/solutions/indoor-air-quality-screen.png',
         width: 1920,
         height: 706,
-        alt: '시옷 공기질 대시보드 예시 화면 — 층 평면의 구역별 상태, CO₂·PM2.5·온도·습도 측정값, CO₂ 추이와 자동화 규칙',
+        alt: '시옷 공기질 대시보드 예시 화면: 층 평면의 구역별 상태, CO₂·PM2.5·온도·습도 측정값, CO₂ 추이와 자동화 규칙',
       },
       heading: '시옷 공기질 대시보드',
       lead: '측정에서 끝나지 않는, 측정값이 곧 제어 신호가 되는 공기질 자동화.',

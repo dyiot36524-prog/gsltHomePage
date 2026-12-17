@@ -30,7 +30,7 @@ function section(title: string, body: string): string {
 export async function GET() {
   const parts: string[] = [];
 
-  parts.push(`# ${SITE.siteName} — 전체 안내
+  parts.push(`# ${SITE.siteName}: 전체 안내
 
 > ${SITE.description}
 > 이 문서는 ${SITE.url} 에 공개된 내용을 한곳에 모은 것이다. 요약 목차는 ${SITE.url}/llms.txt 에 있다.
@@ -55,7 +55,7 @@ export async function GET() {
   parts.push(
     section(
       '솔루션',
-      SOLUTIONS.map((s) => `- ${s.name} (${s.en}) — ${s.desc}. ${SITE.url}${s.href}`).join('\n'),
+      SOLUTIONS.map((s) => `- ${s.name} (${s.en}): ${s.desc}. ${SITE.url}${s.href}`).join('\n'),
     ),
   );
 
@@ -73,14 +73,14 @@ export async function GET() {
       '시옷 활용 장면',
       SCENES.map((s) =>
         [
-          `### ${s.keyword} — ${SITE.url}/siot/${s.slug}`,
+          `### ${s.keyword} | ${SITE.url}/siot/${s.slug}`,
           s.lead,
           `이런 일이 생긴다: ${s.problem}`,
           '동작:\n' + s.how.map(([name, desc]) => `- ${name}: ${desc}`).join('\n'),
           '관리자 화면에서 보는 것: ' + s.admin.join(', '),
           '붙는 장비: ' + s.devices.join(', '),
           s.faq.map((q) => `**Q. ${q.q}**\nA. ${q.a}`).join('\n\n'),
-          '현재 성남 쇼룸에서 시연한다 — 시연 신청: ' + `${SITE.url}/contact?demo=${s.slug}`,
+          '현재 성남 쇼룸에서 시연한다. 시연 신청: ' + `${SITE.url}/contact?demo=${s.slug}`,
         ].join('\n\n'),
       ).join('\n\n'),
     ),
@@ -91,12 +91,12 @@ export async function GET() {
       '구축 분야',
       FIELDS.map((f) =>
         [
-          `### ${f.keyword} — ${SITE.url}/solutions/${f.slug}`,
+          `### ${f.keyword} | ${SITE.url}/solutions/${f.slug}`,
           f.lead,
           `이 공간에서 생기는 일: ${f.problem}`,
           '짓는 방식:\n' + f.approach.map(([name, desc]) => `- ${name}: ${desc}`).join('\n'),
           '붙는 것: ' + f.features.join(', '),
-          `받치는 제품: ${f.product.name} — ${f.product.why}`,
+          `받치는 제품: ${f.product.name}. ${f.product.why}`,
           f.faq.map((q) => `**Q. ${q.q}**\nA. ${q.a}`).join('\n\n'),
         ].join('\n\n'),
       ).join('\n\n'),
@@ -106,9 +106,9 @@ export async function GET() {
   parts.push(
     section(
       SPACE_LABEL,
-      `공간 유형별 구성 안내(한국어) — 모아 보기 ${SITE.url}/solutions\n\n` +
-        `3D 스마트빌딩(구축 예시) — ${SITE.url}/showcase\n아래 솔루션 18가지를 한 건물의 층마다 하나씩 담아, 로비 출입부터 회의실·주차장까지 사람이 쓰는 장면으로 보여 주는 3D 화면(한국어).\n\n` +
-        SPACE_SOLUTIONS.map((s) => `### ${SPACE_NAMES[s.slug].name}${SPACE_NAMES[s.slug].dev ? ' (개발 중)' : ''} — ${SITE.url}/solutions/${s.slug}\n\n${s.lead}`).join('\n\n'),
+      `공간 유형별 구성 안내(한국어): 모아 보기 ${SITE.url}/solutions\n\n` +
+        `3D 스마트빌딩(구축 예시): ${SITE.url}/showcase\n아래 솔루션 18가지를 한 건물의 층마다 하나씩 담아, 로비 출입부터 회의실·주차장까지 사람이 쓰는 장면으로 보여 주는 3D 화면(한국어).\n\n` +
+        SPACE_SOLUTIONS.map((s) => `### ${SPACE_NAMES[s.slug].name}${SPACE_NAMES[s.slug].dev ? ' (개발 중)' : ''} | ${SITE.url}/solutions/${s.slug}\n\n${s.lead}`).join('\n\n'),
     ),
   );
 
@@ -127,7 +127,7 @@ export async function GET() {
               const outlet = isPress(p) && p.outlet ? ` · ${p.outlet} 보도` : '';
               // 본문 안의 제목(## …)은 글 제목(###) 아래로 내린다. 그대로 두면 문서 목차가 무너진다.
               const body = String(p.body).trim().replace(/^#{1,6}\s+/gm, '#### ');
-              return `### ${p.title}\n\n${postDateLabel(p)}${outlet} — ${SITE.url}/news/${p.id}\n\n${body}`;
+              return `### ${p.title}\n\n${postDateLabel(p)}${outlet} · ${SITE.url}/news/${p.id}\n\n${body}`;
             })
             .join('\n\n'),
         ),

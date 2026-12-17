@@ -24,7 +24,7 @@ export const en: typeof ko = {
         },
         {
           q: 'Can it be installed in an existing building or a leased office?',
-          a: 'Yes. Because there is no construction work, there is little to restore when you move out, which makes it a good fit for leased spaces. We propose a setup tailored to the type and size of your space — office, residential or building.',
+          a: 'Yes. Because there is no construction work, there is little to restore when you move out, which makes it a good fit for leased spaces. We propose a setup tailored to the type and size of your space: office, residential or building.',
         },
         {
           q: 'What does the project process look like?',
@@ -40,7 +40,7 @@ export const en: typeof ko = {
         },
         {
           q: 'Do you only supply the solution, or do you handle installation too?',
-          a: 'GSLT does more than supply solutions — we go on site, carry out the installation ourselves and take responsibility through to operation. One company handles the entire process — consultation and requirements analysis, on-site survey, design and quote, installation, and inspection and maintenance — so clients do not need to coordinate multiple contractors. We continue to support operations after handover.',
+          a: 'GSLT does more than supply solutions: we go on site, carry out the installation ourselves and take responsibility through to operation. One company handles the entire process (consultation and requirements analysis, on-site survey, design and quote, installation, and inspection and maintenance), so clients do not need to coordinate multiple contractors. We continue to support operations after handover.',
         },
         {
           q: 'How do I request a quote?',
@@ -54,7 +54,7 @@ export const en: typeof ko = {
       items: [
         {
           q: 'What is SIOT?',
-          a: 'SIOT is an intelligent Space Operating Platform developed by GSLT. It brings five functions — integrated monitoring and control, space booking, access integration, automation and energy — into one system, so you can see power, environment, occupancy and device status on a single screen and control devices directly on your actual floor plan. It supports multi-layer automation that combines time, occupancy and zone conditions, and it runs on top of the space you already use, without rewiring.',
+          a: 'SIOT is an intelligent Space Operating Platform developed by GSLT. It brings five functions (integrated monitoring and control, space booking, access integration, automation and energy) into one system, so you can see power, environment, occupancy and device status on a single screen and control devices directly on your actual floor plan. It supports multi-layer automation that combines time, occupancy and zone conditions, and it runs on top of the space you already use, without rewiring.',
         },
         {
           q: 'Which communication protocols are supported?',
@@ -86,7 +86,7 @@ export const en: typeof ko = {
         },
         {
           q: 'What is BizMoa?',
-          a: 'BizMoa is a SaaS that automates installation quotes for IoT and electrical contractors. Place devices on an architectural floor plan and it generates a quote that combines device unit prices with labor costs by trade; once the quote is confirmed, the contract and delivery confirmation are drawn up automatically as well. It suits IoT and smart home installers, security and CCTV installers, network infrastructure companies, and electrical and telecom contractors — and GSLT itself uses BizMoa to produce quotes at the design and quote stage.',
+          a: 'BizMoa is a SaaS that automates installation quotes for IoT and electrical contractors. Place devices on an architectural floor plan and it generates a quote that combines device unit prices with labor costs by trade; once the quote is confirmed, the contract and delivery confirmation are drawn up automatically as well. It suits IoT and smart home installers, security and CCTV installers, network infrastructure companies, and electrical and telecom contractors. GSLT itself uses BizMoa to produce quotes at the design and quote stage.',
         },
       ],
     },
@@ -108,7 +108,7 @@ export const en: typeof ko = {
         },
         {
           q: 'Besides IoT projects, do you offer enterprise AX or custom web development?',
-          a: 'Yes. We also provide enterprise AX (AI transformation), which reshapes a company’s work environment around AI, and custom SI web development tailored to each client. We also build access control, membership management and booking systems, and integrate them with SIOT — together with facial recognition and QR access authentication — into a single operational framework.',
+          a: 'Yes. We also provide enterprise AX (AI transformation), which reshapes a company’s work environment around AI, and custom SI web development tailored to each client. We also build access control, membership management and booking systems, and integrate them with SIOT, together with facial recognition and QR access authentication, into a single operational framework.',
         },
         {
           q: 'Are GSLT and GSLT Furniture (gslf.kr) the same company?',

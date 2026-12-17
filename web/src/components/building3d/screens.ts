@@ -401,7 +401,7 @@ export function paintKids(get: () => { inside: number; cap: number; wait: number
     txt(c, '종료 10분 전', 520, 354, 24, '#4e5968', 700);
     txt(c, `${d.soon}명`, 884, 362, 46, '#ef6f8e', 900, 'right');
     rr(c, 48, 428, 864, 120, 20, d.alert ? '#fde8e8' : '#eef8f1');
-    txt(c, d.alert ? '⚠ 보호자 없이 퇴장 시도 — 퇴장 게이트 잠김' : '✓ 퇴장은 등록된 보호자 인증으로만 열립니다', 80, 500, 28, d.alert ? '#c2261c' : '#12853a', 800);
+    txt(c, d.alert ? '⚠ 보호자 없이 퇴장 시도: 퇴장 게이트 잠김' : '✓ 퇴장은 등록된 보호자 인증으로만 열립니다', 80, 500, 28, d.alert ? '#c2261c' : '#12853a', 800);
   };
 }
 

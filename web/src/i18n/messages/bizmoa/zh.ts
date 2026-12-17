@@ -2,7 +2,7 @@ import type { ko } from './ko';
 
 export const zh: typeof ko = {
   meta: {
-    title: 'BizMoa — 报价自动化',
+    title: 'BizMoa：报价自动化',
     description:
       '在图纸上布置设备，即可自动生成报价单、合同和交付确认书。面向物联网与电气施工企业的 B2B SaaS。',
   },
@@ -37,7 +37,7 @@ export const zh: typeof ko = {
         { name: '设备分类树', desc: '从按品类划分的分类树中选取设备，直接放到图纸上' },
       ],
       punch: '拖拽一次，布置完成。',
-      shotAlts: ['BizMoa 图纸编辑器——建筑图纸上以彩色标记布置物联网设备的界面'],
+      shotAlts: ['BizMoa 图纸编辑器：建筑图纸上以彩色标记布置物联网设备的界面'],
     },
     {
       title: '自动生成设备＋人工费合并报价单',
@@ -48,7 +48,7 @@ export const zh: typeof ko = {
         { name: 'Excel · PDF 导出', desc: '将完成的报价单直接发送给客户' },
       ],
       punch: '布置完成，报价即出。',
-      shotAlts: ['BizMoa 报价单界面——按项目汇总设备单价与人工费的报价明细'],
+      shotAlts: ['BizMoa 报价单界面：按项目汇总设备单价与人工费的报价明细'],
     },
     {
       title: '从合同到交付，一键自动生成',
@@ -60,8 +60,8 @@ export const zh: typeof ko = {
       ],
       punch: '合同与交付文件，一键搞定。',
       shotAlts: [
-        'BizMoa 合同界面——由报价数据生成的正式合同格式',
-        'BizMoa 交付确认书界面——逐项交付确认清单',
+        'BizMoa 合同界面：由报价数据生成的正式合同格式',
+        'BizMoa 交付确认书界面：逐项交付确认清单',
       ],
     },
     {
@@ -74,8 +74,8 @@ export const zh: typeof ko = {
       ],
       punch: '所有项目，一屏掌握。',
       shotAlts: [
-        'BizMoa 项目卡片界面——以卡片整理各现场进度与金额的仪表盘',
-        'BizMoa 报价历史界面——按时间顺序保存的报价修改版本列表',
+        'BizMoa 项目卡片界面：以卡片整理各现场进度与金额的仪表盘',
+        'BizMoa 报价历史界面：按时间顺序保存的报价修改版本列表',
       ],
     },
     {
@@ -88,8 +88,8 @@ export const zh: typeof ko = {
       ],
       punch: '三级权限，守护数据安全。',
       shotAlts: [
-        'BizMoa 人工费单价表界面——按职级设置时薪、日薪、月薪单价',
-        'BizMoa 用户管理界面——管理员、经理、管理专员权限设置',
+        'BizMoa 人工费单价表界面：按职级设置时薪、日薪、月薪单价',
+        'BizMoa 用户管理界面：管理员、经理、管理专员权限设置',
       ],
     },
   ],

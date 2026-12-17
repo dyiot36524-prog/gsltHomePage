@@ -2,10 +2,10 @@ import type { ko } from './ko';
 
 /** 적용 조건(CONDITIONS)의 뒷부분. 스마트홈 FAQ는 앞머리만 달리 쓴다 — 한국어 원문과 같다. */
 const SITE_FACTORS =
-  '— floor area and floor layout, the type and age of existing equipment, where power is available, ' +
+  ': floor area and floor layout, the type and age of existing equipment, where power is available, ' +
   'how far wireless signals reach, and whether the existing control system is open. Older equipment that supports ' +
   'only closed protocols may need an added gateway or partial replacement, and this is confirmed during the on-site survey.';
-const CONDITIONS = 'Whether it can be applied depends on site conditions ' + SITE_FACTORS;
+const CONDITIONS = 'Whether it can be applied depends on site conditions' + SITE_FACTORS;
 const DEVICES_LEAD =
   'Our open architecture supports Wi-Fi, Bluetooth, ZigBee and Z-Wave together, bringing devices from different manufacturers onto one screen.';
 
@@ -34,7 +34,7 @@ export const en: typeof ko = {
       keyword: 'Smart Office Integration',
       title: 'Smart Office Integration · No Rewiring',
       description:
-        'Make your office smart without tearing anything out — occupancy sensors, HCL lighting and meeting-room booking integration. We survey, install and maintain it ourselves.',
+        'Make your office smart without tearing anything out: occupancy sensors, HCL lighting and meeting-room booking integration. We survey, install and maintain it ourselves.',
       lead:
         'Every office has its own floor layout and way of working. A smart office starts not with a standard package, but with a survey of the actual space.',
       problem:
@@ -82,7 +82,7 @@ export const en: typeof ko = {
       description:
         'Turn existing houses and apartments into smart homes without major construction. A cloud wall pad and lobby phone control lighting, heating, cooling and security in one place.',
       lead:
-        'We convert existing houses and apartments, too — without major construction. Smart homes are not only for new builds.',
+        'We convert existing houses and apartments too, without major construction. Smart homes are not only for new builds.',
       problem:
         'Smart home features are often thought of as something that has to be designed in at the new-build stage. But most homes people actually live in are already built. ' +
         'In homes where walls cannot be opened up for new wiring, lighting, heating and cooling, and security each run on their own.',
@@ -106,7 +106,7 @@ export const en: typeof ko = {
       faq: [
         {
           q: 'Does it work in older apartments?',
-          a: 'It is designed to convert existing houses and apartments without major construction. That said, the scope depends on site conditions ' + SITE_FACTORS,
+          a: 'It is designed to convert existing houses and apartments without major construction. That said, the scope depends on site conditions' + SITE_FACTORS,
         },
         {
           q: 'What can be controlled?',
@@ -122,9 +122,9 @@ export const en: typeof ko = {
       keyword: 'Smart Building Integration',
       title: 'Smart Building · Integrated Monitoring & Control',
       description:
-        'Access control, energy management and safety systems on one platform — layered onto existing buildings, not just new ones, and monitored and controlled from one screen.',
+        'Access control, energy management and safety systems on one platform, layered onto existing buildings, not just new ones, and monitored and controlled from one screen.',
       lead:
-        'We bring access control, energy management and safety systems together on one platform — layered onto existing buildings as they are, not only new ones.',
+        'We bring access control, energy management and safety systems together on one platform, layered onto existing buildings as they are, not only new ones.',
       problem:
         'In most buildings, access, power, HVAC and fire safety each run on separately installed systems. Finding where a problem occurred means checking several screens, and people fill the gaps between them. ' +
         'And adding a new system to an existing building runs straight into the obstacle of rewiring.',
@@ -157,7 +157,7 @@ export const en: typeof ko = {
         },
         {
           q: 'Where can the monitoring screen be viewed?',
-          a: 'Not only on a PC — the same floor plan is available on tablets, large touch displays and mobile devices. Permissions can be assigned separately, and every device stays in sync with the others in real time.',
+          a: 'The same floor plan is available not only on a PC but also on tablets, large touch displays and mobile devices. Permissions can be assigned separately, and every device stays in sync with the others in real time.',
         },
       ],
     },
@@ -187,7 +187,7 @@ export const en: typeof ko = {
         'History export to CSV',
       ],
       featuresLead:
-        'A single booking flows through access pass issuance, check-in and check-out, lighting and HVAC control, and usage records — all within SIOT.',
+        'A single booking flows through access pass issuance, check-in and check-out, lighting and HVAC control, and usage records, all within SIOT.',
       product: {
         name: 'SIOT',
         why: 'Connects schedule data and physical equipment in one flow, from booking through device control and access control.',
@@ -195,7 +195,7 @@ export const en: typeof ko = {
       faq: [
         {
           q: 'What kinds of spaces can it be used for?',
-          a: 'Any space allocated by the hour, whatever its form — meeting rooms, tennis courts, golf bays, bowling alleys, billiard halls, study rooms, practice rooms, shared offices. What turns on is set separately for each space.',
+          a: 'Any space allocated by the hour, whatever its form: meeting rooms, tennis courts, golf bays, bowling alleys, billiard halls, study rooms, practice rooms, shared offices. What turns on is set separately for each space.',
         },
         {
           q: 'Is it in operation anywhere?',
@@ -213,12 +213,12 @@ export const en: typeof ko = {
       description:
         'AI building monitoring that uses equipment data to predict anomalies, and goes beyond the alarm to response procedures and work orders. Two predictive maintenance patents filed.',
       lead:
-        'We gather equipment data to predict signs of trouble. AI building monitoring does not stop at an alarm — it carries through to response procedures and work orders.',
+        'We gather equipment data to predict signs of trouble. AI building monitoring does not stop at an alarm; it carries through to response procedures and work orders.',
       problem:
         'Conventional predictive maintenance often stops at detecting equipment anomalies or flagging the likelihood of failure. Yet even for the same fault, the actual repair procedure varies with the equipment’s manufacturer, age, criticality, operating environment, parts inventory and technician constraints. ' +
         'After the alarm, deciding what to do and how is still left to people.',
       approach: [
-        ['Bring it together', 'Data from equipment with differing manufacturers and communication methods — lighting, HVAC, access control, wall pads — is gathered in one place to analyze changes in status.'],
+        ['Bring it together', 'Data from equipment with differing manufacturers and communication methods (lighting, HVAC, access control, wall pads) is gathered in one place to analyze changes in status.'],
         ['Choose the procedure', 'Weighing not only the fault type but also equipment type, age, criticality, operating environment and past maintenance history, it recommends the standard operating procedure that suits that equipment.'],
         ['Turn it into work orders', 'The selected procedure becomes work orders that on-site technicians can carry out straight from their phones, with the order and priority of each step laid out.'],
         ['Learn from results', 'Completed work results are fed back into the system to refine the procedures and the model.'],
@@ -241,7 +241,7 @@ export const en: typeof ko = {
       faq: [
         {
           q: 'How is it different from a conventional BMS?',
-          a: 'It does not stop at the alarm. With two technologies for which patents were filed in 2026 — one that automatically selects a standard operating procedure from IoT equipment data, and one that automatically turns that procedure into work orders — the aim is to automate the response steps that follow a failure prediction.',
+          a: 'It does not stop at the alarm. With two technologies for which patents were filed in 2026 (one that automatically selects a standard operating procedure from IoT equipment data, and one that automatically turns that procedure into work orders), the aim is to automate the response steps that follow a failure prediction.',
         },
         {
           q: 'Do we have to replace all our equipment?',
@@ -257,7 +257,7 @@ export const en: typeof ko = {
       keyword: 'AI Office',
       title: 'AI Office · Occupancy-Based Control',
       description:
-        'An office that adjusts its own lighting and HVAC based on occupancy and usage patterns — down to compound rules that layer time, occupancy and zone conditions.',
+        'An office that adjusts its own lighting and HVAC based on occupancy and usage patterns, down to compound rules that layer time, occupancy and zone conditions.',
       lead:
         'Lighting and HVAC adjust automatically based on occupancy and usage patterns. No power is spent on zones where no one is present.',
       problem:
@@ -284,7 +284,7 @@ export const en: typeof ko = {
       faq: [
         {
           q: 'What does a compound rule look like?',
-          a: 'For example: set every floor to 23℃ at 8 a.m., but if motion is detected earlier, bring that zone to temperature first. At 10 p.m., switch off the lights and EHPs everywhere except common areas — but not while someone is still there. Between 10 p.m. and 8 a.m., if no motion is detected for 5 minutes, cut all power.',
+          a: 'For example: set every floor to 23℃ at 8 a.m., but if motion is detected earlier, bring that zone to temperature first. At 10 p.m., switch off the lights and EHPs everywhere except common areas, but not while someone is still there. Between 10 p.m. and 8 a.m., if no motion is detected for 5 minutes, cut all power.',
         },
         {
           q: 'How much energy can it save?',

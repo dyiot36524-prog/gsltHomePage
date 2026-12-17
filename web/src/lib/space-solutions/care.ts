@@ -4,7 +4,7 @@ import type { SpaceSolution } from './types';
 export const CARE: readonly SpaceSolution[] = [
   {
     slug: 'nursing-hospital-safety',
-    title: '요양병원 안전 — 이탈·낙상·호출',
+    title: '요양병원 안전: 이탈·낙상·호출',
     description:
       '야간·주말 돌봄 공백을 센서와 알림으로 보완합니다. 환자 이탈·낙상·긴급호출을 감지해 관제 화면과 담당자 스마트폰으로 바로 알립니다.',
     lead: '야간 · 주말 돌봄 공백을, 센서가 먼저 감지하고 알립니다. 환자 이탈 · 낙상 · 긴급호출 세 가지 위험 상황을 감지 → 인지 → 알림 → 조치 4단계로 처리합니다.',
@@ -86,7 +86,7 @@ export const CARE: readonly SpaceSolution[] = [
         src: '/img/solutions/nursing-hospital-safety-screen.png',
         width: 1920,
         height: 1032,
-        alt: '요양병원 관제 화면 예시 — 병동 도면 위 긴급호출·낙상감지·이탈감지 이벤트와 이벤트 상세',
+        alt: '요양병원 관제 화면 예시: 병동 도면 위 긴급호출·낙상감지·이탈감지 이벤트와 이벤트 상세',
       },
       heading: '모든 병실을 한 화면에, 알림은 손 안에',
       items: [
@@ -110,7 +110,7 @@ export const CARE: readonly SpaceSolution[] = [
   },
   {
     slug: 'fire-detection',
-    title: '화재감지 — 2중 감시·즉시 전파',
+    title: '화재감지: 2중 감시·즉시 전파',
     description:
       '열화상으로 이상 온도를 먼저 잡고, 불꽃이 감지되면 시옷과 소방 수신기 두 경로로 전달합니다. 관리자가 자리에 없어도 먼저 움직입니다.',
     lead: '불이 번지기 전에 먼저 감지하고, 두 갈래로 알립니다. 열화상으로 이상 온도를 먼저 잡고, 불꽃이 감지되면 시옷과 소방 수신기 두 경로로 전달합니다.',
@@ -205,7 +205,7 @@ export const CARE: readonly SpaceSolution[] = [
         src: '/img/solutions/fire-detection-screen.png',
         width: 1380,
         height: 800,
-        alt: '화재 감시 관리자 웹 예시 화면 — 감지기 수, 오늘 경보·주의, 구역별 실시간 감지 현황',
+        alt: '화재 감시 관리자 웹 예시 화면: 감지기 수, 오늘 경보·주의, 구역별 실시간 감지 현황',
       },
       heading: '관리자 앱 하나로 감지 · 확인 · 대응까지',
       lead: '알림은 사람에게, 경보는 현장에: 관리자가 자리에 없어도 먼저 움직이는 앱. 관제 화면 + 시옷 통합관제로 화재 감시와 건물 설비를 같은 계정으로 관리합니다.',
@@ -233,7 +233,7 @@ export const CARE: readonly SpaceSolution[] = [
   },
   {
     slug: 'smart-classroom',
-    title: '스마트 강의실 — 스위치 교체로 연결',
+    title: '스마트 강의실: 스위치 교체로 연결',
     description:
       '유선 공사 없이 스위치 교체만으로 강의동의 전등·냉난방·전자제품을 무선 연결하고, 스마트폰과 관리실 PC에서 원격·자동으로 관리합니다.',
     lead: '스위치 교체만으로, 강의동 전체가 연결됩니다. 유선 공사 없이 무선으로 구축하고, 스마트폰 · 관리실 PC에서 모든 강의실의 전등 · 냉난방 · 전자제품을 원격 · 자동 관리합니다.',
@@ -315,7 +315,7 @@ export const CARE: readonly SpaceSolution[] = [
   },
   {
     slug: 'smart-shelter',
-    title: '스마트 쉼터 — IoT 7종 통합관제',
+    title: '스마트 쉼터: IoT 7종 통합관제',
     description:
       '부스형 쉼터에 냉난방·공조·공기질·CCTV·조명·재실·환경 센서를 달고, 여러 쉼터를 시옷 한 화면에서 관제합니다. 이상 시 담당자에게 바로 알립니다.',
     lead: '냉난방부터 CCTV까지, IoT 7종이 연결되는 스마트 부스 쉼터. 도심 곳곳에 생기는 부스형 쉼터에 냉난방 · 공조 · 공기질 · CCTV · 조명 · 재실 · 환경 센서를 달고, 여러 쉼터를 시옷 한 화면에서 관제합니다.',
@@ -378,7 +378,7 @@ export const CARE: readonly SpaceSolution[] = [
         src: '/img/solutions/smart-shelter-screen.png',
         width: 1656,
         height: 992,
-        alt: '시옷 스마트 쉼터 통합 관제 예시 화면 — 쉼터 지도, 쉼터별 CCTV·실내 환경, 이상 알림, 시간대별 이용 인원·전력',
+        alt: '시옷 스마트 쉼터 통합 관제 예시 화면: 쉼터 지도, 쉼터별 CCTV·실내 환경, 이상 알림, 시간대별 이용 인원·전력',
       },
       heading: '도시 곳곳의 쉼터를 한 화면에서 보는 시옷 통합 관제',
       lead: '시옷 대시보드에 쉼터마다 온도 · 공기질 · 재실 · 장비 · CCTV 상태가 실시간으로 모이고, 이상이 생기면 담당자에게 바로 알립니다.',
@@ -397,7 +397,7 @@ export const CARE: readonly SpaceSolution[] = [
   },
   {
     slug: 'kids-cafe',
-    title: '키즈카페 무인 출입 — 보호자 확인',
+    title: '키즈카페 무인 출입: 보호자 확인',
     description:
       '직원 없이도 입장은 빠르게, 퇴장은 등록된 보호자 인증으로만 열립니다. 출입 데이터 하나로 입장·안전·정산·자동화를 해결합니다.',
     lead: '직원 없이도 아이는 안전하게, 입장은 빠르게. 출입 데이터 하나로 입장 · 안전 · 정산 · 자동화를 해결합니다. 퇴장은 등록된 보호자 인증으로만 열려, 아이 혼자서는 나갈 수 없습니다.',
@@ -477,7 +477,7 @@ export const CARE: readonly SpaceSolution[] = [
         src: '/img/solutions/kids-cafe-screen.png',
         width: 1380,
         height: 800,
-        alt: '키즈카페 관리자 웹 예시 화면 — 현재 재실·오늘 입장·종료 임박 인원과 실시간 입장 현황',
+        alt: '키즈카페 관리자 웹 예시 화면: 현재 재실·오늘 입장·종료 임박 인원과 실시간 입장 현황',
       },
       heading: '보호자 앱과 관리자 웹',
       lead: '보호자 앱은 iOS · Android 맞춤 개발: 매장 로컬 서버 · 시옷 플랫폼과 실시간 연동. 관리자 웹은 PC · 태블릿 브라우저에서 입장 현황, 이용권, 출입 기록, 원격 개방까지 관리하며, 시옷 통합관제와 함께 매장 출입과 설비를 같은 계정으로 관리합니다.',

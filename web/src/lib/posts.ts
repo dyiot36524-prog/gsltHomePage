@@ -97,6 +97,18 @@ export const REVALIDATE = 86400;
  * 이 함수는 아무 일도 하지 않고, DB가 다시 유일한 원본이 된다. 코드 값은 그때까지의
  * 빈 지면을 막는 바닥일 뿐이다 — 자세한 사정은 press-seed.ts에 적었다.
  */
+/** 사이트 글에는 줄표(—)를 쓰지 않는다. 관리자 글·상담 자료·AI 번역에 섞여 와도 화면에는 쌍점으로 낸다. */
+export const undashText = (s: string) => s.replace(/[ \t]*—+[ \t]*/g, ': ');
+
+export function undash(p: Post): Post {
+  const q = { ...p };
+  for (const k of ['title', 'excerpt', 'body'] as const) {
+    const v = q[k];
+    if (typeof v === 'string') q[k] = undashText(v);
+  }
+  return q;
+}
+
 function withPressSeed(p: Post): Post {
   const key = String(p.sourceUrl || '').trim();
   if (!key) return p;
@@ -144,7 +156,7 @@ async function runQuery(body: unknown): Promise<Post[]> {
       const fields = Object.fromEntries(
         Object.entries(doc.fields || {}).map(([k, v]) => [k, decode(v)]),
       );
-      return withPressSeed({ id: doc.name.split('/').pop()!, ...fields } as Post);
+      return undash(withPressSeed({ id: doc.name.split('/').pop()!, ...fields } as Post));
     });
 }
 
@@ -373,6 +385,6 @@ export async function getPost(id: string): Promise<Post | null> {
   const fields = Object.fromEntries(
     Object.entries(doc.fields || {}).map(([k, v]) => [k, decode(v)]),
   );
-  const post = withPressSeed({ id, ...fields } as Post);
+  const post = undash(withPressSeed({ id, ...fields } as Post));
   return post.published === false ? null : post;
 }

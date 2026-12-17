@@ -4,7 +4,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { unstable_cache } from 'next/cache';
 import { isForeignLocale, type ForeignLocale, type Locale } from '@/i18n/config';
 import { common } from '@/i18n/messages/common';
-import { isPress, type Post } from '@/lib/posts';
+import { isPress, undash, type Post } from '@/lib/posts';
 
 /**
  * 관리자 글(소식·시공사례·자료실)의 AI 번역 — 영어·중국어·일본어 화면용.
@@ -251,7 +251,7 @@ function applied(p: Post, t: Fields): Post {
     const labels = t.mirrors;
     q.mirrors = p.mirrors.map((m, i) => (m ? { ...m, label: labels[i] ? dropKoParen(labels[i]) : m.label } : m));
   }
-  return q;
+  return undash(q);
 }
 
 /** 순서를 지키며 limit개씩만 동시에 돌린다. */

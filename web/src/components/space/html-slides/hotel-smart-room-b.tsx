@@ -376,7 +376,7 @@ function GuestServiceSlide() {
           <Phone
             size={PHONE_LG}
             screen="screen-guest.webp"
-            alt="투숙객 앱 화면 예시: 1207호 객실 컨트롤룸 — 냉방 25°C, 조명 · TV · 공기청정기 · 전체 소등, 호텔 서비스(룸서비스 · 수건·생수 · 청소 요청 · 프런트)"
+            alt="투숙객 앱 화면 예시: 1207호 객실 컨트롤룸, 냉방 25°C, 조명 · TV · 공기청정기 · 전체 소등, 호텔 서비스(룸서비스 · 수건·생수 · 청소 요청 · 프런트)"
           />
         </div>
       </div>
@@ -457,7 +457,7 @@ function CleanFlowSlide() {
       key="housekeeping"
       size={PHONE_SM}
       screen="screen-housekeeping.webp"
-      alt="하우스키핑 앱 화면 예시: 오늘의 청소 배정 — 507호 청소 중, 512 · 515 · 518호 대기, 503호 완료, 507호 청소 완료 버튼"
+      alt="하우스키핑 앱 화면 예시: 오늘의 청소 배정, 507호 청소 중, 512 · 515 · 518호 대기, 503호 완료, 507호 청소 완료 버튼"
     />,
     <p key="5min" className="flex size-[163px] flex-col items-center rounded-full border-4 border-[#1ba9b9] bg-white pt-[31px]">
       <b className="-ml-1 text-[58px] leading-[70px] tracking-[-0.03em] text-[#0b5f68]">5분</b>

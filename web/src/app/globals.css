@@ -88,7 +88,7 @@ body::before {
    상속하지 않게 등록해 안쪽 유리가 바깥 유리의 필터(다른 크기)를 물려받지 않게 한다. 굴절이 보이도록 흐림은 줄인다. */
 @property --lg { syntax: '*'; inherits: false; }
 @property --glass-blur { syntax: '<length>'; inherits: false; initial-value: 24px; }
-.lg-on .liquid { --glass-blur: 8px; }
+.lg-on .liquid { --glass-blur: 4px; }
 
 @utility glass {
   background-color: rgb(255 255 255 / 0.62);

@@ -69,7 +69,7 @@ export default async function Header({
         className={
           overlay
             ? 'fixed top-0 left-0 w-full z-50 bg-gradient-to-b from-black/45 to-transparent transition-[background-color,box-shadow] duration-300 motion-reduce:transition-none in-[.hero-ended]:bg-[#0c101a]/80 in-[.hero-ended]:shadow-[0_1px_0_rgb(255_255_255/0.1)] before:absolute before:inset-0 before:-z-10 in-[.hero-ended]:before:backdrop-blur-2xl in-[.hero-ended]:before:backdrop-saturate-150'
-            : 'liquid fixed top-0 left-0 w-full z-50 bg-white/65 in-[.lg-on]:bg-white/60 shadow-[0_0.5px_0_rgb(15_23_42/0.1)] before:absolute before:inset-0 before:-z-10 before:[--lg:inherit] before:[-webkit-backdrop-filter:blur(40px)_saturate(200%)] before:[backdrop-filter:var(--lg,)_blur(40px)_saturate(200%)] in-[.lg-on]:before:[backdrop-filter:var(--lg,)_blur(12px)_saturate(200%)]'
+            : 'liquid fixed top-0 left-0 w-full z-50 bg-white/65 in-[.lg-on]:bg-white/60 shadow-[0_0.5px_0_rgb(15_23_42/0.1)] before:absolute before:inset-0 before:-z-10 before:[--lg:inherit] before:[-webkit-backdrop-filter:blur(40px)_saturate(200%)] before:[backdrop-filter:var(--lg,)_blur(40px)_saturate(200%)] in-[.lg-on]:before:[backdrop-filter:var(--lg,)_blur(6px)_saturate(200%)]'
         }
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between h-16 relative">

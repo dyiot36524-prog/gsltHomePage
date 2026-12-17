@@ -16,7 +16,7 @@ export const en: typeof ko = {
       description:
         "A booking grants access for that time slot along with control of the room's lighting and HVAC, and every meeting room is monitored from one screen. Demo available at our Seongnam showroom.",
       lead:
-        "SIOT's meeting room booking system is built for places where many people share meeting rooms — headquarters, office buildings, shared offices and public institutions. For the duration of a booking, it gives the person who booked control of the room's IoT devices such as lighting and HVAC, while administrators monitor every meeting room from one screen. Booking, access and control run as one continuous flow.",
+        "SIOT's meeting room booking system is built for places where many people share meeting rooms: headquarters, office buildings, shared offices and public institutions. For the duration of a booking, it gives the person who booked control of the room's IoT devices such as lighting and HVAC, while administrators monitor every meeting room from one screen. Booking, access and control run as one continuous flow.",
       problem:
         "Meeting room bookings and actual use don't line up. Air conditioning runs in empty rooms, and lights stay on after meetings end. " +
         'Switches and remotes are scattered from room to room, so no one knows who turned what on.',
@@ -40,11 +40,11 @@ export const en: typeof ko = {
         },
         {
           q: 'What about no-shows, or devices left on after a meeting?',
-          a: 'Bookings are automatically recorded as confirmed, in use, completed or no-show. You can also set automation rules based on time and occupancy — for example, turning off lighting and HVAC when no motion is detected for a set period.',
+          a: 'Bookings are automatically recorded as confirmed, in use, completed or no-show. You can also set automation rules based on time and occupancy (for example, turning off lighting and HVAC when no motion is detected for a set period).',
         },
         {
           q: 'What kinds of sites is it suited to?',
-          a: `Any site where many people share meeting rooms, whatever its type — ${WHERE}. As meeting rooms are added, you only need to add them in the settings.`,
+          a: `Any site where many people share meeting rooms, whatever its type: ${WHERE}. As meeting rooms are added, you only need to add them in the settings.`,
         },
         {
           q: 'Do we need to replace our existing meeting room equipment?',
@@ -58,7 +58,7 @@ export const en: typeof ko = {
       description:
         'Take hourly bookings for break spaces such as relaxation rooms, show occupied seats on an entrance status board, and let administrators see floor-by-floor status and usage records on one screen.',
       lead:
-        "SIOT's lounge booking and occupancy board is built for places where many people share break spaces — headquarters, office buildings, shared offices, public institutions and schools. It takes hourly bookings for seats and rooms in break spaces such as relaxation rooms, and shows occupied and free seats on an occupancy board at the entrance. Administrators see the status and usage records of break spaces on every floor on one screen.",
+        "SIOT's lounge booking and occupancy board is built for places where many people share break spaces: headquarters, office buildings, shared offices, public institutions and schools. It takes hourly bookings for seats and rooms in break spaces such as relaxation rooms, and shows occupied and free seats on an occupancy board at the entrance. Administrators see the status and usage records of break spaces on every floor on one screen.",
       problem:
         'People head off for a break only to find no free seat, and without knowing who uses the space and for how long, it is hard to set operating rules. ' +
         'Lights and HVAC are sometimes left running in an empty lounge.',
@@ -77,11 +77,11 @@ export const en: typeof ko = {
         },
         {
           q: 'What can administrators see?',
-          a: 'Usage status of break spaces by floor, bookings by seat and room, and usage records — all on one screen. Break spaces are managed together with meeting rooms, restrooms and other spaces on the same SIOT monitoring screen.',
+          a: 'Usage status of break spaces by floor, bookings by seat and room, and usage records, all on one screen. Break spaces are managed together with meeting rooms, restrooms and other spaces on the same SIOT monitoring screen.',
         },
         {
           q: 'What kinds of sites is it suited to?',
-          a: `Sites where employees or tenants share break spaces — ${WHERE}. Any time-shared break space, such as a relaxation room, works regardless of format.`,
+          a: `Sites where employees or tenants share break spaces: ${WHERE}. Any time-shared break space, such as a relaxation room, works regardless of format.`,
         },
         {
           q: 'Does an existing lounge need construction work?',
@@ -95,7 +95,7 @@ export const en: typeof ko = {
       description:
         'Sensors detect whether each stall is in use and show vacant stalls on an entrance status board, phones and the monitoring screen. No cameras are used. Demo available at our Seongnam showroom.',
       lead:
-        "SIOT's restroom occupancy display is built for multi-floor buildings with heavy foot traffic — headquarters, office buildings, public institutions and schools. Door sensors and occupancy sensors detect whether each stall is in use, and vacant stalls are shown on a status board at the restroom entrance as well as on phones and the monitoring screen. No cameras are used.",
+        "SIOT's restroom occupancy display is built for multi-floor buildings with heavy foot traffic: headquarters, office buildings, public institutions and schools. Door sensors and occupancy sensors detect whether each stall is in use, and vacant stalls are shown on a status board at the restroom entrance as well as on phones and the monitoring screen. No cameras are used.",
       problem:
         'People go up and down floors looking for a free stall, and while they wait in line, restrooms on other floors sit empty. ' +
         "Administrators can't tell which floor's restrooms are crowded.",
@@ -114,11 +114,11 @@ export const en: typeof ko = {
         },
         {
           q: 'Where can I check for vacant stalls?',
-          a: 'On the status board at the restroom entrance or in the corridor — and vacant stalls by floor are also visible on phones and the monitoring screen.',
+          a: 'On the status board at the restroom entrance or in the corridor. Vacant stalls by floor are also visible on phones and the monitoring screen.',
         },
         {
           q: 'What kinds of sites is it suited to?',
-          a: `Multi-floor sites with heavy foot traffic — ${WHERE}. Restrooms are managed together with meeting rooms and break spaces on the same SIOT monitoring screen.`,
+          a: `Multi-floor sites with heavy foot traffic: ${WHERE}. Restrooms are managed together with meeting rooms and break spaces on the same SIOT monitoring screen.`,
         },
         {
           q: 'Does an existing restroom need construction work?',
@@ -132,14 +132,14 @@ export const en: typeof ko = {
     how: 'How it works',
     admin: 'What administrators see',
     adminNote:
-      'Meeting rooms, break spaces and restrooms are not managed separately — they all appear together on a single SIOT monitoring screen.',
+      'Meeting rooms, break spaces and restrooms are not managed separately; they all appear together on a single SIOT monitoring screen.',
     devices: 'Compatible devices',
     devicesNote:
       'Devices are added wirelessly without rewiring, and an open architecture supporting Wi-Fi, Bluetooth, ZigBee and Z-Wave ties them together even across different manufacturers.',
     faq: 'Frequently asked questions',
     others: 'Other SIOT use cases',
     siotAll: 'SIOT overview',
-    siotAllDesc: 'Integrated monitoring and control, space booking, access integration, automation and energy — in one system.',
+    siotAllDesc: 'Integrated monitoring and control, space booking, access integration, automation and energy, in one system.',
     ctaTitle: 'See it in person at our Seongnam showroom',
     ctaBody:
       'We will show you “{name}” running live in our showroom. Leave your preferred date and our team will get in touch to schedule a visit.',

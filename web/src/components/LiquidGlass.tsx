@@ -67,8 +67,8 @@ export default function LiquidGlass() {
       const w = el.offsetWidth, h = el.offsetHeight;
       if (!f || !w || !h) return;
       const r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2);
-      // 띠 폭: 작은 단추는 거의 전체가 렌즈, 큰 판은 가장자리 28px까지만 휜다
-      const band = Math.min(28, Math.min(w, h) / 2), shift = Math.min(band * 0.6, 16);
+      // 띠 폭: 작은 단추는 거의 전체가 렌즈, 큰 판은 가장자리 40px까지만 휜다. 늘 안쪽을 끌어오므로 크게 밀어도 빈칸이 안 생긴다.
+      const band = Math.min(40, Math.min(w, h) / 2), shift = Math.min(band * 0.75, 26);
       for (const a of ['x', 'y']) f.setAttribute(a, '0');
       f.setAttribute('width', `${w}`);
       f.setAttribute('height', `${h}`);

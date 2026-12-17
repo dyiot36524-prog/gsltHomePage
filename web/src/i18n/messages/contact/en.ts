@@ -55,7 +55,7 @@ export const en: typeof ko = {
     },
     demo: {
       title: 'Showroom demo request',
-      notice: ' — {scene}. Let us know your preferred date and time, and our team will contact you to schedule it.',
+      notice: ': {scene}. Let us know your preferred date and time, and our team will contact you to schedule it.',
       message:
         '{mark} {scene}\nI’d like to see this scene at your Seongnam showroom.\nPreferred date and time: \nNumber of visitors: \nOur space (floors, rooms, etc.): ',
     },
