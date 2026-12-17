@@ -27,6 +27,11 @@ const nextConfig: NextConfig = {
         destination: 'https://www.gslt.kr/:path*',
         statusCode: 301,
       },
+      // 서치콘솔에 404·대체 페이지로 잡힌 옛 주소. /index는 Next가 홈으로 열어 주는데, 거기서 언어 메뉴가
+      // /en/index 같은 없는 주소를 만들었다. 같은 뜻의 지금 페이지로 영구 이동시킨다.
+      { source: '/index', destination: '/', statusCode: 301 },
+      { source: '/:lang(en|zh|ja)/index', destination: '/:lang', statusCode: 301 },
+      { source: '/download', destination: '/downloads', statusCode: 301 },
     ];
   },
   async headers() {
