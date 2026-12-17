@@ -389,7 +389,7 @@ export default async function SiotPage() {
                   {/* 글자가 앉는 아래쪽을 확실히 눌러 준다 — 영상 프레임이 밝아져도 대비가 무너지지 않게.
                       설명은 그 위의 어두운 유리 판에 앉는다. 판은 이 그라디언트까지 흐려 비추므로 대비가 더 내려가지 않는다. */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-transparent" />
-                  <figcaption className="absolute bottom-3 left-3 right-3 z-10 rounded-2xl glass-dark p-5">
+                  <figcaption className="absolute bottom-3 left-3 right-3 z-10 rounded-2xl glass-dark liquid p-5">
                     <p className="text-lg font-semibold text-white mb-1.5 break-keep">{v.title}</p>
                     <p className="text-slate-300 text-sm break-keep text-pretty leading-relaxed">{v.desc}</p>
                   </figcaption>

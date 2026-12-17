@@ -47,7 +47,7 @@ export default function ScrollTop({ label }: { label: string }) {
         window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       }}
       // 흰 유리 알약(glass-strong). 검정 푸터 위에도 뜨므로 비치는 정도가 적은 쪽을 쓴다 — 글자가 바탕에 흔들리지 않는다.
-      className={`glass-strong fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full text-[11px] font-bold text-slate-600 hover:text-slate-900 active:scale-[0.94] transition-[opacity,color,scale] duration-300 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gslt-700 ${
+      className={`liquid glass-strong fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full text-[11px] font-bold text-slate-600 hover:text-slate-900 active:scale-[0.94] transition-[opacity,color,scale] duration-300 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gslt-700 ${
         show ? 'opacity-100' : 'opacity-0 pointer-events-none'
       }`}
     >

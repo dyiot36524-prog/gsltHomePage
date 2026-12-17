@@ -1,6 +1,7 @@
 import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/next';
 import ScrollTop from '@/components/ScrollTop';
+import LiquidGlass from '@/components/LiquidGlass';
 import ConversionTracker from '@/components/ConversionTracker';
 import { HTML_LANG, type Locale } from '@/i18n/config';
 import { common } from '@/i18n/messages/common';
@@ -67,6 +68,7 @@ export default function RootDocument({
         <div hidden dangerouslySetInnerHTML={{ __html: DIRECTION_CONTRACT }} />
         {children}
         <ScrollTop label={common[locale].scrollTop} />
+        <LiquidGlass />
         {/* 방문자 분석. 지금까지 아무 도구도 없어 하루 몇 명이 오는지, 어디서 오는지,
             문의까지 몇 %가 닿는지를 전혀 몰랐다. 쿠키를 쓰지 않고 개인을 식별하지 않아
             별도 동의 배너 없이 쓸 수 있다. Vercel 프로젝트에서 Analytics를 켜야 수집된다. */}

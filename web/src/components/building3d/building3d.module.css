@@ -90,7 +90,7 @@
   word-break: keep-all;
   background: rgb(246 246 248 / 0.86);
   -webkit-backdrop-filter: saturate(180%) blur(24px);
-  backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: var(--lg,) saturate(180%) blur(var(--glass-blur, 24px));
   border-radius: 18px;
   box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 16px 48px rgb(0 0 0 / 0.16);
 }
@@ -191,7 +191,7 @@
   border-radius: 9999px;
   background: rgb(28 28 30 / 0.72);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: var(--lg,) blur(var(--glass-blur, 24px)) saturate(180%);
   box-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.12) inset, 0 10px 30px rgb(15 23 42 / 0.25);
   color: #fff;
   font-size: 15px;
@@ -212,7 +212,7 @@
   border-radius: 18px;
   background: rgb(255 255 255 / 0.74);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: var(--lg,) blur(var(--glass-blur, 24px)) saturate(180%);
   box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.08), 0 16px 40px rgb(15 23 42 / 0.2);
   color: #1d1d1f;
   font-size: 13px;
@@ -251,7 +251,7 @@
   border-radius: 9999px;
   background: rgb(255 255 255 / 0.72);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: var(--lg,) blur(var(--glass-blur, 24px)) saturate(180%);
   box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 8px 24px rgb(15 23 42 / 0.16);
   font-size: 15px;
   font-weight: 600;

@@ -138,7 +138,7 @@ export default function SmartBuilding3D() {
       <div ref={tip} className={s.tip} hidden />
 
       {S && step && story ? (
-        <p className={s.cap} aria-live="polite">
+        <p className={`${s.cap} liquid`} aria-live="polite">
           <b>
             {story.step + 1}/{S.steps.length}
           </b>
@@ -147,7 +147,7 @@ export default function SmartBuilding3D() {
       ) : null}
       {step?.ui ? <UiCard ui={step.ui} key={story?.key} /> : null}
 
-      <aside className={s.side}>
+      <aside className={`${s.side} liquid`}>
         {f ? (
           <div className={s.head}>
             <div className={s.nav}>
@@ -284,11 +284,12 @@ export default function SmartBuilding3D() {
       </aside>
 
       <div className={s.tools}>
-        <button type="button" className={s.main} onClick={() => setExploded((x) => !x)}>
+        <button type="button" className={`${s.main} liquid`} onClick={() => setExploded((x) => !x)}>
           {exploded ? '건물 접기' : '건물 펼치기'}
         </button>
         <button
           type="button"
+          className="liquid"
           onClick={() => {
             go(-1);
             api.current?.resetView();
@@ -417,7 +418,7 @@ function Wire({ ref }: { ref: React.Ref<SVGSVGElement> }) {
 /** 단계마다 앱·관리자 화면에 뜨는 알림 카드 */
 function UiCard({ ui }: { ui: Ui }) {
   return (
-    <div className={s.ui} style={{ '--t': TONE[ui.tone ?? 'info'] } as React.CSSProperties}>
+    <div className={`${s.ui} liquid`} style={{ '--t': TONE[ui.tone ?? 'info'] } as React.CSSProperties}>
       <small>{ui.app}</small>
       <b>{ui.title}</b>
       {ui.lines?.map((l, i) => <span key={i}>{l}</span>)}

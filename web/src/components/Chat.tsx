@@ -321,7 +321,7 @@ export default function Chat({
               session.current = newSession();
               onClose?.();
             }}
-            className="glass-dark shrink-0 rounded-full px-4 py-2 text-sm font-semibold text-white/80 hover:text-white hover:bg-white/[0.12] active:scale-[0.97] transition-[background-color,color,scale] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="liquid glass-dark shrink-0 rounded-full px-4 py-2 text-sm font-semibold text-white/80 hover:text-white hover:bg-white/[0.12] active:scale-[0.97] transition-[background-color,color,scale] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             {t.close}
           </button>
@@ -338,7 +338,7 @@ export default function Chat({
                 type="button"
                 onClick={() => send(s)}
                 disabled={busy}
-                className="glass-dark group h-full w-full rounded-2xl px-4 py-4 hover:bg-white/[0.12] active:scale-[0.98] transition-[background-color,scale] duration-200 ease-out disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="liquid glass-dark group h-full w-full rounded-2xl px-4 py-4 hover:bg-white/[0.12] active:scale-[0.98] transition-[background-color,scale] duration-200 ease-out disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span className="block text-[0.9375rem] md:text-base font-medium text-white/85 leading-snug break-keep">
                   {s}
@@ -402,7 +402,7 @@ export default function Chat({
 
         {/* ── 담당자 연결 ── */}
         {started && wantsHandoff(messages, intent) && !sent && (
-          <div ref={handoffRef} className="glass-dark mb-5 rounded-3xl p-5 text-left">
+          <div ref={handoffRef} className="liquid glass-dark mb-5 rounded-3xl p-5 text-left">
             {!contactOpen ? (
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <p className="text-sm text-white/80 break-keep">
@@ -537,7 +537,7 @@ export default function Chat({
             }
           }}
           placeholder={t.inputPlaceholder}
-          className="glass-dark block w-full resize-none rounded-[1.6rem] focus:bg-white/[0.11] focus:outline-none focus:ring-4 focus:ring-gslt-400/20 py-4 pl-6 pr-16 text-base text-white placeholder:text-white/60 placeholder:truncate text-left leading-relaxed transition-colors"
+          className="liquid glass-dark block w-full resize-none rounded-[1.6rem] focus:bg-white/[0.11] focus:outline-none focus:ring-4 focus:ring-gslt-400/20 py-4 pl-6 pr-16 text-base text-white placeholder:text-white/60 placeholder:truncate text-left leading-relaxed transition-colors"
         />
         <button
           type="submit"
