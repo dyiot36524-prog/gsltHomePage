@@ -372,7 +372,7 @@ function SystemSlide() {
           <p className="mt-px text-[10.5px] leading-[normal]" style={{ color: GRAY }}>
             시설별 스마트 스위치 · 플러그 · 센서 설치
           </p>
-          <ul className="mt-2 grid grid-cols-2 gap-x-2 gap-y-2">
+          <ul className="mt-2 grid grid-cols-2 gap-x-2 gap-y-2 md:grid-cols-4 lg:grid-cols-2">
             {FACILITIES.map((f) => (
               <li key={f.name}>
                 <span className="relative block aspect-[134/68] overflow-hidden rounded-lg">
@@ -406,7 +406,7 @@ function SystemSlide() {
             </p>
           </div>
         </div>
-        <section className="relative rounded-xl bg-[#f4f8f9] p-4 lg:h-[442px] lg:p-0">
+        <section className="relative rounded-xl bg-[#f4f8f9] p-4 md:grid md:grid-cols-2 md:gap-6 lg:block lg:h-[442px] lg:p-0">
           {/* 클라우드 → 게이트웨이 인터넷 선: 가운데 그림의 클라우드 오른쪽(598)에서 게이트웨이(712)까지 */}
           <span aria-hidden="true" className={`absolute top-12 left-[-19.03%] hidden h-[1.5px] w-[calc(19.03%+16px)] text-[#0a7683] lg:block ${DASH_X}`} />
           <span className="absolute top-8 left-[-12.82%] hidden text-[10px] font-medium lg:block" style={{ color: TEAL }}>
@@ -448,7 +448,7 @@ function SystemSlide() {
               </div>
             ))}
           </div>
-          <div className="relative mt-5 lg:absolute lg:top-2 lg:left-[201px] lg:mt-0 lg:pl-[18px]">
+          <div className="relative mt-5 md:mt-0 lg:absolute lg:top-2 lg:left-[201px] lg:pl-[18px]">
             <span aria-hidden="true" className={`absolute top-8 bottom-8 left-0 hidden w-[1.5px] text-[#4f5bd5] lg:block ${DASH_Y}`} />
             <ul className="space-y-5">
               {SYS_DEVICES.map((d) => (

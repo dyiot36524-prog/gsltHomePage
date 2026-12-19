@@ -33,19 +33,19 @@ const LANES = [
 
 function Lane({ l }: { l: (typeof LANES)[number] }) {
   return (
-    <li className="relative grid grid-cols-[minmax(0,150px)_16px_60px] items-center gap-x-2 gap-y-2.5 rounded-[14px] border border-[#d5e3e5] bg-white py-3 pr-4 pl-[15px] lg:h-[84px] lg:grid-cols-[150px_32px_60px_156px_1px_201px] lg:gap-x-0 lg:py-0 lg:pr-[14px]">
+    <li className="relative grid grid-cols-[minmax(0,150px)_16px_60px] items-center gap-x-2 gap-y-2.5 rounded-[14px] border border-[#d5e3e5] bg-white py-3 pr-4 pl-[15px] md:grid-cols-[150px_16px_60px_minmax(0,1fr)_1px_minmax(0,1.25fr)] md:gap-x-3 lg:h-[84px] lg:grid-cols-[150px_32px_60px_156px_1px_201px] lg:gap-x-0 lg:py-0 lg:pr-[14px]">
       <span aria-hidden="true" className="absolute inset-y-[-1px] left-[-1px] w-[5px] rounded-[3px]" style={{ background: l.c }} />
       <Image src={src(l.img)} alt={l.alt} width={300} height={l.h} unoptimized className="h-auto w-full" />
       <Image src={src('arrow')} alt="" width={16} height={16} className="justify-self-center" />
       <span className="relative aspect-square w-[60px]">
         <Image src={src(l.tile)} alt="" fill unoptimized className="object-contain p-[5px]" />
       </span>
-      <div className="col-span-full lg:col-span-1 lg:mt-[13px] lg:self-start lg:px-2.5">
+      <div className="col-span-full md:col-span-1 lg:mt-[13px] lg:self-start lg:px-2.5">
         <p className="text-[12.5px] leading-[17px] font-bold" style={{ color: INK }}><Lines a={l.name} /></p>
         <p className="mt-0.5 text-[11px] leading-[15px]" style={{ color: BODY }}><Lines a={l.desc} /></p>
       </div>
-      <span aria-hidden="true" className="hidden h-14 w-px bg-[#dbe5e7] lg:block" />
-      <div className="col-span-full border-t border-[#dbe5e7] pt-2.5 lg:col-span-1 lg:border-0 lg:pt-0 lg:pl-[15px]">
+      <span aria-hidden="true" className="hidden h-14 w-px bg-[#dbe5e7] md:block" />
+      <div className="col-span-full border-t border-[#dbe5e7] pt-2.5 md:col-span-1 md:border-0 md:pt-0 lg:pl-[15px]">
         <p className="text-sm font-bold" style={{ color: INK }}>{l.fn}</p>
         <p className="mt-1 text-xs leading-[17px]" style={{ color: BODY }}><Lines a={l.fdesc} /></p>
       </div>
